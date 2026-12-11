@@ -1,0 +1,247 @@
+[08:32:11] ===== Allumer sur 1 PC =====
+[08:32:11] [B112-P22] Magic packet envoyé à 2C:58:B9:F1:4A:D4 via 172.22.119.255
+[08:32:17] ===== Allumer sur 1 PC =====
+[08:32:19] [B112-P18] Magic packet envoyé à 2C:58:B9:F1:4B:06 via 172.22.119.255
+[08:35:14] [B112-P22] ERREUR : Pas de réponse après 180 s
+[08:35:14] Allumer terminé – ERREUR : 1
+[08:35:23] [B112-P18] ERREUR : Pas de réponse après 180 s
+[08:35:23] Allumer terminé – ERREUR : 1
+[08:39:20] ===== Allumer sur 1 PC =====
+[08:39:20] [A003-3-P05] Magic packet envoyé à C0:18:03:B4:27:8D via 172.22.119.255
+[08:39:41] [A003-3-P05] OK : Allumé
+[08:39:41] Allumer terminé – OK : 1
+[08:40:19] ===== Vérifier WAPT sur les postes (présence et version) sur 16 PC =====
+[08:40:20] [A004-P08] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P06] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P04] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P02] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P01] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P12] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P03] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P14] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P09] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P10] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P11] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-P15] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:40:20] [A004-PROF] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[08:40:20] [A004-P07] ERREUR : PC éteint ou injoignable
+[08:40:20] [A004-P08] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P06] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P04] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P02] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P01] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P12] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P03] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P14] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P09] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P10] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P11] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-P15] OK : WAPT 2.6.1.17901
+[08:40:20] [A004-PROF] OK : WAPT 2.6.1.17576
+[08:40:22] [A004-P13] ERREUR : PC éteint ou injoignable
+[08:40:22] [A004-P05] ERREUR : PC éteint ou injoignable
+[08:40:22] Vérifier WAPT sur les postes (présence et version) terminé – OK : 13 | ERREUR : 3
+[08:43:01] ===== Installer WAPT sur 1 PC =====
+[08:43:01] [A003-3-P05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A003-3-P05 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:43:11] ===== Installer WAPT sur 1 PC =====
+[08:43:11] [A003-8-P16] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A003-8-P16 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:43:11] [A003-8-P16] Code retour = 6
+[08:43:11] Connecting to A003-8-P16...Starting PSEXESVC service on A003-8-P16...Copying authentication key to A003-8-P16...Connecting with PsExec service on A003-8-P16...Error communicating with PsExec service on A003-8-P16:
+[08:43:11] Descripteur non valide
+[08:43:11] [A003-8-P16] ERREUR : Descripteur non valide
+[08:43:11] Installer WAPT terminé – ERREUR : 1
+[08:44:08] ===== Installer WAPT sur 1 PC =====
+[08:44:08] [A003-8-P16] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A003-8-P16 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:44:26] [A003-3-P05] Code retour = 0
+[08:44:26] Connecting to A003-3-P05...Starting PSEXESVC service on A003-3-P05...Copying authentication key to A003-3-P05...Connecting with PsExec service on A003-3-P05...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A003-3-P05...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A003-3-P05...
+[08:44:26] waptagent.exe exited on A003-3-P05 with error code 0.
+[08:44:26] [A003-3-P05] OK : WAPT installé
+[08:44:26] Installer WAPT terminé – OK : 1
+[08:45:02] ===== Vérifier WAPT sur les postes (présence et version) sur 16 PC =====
+[08:45:02] [A004-P06] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P11] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P04] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P12] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P02] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P15] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P10] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P01] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P14] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P08] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-PROF] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[08:45:02] [A004-P09] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:02] [A004-P13] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.5.5.15697
+[08:45:02] [A004-P03] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:45:03] [A004-P06] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P11] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P04] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P12] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P02] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P15] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P10] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P01] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P14] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P08] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-PROF] OK : WAPT 2.6.1.17576
+[08:45:03] [A004-P09] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P13] OK : WAPT 2.5.5.15697
+[08:45:03] [A004-P03] OK : WAPT 2.6.1.17901
+[08:45:03] [A004-P07] OK : WAPT non installé
+[08:45:05] [A004-P05] ERREUR : PC éteint ou injoignable
+[08:45:05] Vérifier WAPT sur les postes (présence et version) terminé – OK : 15 | ERREUR : 1
+[08:45:20] ===== Installer WAPT sur 3 PC =====
+[08:45:20] [A004-PROF] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A004-PROF -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:45:20] [A004-P13] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A004-P13 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:45:23] [A004-P05] ERREUR : PC éteint ou injoignable
+[08:46:11] [A003-8-P16] Code retour = 0
+[08:46:11] Connecting to A003-8-P16...Starting PSEXESVC service on A003-8-P16...Copying authentication key to A003-8-P16...Connecting with PsExec service on A003-8-P16...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A003-8-P16...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A003-8-P16...
+[08:46:11] waptagent.exe exited on A003-8-P16 with error code 0.
+[08:46:11] [A003-8-P16] OK : WAPT installé
+[08:46:11] Installer WAPT terminé – OK : 1
+[08:46:12] [A004-P13] Code retour = 0
+[08:46:12] Connecting to A004-P13...Starting PSEXESVC service on A004-P13...Copying authentication key to A004-P13...Connecting with PsExec service on A004-P13...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A004-P13...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A004-P13...
+[08:46:12] waptagent.exe exited on A004-P13 with error code 0.
+[08:46:12] [A004-P13] OK : WAPT installé
+[08:47:18] ===== Installer WAPT sur 1 PC =====
+[08:47:18] [A002-LABO] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A002-LABO -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:48:21] [A004-PROF] Code retour = 0
+[08:48:21] Connecting to A004-PROF...Starting PSEXESVC service on A004-PROF...Copying authentication key to A004-PROF...Connecting with PsExec service on A004-PROF...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A004-PROF...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A004-PROF...
+[08:48:21] waptagent.exe exited on A004-PROF with error code 0.
+[08:48:21] [A004-PROF] OK : WAPT installé
+[08:48:21] Installer WAPT terminé – OK : 2 | ERREUR : 1
+[08:49:09] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[08:49:39] Vérifier WAPT sur les postes (présence et version) : 1 PC ignoré(s), déjà occupé(s) par une tâche en cours
+[08:49:39] ===== Vérifier WAPT sur les postes (présence et version) sur 16 PC =====
+[08:49:40] [A004-P02] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P08] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P04] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-PROF] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P13] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P06] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P12] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P11] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P15] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P01] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P09] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P03] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P10] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P14] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:40] [A004-P02] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P08] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P04] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-PROF] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P13] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P06] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P12] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P11] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P15] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P01] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P09] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P07] OK : WAPT non installé
+[08:49:40] [A004-P03] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P10] OK : WAPT 2.6.1.17901
+[08:49:40] [A004-P14] OK : WAPT 2.6.1.17901
+[08:49:42] [A004-P05] ERREUR : PC éteint ou injoignable
+[08:49:42] Vérifier WAPT sur les postes (présence et version) terminé – OK : 15 | ERREUR : 1
+[08:49:45] [A002-LABO] Code retour = 0
+[08:49:45] Connecting to A002-LABO...Starting PSEXESVC service on A002-LABO...Copying authentication key to A002-LABO...Connecting with PsExec service on A002-LABO...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A002-LABO...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A002-LABO...
+[08:49:45] waptagent.exe exited on A002-LABO with error code 0.
+[08:49:45] [A002-LABO] OK : WAPT installé
+[08:49:45] Installer WAPT terminé – OK : 1
+[08:49:56] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[08:49:56] [A002-LABO] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:49:56] [A002-LABO] OK : WAPT 2.6.1.17901
+[08:49:56] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[08:50:08] ===== Installer WAPT sur 1 PC =====
+[08:50:08] [A004-P07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A004-P07 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:50:18] ===== Installer WAPT sur 1 PC =====
+[08:50:18] [A004-P09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A004-P09 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:50:24] ===== Installer WAPT sur 1 PC =====
+[08:50:24] [A004-P10] ERREUR : PC éteint ou injoignable
+[08:50:24] Installer WAPT terminé – ERREUR : 1
+[08:51:10] [A004-P09] Code retour = 0
+[08:51:10] Connecting to A004-P09...Starting PSEXESVC service on A004-P09...Copying authentication key to A004-P09...Connecting with PsExec service on A004-P09...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A004-P09...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A004-P09...
+[08:51:10] waptagent.exe exited on A004-P09 with error code 0.
+[08:51:10] [A004-P09] OK : WAPT installé
+[08:51:10] Installer WAPT terminé – OK : 1
+[08:51:30] ===== Actualiser l'état sur 1 PC =====
+[08:51:30] Actualiser l'état terminé – OK : 1
+[08:51:36] ===== Installer WAPT sur 1 PC =====
+[08:51:36] [A004-P10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A004-P10 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:51:55] [A004-P07] Code retour = 0
+[08:51:55] Connecting to A004-P07...Starting PSEXESVC service on A004-P07...Copying authentication key to A004-P07...Connecting with PsExec service on A004-P07...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A004-P07...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A004-P07...
+[08:51:55] waptagent.exe exited on A004-P07 with error code 0.
+[08:51:56] [A004-P07] OK : WAPT installé
+[08:51:56] Installer WAPT terminé – OK : 1
+[08:52:37] [A004-P10] Code retour = 0
+[08:52:37] Connecting to A004-P10...Starting PSEXESVC service on A004-P10...Copying authentication key to A004-P10...Connecting with PsExec service on A004-P10...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A004-P10...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A004-P10...
+[08:52:37] waptagent.exe exited on A004-P10 with error code 0.
+[08:52:37] [A004-P10] OK : WAPT installé
+[08:52:37] Installer WAPT terminé – OK : 1
+[08:52:55] ===== Actualiser l'état sur 1 PC =====
+[08:52:55] Actualiser l'état terminé – OK : 1
+[08:53:01] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[08:53:02] [A004-P07] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:53:02] [A004-P07] OK : WAPT 2.6.1.17901
+[08:53:02] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[08:53:19] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[08:53:19] [A004-P09] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[08:53:19] [A004-P09] OK : WAPT 2.6.1.17901
+[08:53:19] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[08:53:24] ===== Actualiser l'état sur 1 PC =====
+[08:53:26] Actualiser l'état terminé – OK : 1
+[08:53:50] ===== Actualiser l'état sur 17 PC =====
+[08:53:52] Actualiser l'état terminé – OK : 17
+[09:28:36] ===== Actualiser l'état sur 1 PC =====
+[09:28:36] Actualiser l'état terminé – OK : 1
+[09:28:42] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[09:28:42] [A003-3-P05] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[09:28:42] [A003-3-P05] OK : WAPT 2.6.1.17901
+[09:28:42] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[09:31:59] Version de l'agent WAPT sur le serveur : 2.6.1.17901
+[09:35:19] Version de l'agent WAPT sur le serveur : 2.6.1.17901
+[10:11:07] Synchronisation WAPT arrêtée : mot de passe du compte WAPT « admin » non enregistré (Fichier → Paramètres) – dernière synchronisation : 2026-12-07 11:41. La colonne WAPT est grisée.
+[10:11:29] Synchronisation WAPT arrêtée : mot de passe du compte WAPT « admin » non enregistré (Fichier → Paramètres) – dernière synchronisation : 2026-12-07 11:41. La colonne WAPT est grisée.
+[10:11:32] Synchronisation WAPT : 1 postes, 0 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[10:12:55] Synchronisation WAPT arrêtée : mot de passe du compte WAPT « admin » non enregistré (Fichier → Paramètres) – dernière synchronisation : 2026-12-07 11:41. La colonne WAPT est grisée.
+[10:19:21] ===== Actualiser l'état sur 1 PC =====
+[10:19:22] Actualiser l'état terminé – OK : 1
+[10:19:31] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[10:19:31] [A003-8-P16] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[10:19:31] [A003-8-P16] OK : WAPT 2.6.1.17901
+[10:19:31] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[10:25:10] Synchronisation WAPT arrêtée : mot de passe du compte WAPT « admin » non enregistré (Fichier → Paramètres) – dernière synchronisation : 2026-12-07 11:41. La colonne WAPT est grisée.
+[10:29:48] Synchronisation WAPT : 157 postes, 1 en erreur, 2 à mettre à jour, 0 nouveau(x)
+[10:29:52] Synchronisation WAPT : 157 postes, 1 en erreur, 2 à mettre à jour, 0 nouveau(x)
+[10:30:36] ===== Configurer WAPT sur 1 PC =====
+[10:30:37] [A003-8-P16] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\A003-8-P16 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[10:30:38] [A003-8-P16] Code retour = 0
+[10:30:38] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[10:30:38] Connecting to A003-8-P16...Starting PSEXESVC service on A003-8-P16...Copying authentication key to A003-8-P16...Connecting with PsExec service on A003-8-P16...Starting C:\progra~2\wapt\wapt-get.exe on A003-8-P16...
+[10:30:38] C:\progra~2\wapt\wapt-get.exe exited on A003-8-P16 with error code 0.
+[10:30:38] [A003-8-P16] OK : WAPT configuré
+[10:30:38] Configurer WAPT terminé – OK : 1
+[10:30:48] Synchronisation WAPT : 157 postes, 1 en erreur, 2 à mettre à jour, 0 nouveau(x)
+[10:55:46] Synchronisation WAPT : 157 postes, 1 en erreur, 30 à mettre à jour, 0 nouveau(x)
+[11:10:36] Synchronisation WAPT : 157 postes, 1 en erreur, 30 à mettre à jour, 0 nouveau(x)
+[11:11:02] ===== Mettre à jour (update + upgrade) sur 1 PC =====
+[11:11:02] [A004-P13] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\A004-P13 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe update
+[11:11:04] [A004-P13] Code retour = 1385
+[11:11:04] Connecting to A004-P13...Starting PSEXESVC service on A004-P13...Copying authentication key to A004-P13...Connecting with PsExec service on A004-P13...Starting C:\progra~2\wapt\wapt-get.exe on A004-P13...
+[11:11:04] PsExec could not start C:\progra~2\wapt\wapt-get.exe on A004-P13:
+[11:11:04] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[11:11:04] [A004-P13] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[11:11:04] Mettre à jour (update + upgrade) terminé – ERREUR : 1
+[11:13:02] ===== Actualiser l'état sur 1 PC =====
+[11:13:02] Actualiser l'état terminé – OK : 1
+[11:15:23] ===== Installer WAPT sur 1 PC =====
+[11:15:23] [A004-P13] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\A004-P13 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[11:16:14] [A004-P13] Code retour = 0
+[11:16:14] Connecting to A004-P13...Starting PSEXESVC service on A004-P13...Copying authentication key to A004-P13...Connecting with PsExec service on A004-P13...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to A004-P13...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on A004-P13...
+[11:16:14] waptagent.exe exited on A004-P13 with error code 0.
+[11:16:14] [A004-P13] OK : WAPT installé
+[11:16:14] Installer WAPT terminé – OK : 1
+[11:41:01] Synchronisation WAPT : 157 postes, 1 en erreur, 29 à mettre à jour, 0 nouveau(x)
+[11:43:44] Synchronisation WAPT : 157 postes, 1 en erreur, 29 à mettre à jour, 0 nouveau(x)
+[12:14:09] Synchronisation WAPT : 157 postes, 1 en erreur, 30 à mettre à jour, 0 nouveau(x)
+[12:41:42] Synchronisation WAPT : 157 postes, 2 en erreur, 2 à mettre à jour, 0 nouveau(x)

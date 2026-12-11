@@ -1,0 +1,356 @@
+{
+  "remote_reboot_allowed": false,
+  "remote_shutdown_allowed": false,
+  "main_ip": "172.22.114.76",
+  "uuid": "6ce5e22b-7746-40b9-86ed-adbfb5fb768d",
+  "server_uuid": "d3273eae-62cf-476c-a243-c72ee26b439b",
+  "host_status": "OK",
+  "last_seen_on": "2026-12-11T16:05:07.015986+00:00",
+  "last_update_status": {
+    "date": "2026-12-11T16:05:05.655355+00:00",
+    "errors": [],
+    "pending": {
+      "remove": [],
+      "install": [],
+      "skipped": [],
+      "upgrade": [],
+      "additional": [],
+      "immediate_installs": []
+    },
+    "upgrades": [],
+    "runstatus": "Terminé: Audit de 4 paquets (tâche #6)\nRésultat d'audit : cv-veyon: OK\n6ce5e22b-7746-40b9-86ed-adbfb5fb768d: OK\ncv-waptupgrade: OK\nSalle_B112: OK",
+    "updated_on": "2026-12-11T16:05:06.717569+00:00",
+    "audit_status": "OK",
+    "running_tasks": []
+  },
+  "computer_fqdn": "b112-p12.tlpu048.etab.local",
+  "computer_name": "b112-p12",
+  "description": null,
+  "dnsdomain": "TLPU048.etab.local",
+  "connected_users": null,
+  "registration_auth_user": "None:172.22.114.76",
+  "wapt_version": "2.6.1",
+  "host_capabilities": {
+    "dn": "CN=b112-p12,OU=PC,OU=Lycee,DC=TLPU048,DC=etab,DC=local",
+    "os": "windows",
+    "fqdn": "b112-p12.tlpu048.etab.local",
+    "site": "TLPU048",
+    "tags": [
+      "windows"
+    ],
+    "uuid": "6ce5e22b-7746-40b9-86ed-adbfb5fb768d",
+    "on_date": null,
+    "language": "fr",
+    "os_version": "10.0.19045",
+    "architecture": "x64",
+    "wapt_edition": "discovery",
+    "wapt_version": "2.6.1",
+    "host_profiles": [],
+    "kernel_version": null,
+    "packages_locales": [
+      "fr"
+    ],
+    "use_hostpackages": true,
+    "packages_blacklist": null,
+    "packages_whitelist": null,
+    "host_packages_names": [
+      "6ce5e22b-7746-40b9-86ed-adbfb5fb768d",
+      "OU=PC_OU=Lycee_DC=TLPU048_DC=etab_DC=local",
+      "OU=Lycee_DC=TLPU048_DC=etab_DC=local",
+      "DC=TLPU048_DC=etab_DC=local"
+    ],
+    "packages_maturities": [
+      "PROD"
+    ],
+    "host_certificate_fingerprint": "d05ee99e5ee87333fde3d393cd0e2461253f0bfa9e10cf8cddfaaa5df2e8dbe0",
+    "packages_trusted_ca_fingerprints": [
+      "8cf37e22a2611821deb642bb6bc55e5e7e05ff46a1e43327775f48f5b834c4e1"
+    ],
+    "host_certificate_authority_key_identifier": "576663e6b7cb275a9991655954e9cbb8db6d921f"
+  },
+  "host_networking": {
+    "mac": [
+      "2c:58:b9:f1:4b:27"
+    ],
+    "main_ip": [
+      "172.22.114.76",
+      "fe80::1599:9e2c:4eaf:1e1d"
+    ],
+    "gateways": [
+      "172.22.119.254"
+    ],
+    "dnsdomain": "TLPU048.etab.local",
+    "interfaces": [
+      {
+        "mac": "2c:58:b9:f1:4b:27",
+        "addr": [
+          {
+            "addr": "172.22.114.76",
+            "netmask": "255.255.248.0",
+            "broadcast": "172.22.119.255"
+          },
+          {
+            "addr": "fe80::1599:9e2c:4eaf:1e1d"
+          }
+        ],
+        "iface": "Ethernet",
+        "connected": true
+      },
+      {
+        "mac": null,
+        "iface": "Loopback Pseudo-Interface 1",
+        "connected": true
+      }
+    ],
+    "updated_on": "2026-03-26T15:11:27.982250",
+    "dns_servers": [
+      "172.19.37.2"
+    ],
+    "connected_ips": [
+      "172.22.114.76",
+      "fe80::1599:9e2c:4eaf:1e1d"
+    ]
+  },
+  "mac_addresses": [
+    "2c:58:b9:f1:4b:27"
+  ],
+  "connected_ips": [
+    "172.22.114.76",
+    "fe80::1599:9e2c:4eaf:1e1d"
+  ],
+  "manufacturer": "HP",
+  "productname": "HP Pro Mini 400 G9 Desktop PC",
+  "serialnr": "8CC4121B28",
+  "os_name": "Windows 10 Pro Education",
+  "os_version": "10.0.19045",
+  "host_info": {
+    "win64": true,
+    "environ": {
+      "OS": "Windows_NT",
+      "TMP": "C:\\windows\\TEMP",
+      "PATH": "C:\\Program Files (x86)\\wapt\\DLLs;C:\\Program Files (x86)\\wapt\\lib\\site-packages\\win32;C:\\Program Files (x86)\\wapt\\;C:\\Program Files (x86)\\wapt\\DLLs;C:\\Program Files (x86)\\wapt\\lib\\site-packages\\win32;C:\\Program Files (x86)\\wapt\\;C:\\windows\\system32;C:\\windows;C:\\windows\\System32\\Wbem;C:\\windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\windows\\System32\\OpenSSH\\;C:\\windows\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Program Files (x86)\\wapt\\DLLs;C:\\Program Files (x86)\\wapt\\lib\\site-packages;C:\\Program Files (x86)\\wapt",
+      "TEMP": "C:\\windows\\TEMP",
+      "PUBLIC": "C:\\Users\\Public",
+      "WINDIR": "C:\\windows",
+      "APPDATA": "C:\\windows\\system32\\config\\systemprofile\\AppData\\Roaming",
+      "COMSPEC": "C:\\windows\\system32\\cmd.exe",
+      "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+      "USERNAME": "B112-P12$",
+      "NIIVIPATH": "C:\\Program Files (x86)\\IVI Foundation\\IVI\\",
+      "DRIVERDATA": "C:\\Windows\\System32\\Drivers\\DriverData",
+      "SYSTEMROOT": "C:\\windows",
+      "USERDOMAIN": "TLPU048",
+      "VXIPNPPATH": "C:\\Program Files (x86)\\IVI Foundation\\VISA\\",
+      "PROGRAMDATA": "C:\\ProgramData",
+      "SYSTEMDRIVE": "C:",
+      "USERPROFILE": "C:\\windows\\system32\\config\\systemprofile",
+      "COMPUTERNAME": "B112-P12",
+      "IVIROOTDIR32": "C:\\Program Files (x86)\\IVI Foundation\\IVI\\",
+      "IVIROOTDIR64": "C:\\Program Files\\IVI Foundation\\IVI\\",
+      "LOCALAPPDATA": "C:\\windows\\system32\\config\\systemprofile\\AppData\\Local",
+      "OPENSSL_CONF": "C:\\Program Files (x86)\\wapt\\openssl.cnf",
+      "PROGRAMFILES": "C:\\Program Files (x86)",
+      "PROGRAMW6432": "C:\\Program Files",
+      "PSMODULEPATH": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\windows\\system32\\WindowsPowerShell\\v1.0\\Modules",
+      "VXIPNPPATH64": "C:\\Program Files\\IVI Foundation\\VISA\\",
+      "ALLUSERSPROFILE": "C:\\ProgramData",
+      "EQ_LIBRARY_PATH": "c:\\program files\\scilab-5.5.2\\gcc\\x86_64-w64-mingw32\\lib;",
+      "PROCESSOR_LEVEL": "6",
+      "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+      "ZES_ENABLE_SYSMAN": "1",
+      "COMMONPROGRAMFILES": "C:\\Program Files (x86)\\Common Files",
+      "COMMONPROGRAMW6432": "C:\\Program Files\\Common Files",
+      "NIEXTCCOMPILERSUPP": "C:\\Program Files (x86)\\National Instruments\\Shared\\ExternalCompilerSupport\\C\\",
+      "PROCESSOR_REVISION": "9705",
+      "GENICAM_GENTL32_PATH": "C:\\Program Files (x86)\\Jeulin\\Cinéris",
+      "NUMBER_OF_PROCESSORS": "8",
+      "PROCESSOR_IDENTIFIER": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+      "PROCESSOR_ARCHITECTURE": "x86",
+      "PROCESSOR_ARCHITEW6432": "AMD64",
+      "COMMONPROGRAMFILES(X86)": "C:\\Program Files (x86)\\Common Files",
+      "CRYPTOGRAPHY_OPENSSL_NO_LEGACY": "1"
+    },
+    "os_name": "Windows 10 Pro Education",
+    "cpu_name": "8 x 12th Gen Intel(R) Core(TM) i3-12100T [12MB] (x86)",
+    "monitors": [
+      {
+        "name": "PHL 221B8L",
+        "size": "48 x 27",
+        "b64_edid": "AP///////wBBDB0J25YAAAkiAQOAMBt4KtZBolpTnyYNUFS/7wDRwLMAlQCBgIFAgcABAQEBAjqAGHE4LUBYLEUA3QwRAAAeAAAA/wBVSzAyNDA5MDM4NjE5AAAA/ABQSEwgMjIxQjhMCiAgAAAA/QAwSx5VEgAKICAgICAgAQs=",
+        "serialno": "UK02409038619",
+        "resolution": "1920 x 1080",
+        "manufactured": 2024,
+        "manufacturer": "PHL"
+      }
+    ],
+    "platform": "Windows",
+    "serial_nr": "8CC4121B28",
+    "uac_level": "1",
+    "bios_infos": {
+      "uuid": "6ce5e22b-7746-40b9-86ed-adbfb5fb768d",
+      "serial": "8CC4121B28",
+      "bios_date": "11/05/2026",
+      "bios_vendor": "HP",
+      "productname": "HP Pro Mini 400 G9 Desktop PC",
+      "bios_release": "24.1",
+      "bios_version": "U23 Ver. 02.24.01",
+      "manufacturer": "HP",
+      "board_assettag": "",
+      "board_serialnr": "PQSUN0G8JJB1DI",
+      "board_productname": "8955",
+      "board_manufacturer": "HP"
+    },
+    "os_version": "10.0.19045",
+    "updated_on": "2026-12-08T16:03:20.653757+00:00",
+    "description": null,
+    "domain_name": "TLPU048.etab.local",
+    "local_users": [
+      "Administrateur",
+      "DefaultAccount",
+      "defaultuser0",
+      "Invité",
+      "WDAGUtilityAccount"
+    ],
+    "local_groups": {
+      "Invités": [
+        "B112-P12\\Invité"
+      ],
+      "IIS_IUSRS": [
+        "AUTORITE NT\\IUSR"
+      ],
+      "Duplicateurs": [],
+      "Utilisateurs": [
+        "AUTORITE NT\\INTERACTIF",
+        "AUTORITE NT\\Utilisateurs authentifiés",
+        "TLPU048\\Utilisateurs du domaine",
+        "B112-P12\\defaultuser0"
+      ],
+      "Administrateurs": [
+        "B112-P12\\Administrateur",
+        "TLPU048\\Admins du domaine",
+        "TLPU048\\Referents"
+      ],
+      "Administrateurs Hyper-V": [],
+      "Opérateurs de sauvegarde": [],
+      "Utilisateurs avec pouvoir": [],
+      "Opérateurs de chiffrement": [],
+      "System Managed Accounts Group": [
+        "B112-P12\\DefaultAccount"
+      ],
+      "Utilisateurs du Bureau à distance": [],
+      "Utilisateurs de gestion à distance": [],
+      "Opérateurs de configuration réseau": [],
+      "Lecteurs des journaux d’événements": [],
+      "Utilisateurs du modèle COM distribué": [],
+      "Utilisateurs du journal de performances": [],
+      "Utilisateurs de l’Analyseur de performances": [],
+      "Opérateurs d'assistance de contrôle d'accès": [],
+      "Proposer des applications d’assistance à distance": [
+        "TLPU048\\PmadAtos",
+        "TLPU048\\Referents"
+      ]
+    },
+    "repositories": "https://A003-labo.TLPU048.etab.local/wapt",
+    "computer_fqdn": "b112-p12.tlpu048.etab.local",
+    "computer_name": "b112-p12",
+    "computer_ad_dn": "CN=b112-p12,OU=PC,OU=Lycee,DC=TLPU048,DC=etab,DC=local",
+    "cpu_identifier": "Intel64 Family 6 Model 151 Stepping 5",
+    "local_profiles": [
+      {
+        "sid": "S-1-5-18",
+        "user": "AUTORITE NT\\Système",
+        "profile_path": "C:\\windows\\system32\\config\\systemprofile"
+      },
+      {
+        "sid": "S-1-5-19",
+        "user": "AUTORITE NT\\SERVICE LOCAL",
+        "profile_path": "C:\\windows\\ServiceProfiles\\LocalService"
+      },
+      {
+        "sid": "S-1-5-20",
+        "user": "AUTORITE NT\\SERVICE RÉSEAU",
+        "profile_path": "C:\\windows\\ServiceProfiles\\NetworkService"
+      },
+      {
+        "sid": "S-1-5-21-4237002480-2582090072-777030562-1012",
+        "user": "B112-P12\\defaultuser0",
+        "profile_path": "C:\\Users\\defaultuser0"
+      },
+      {
+        "sid": "S-1-5-21-4237002480-2582090072-777030562-500",
+        "user": "B112-P12\\Administrateur",
+        "profile_path": "C:\\Users\\Administrateur"
+      }
+    ],
+    "netbios_domain": "TLPU048",
+    "profiles_users": [
+      "AUTORITE NT\\Système",
+      "AUTORITE NT\\SERVICE LOCAL",
+      "AUTORITE NT\\SERVICE RÉSEAU",
+      "B112-P12\\defaultuser0",
+      "B112-P12\\Administrateur"
+    ],
+    "workgroup_name": "AUTORITE NT",
+    "os_release_name": "22H2",
+    "windows_version": "10.0.19045",
+    "computer_ad_site": "TLPU048",
+    "registered_owner": "Utilisateur Windows",
+    "domain_controller": "\\\\TLPU048-DC1.TLPU048.etab.local",
+    "installation_date": "2024-11-27T18:12:10",
+    "wua_agent_version": "10.0.19041.3693",
+    "domain_info_source": "history",
+    "system_productname": "HP Pro Mini 400 G9 Desktop PC",
+    "system_manufacturer": "HP",
+    "windows_version_ubr": "6456",
+    "local_administrators": [
+      "Administrateur"
+    ],
+    "windows_version_full": "10.0.19045.6456",
+    "windows_product_infos": {
+      "key_match": true,
+      "product_id": "00378-40000-00001-AA096",
+      "product_key": "V99V2-T7QHX-39TVH-BPKV4-2KDFB",
+      "product_partnr": "\u000e[RS1]X21-",
+      "product_source": "Installed from Volume media."
+    },
+    "windows_startup_items": {
+      "run": [
+        {
+          "name": "SecurityHealth",
+          "command": "%windir%\\system32\\SecurityHealthSystray.exe"
+        },
+        {
+          "name": "Scilab",
+          "command": "\"C:\\Scilab\\scilab.bat\""
+        },
+        {
+          "name": "RtkAudUService",
+          "command": "\"C:\\windows\\System32\\DriverStore\\FileRepository\\realtekservice.inf_amd64_de1d373bb7e848dd\\RtkAudUService64.exe\" -background"
+        }
+      ],
+      "common_startup": [
+        {
+          "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Easy Interactive Driver Ver.1.10.lnk",
+          "command": "\"C:\\Program Files (x86)\\EPSON Projector\\Easy Interactive Driver\\EIN_DRV.exe\" "
+        },
+        {
+          "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\NI Error Reporting.lnk",
+          "command": "\"C:\\Program Files (x86)\\National Instruments\\Shared\\NI Error Reporting\\nierserver.exe\" "
+        },
+        {
+          "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\OCS Inventory NG Systray.lnk",
+          "command": "\"C:\\Program Files (x86)\\OCS Inventory Agent\\OcsSystray.exe\" "
+        },
+        {
+          "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\WAPT session setup.lnk",
+          "command": "\"C:\\Program Files (x86)\\wapt\\wapt-get.exe\" session-setup ALL --hide"
+        }
+      ]
+    },
+    "registered_organization": "RRA",
+    "domain_controller_address": "\\\\172.19.37.2",
+    "windows_version_releaseid": "2009",
+    "windows_version_prettyname": "22H2"
+  },
+  "last_logged_on_user": "TLPU048\\lisa.cottaz"
+}

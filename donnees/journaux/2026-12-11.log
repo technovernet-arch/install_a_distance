@@ -1,0 +1,89 @@
+[00:15:31] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[00:46:01] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[01:16:32] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[01:47:02] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[02:17:32] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[02:36:59] Exploration du réseau : 5 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[02:48:03] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[03:18:33] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[03:49:03] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[04:19:33] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[04:50:04] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[05:20:34] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[05:51:05] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[06:21:35] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[06:52:05] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[07:22:35] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[07:53:06] Synchronisation WAPT : 157 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[08:15:03] ===== Actualiser l'état sur 1 PC =====
+[08:15:03] Actualiser l'état terminé – OK : 1
+[08:15:41] Synchronisation WAPT : 157 postes, 1 en erreur, 10 à mettre à jour, 0 nouveau(x)
+[08:20:43] Synchronisation WAPT : 157 postes, 1 en erreur, 25 à mettre à jour, 0 nouveau(x)
+[08:21:30] Synchronisation WAPT : 157 postes, 1 en erreur, 24 à mettre à jour, 0 nouveau(x)
+[08:21:40] ===== Allumer sur 1 PC =====
+[08:21:41] [A003-5-P09] Magic packet envoyé à 48:9E:BD:A1:17:7F via 172.22.119.255
+[08:22:05] ===== Vérifier WAPT sur les postes (présence et version) sur 9 PC =====
+[08:22:06] [CV23-SVTPORT-06] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.4.0.14134
+[08:22:06] [CV23-SVTPORT-06] OK : WAPT 2.4.0.14134
+[08:22:15] [CV22-SVTPORT-05] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] [CV23-SVTPORT-9b] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] [CV23-SVTPORT-05] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] [CV22-SVTPORT-01] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] [CV23-SVTPORT-07] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] [CV23-SVTPORT-02] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] [CV22-SVTPORT-04] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] [CV23-SVTPORT-01] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:15] Vérifier WAPT sur les postes (présence et version) terminé – ERREUR : 8 | OK : 1
+[08:24:46] [A003-5-P09] ERREUR : Pas de réponse après 180 s
+[08:24:46] Allumer terminé – ERREUR : 1
+[08:39:07] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[08:51:38] Synchronisation WAPT : 157 postes, 1 en erreur, 24 à mettre à jour, 0 nouveau(x)
+[09:22:08] Synchronisation WAPT : 157 postes, 1 en erreur, 24 à mettre à jour, 0 nouveau(x)
+[09:52:38] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[10:01:07] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[10:17:37] Exploration du réseau : 2 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[10:23:09] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[10:53:39] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[11:23:06] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[11:24:09] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[11:54:39] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[11:55:09] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[12:25:09] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[12:54:28] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[13:24:49] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[13:45:48] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[13:53:02] Synchronisation WAPT : 157 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[13:53:27] [A003-7-P15] CSV mis à jour (A003.csv) : A003-7-P15,C0:18:03:B4:1E:57 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:25:C8; MAC ajoutée(s) : C0:18:03:B4:1E:57
+[13:53:34] [A003-1-P01] CSV mis à jour (A003.csv) : A003-1-P01,C0:18:03:B4:24:FF – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:27:EF; MAC ajoutée(s) : C0:18:03:B4:24:FF
+[13:53:34] [A003-1-P02] CSV mis à jour (A003.csv) : A003-1-P02,C0:18:03:B4:27:EF – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:24:FF; MAC ajoutée(s) : C0:18:03:B4:27:EF
+[13:53:34] [A003-2-P03] CSV mis à jour (A003.csv) : A003-2-P03,C0:18:03:B4:25:C8 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:1E:57; MAC ajoutée(s) : C0:18:03:B4:25:C8
+[13:53:34] [A003-2-P04] CSV mis à jour (A003.csv) : A003-2-P04,C0:18:03:B4:23:E0 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:2B:AD; MAC ajoutée(s) : C0:18:03:B4:23:E0
+[13:53:34] [A003-4-P07] CSV mis à jour (A003.csv) : A003-4-P07,C0:18:03:B4:26:44 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:2C:3A; MAC ajoutée(s) : C0:18:03:B4:26:44
+[13:53:34] [A003-4-P08] CSV mis à jour (A003.csv) : A003-4-P08,C0:18:03:B4:28:67 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:28:62; MAC ajoutée(s) : C0:18:03:B4:28:67
+[13:53:34] [A003-5-P09] CSV mis à jour (A003.csv) : A003-5-P09,C0:18:03:B4:26:9E – MAC retirée(s), inconnue(s) de WAPT pour ce poste : 48:9E:BD:A1:17:7F; MAC ajoutée(s) : C0:18:03:B4:26:9E
+[13:53:34] [A003-5-P10] CSV mis à jour (A003.csv) : A003-5-P10,48:9E:BD:A1:17:7F – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:26:9E; MAC ajoutée(s) : 48:9E:BD:A1:17:7F
+[13:53:34] [A003-6-P11] CSV mis à jour (A003.csv) : A003-6-P11,C0:18:03:B4:28:62 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:28:67; MAC ajoutée(s) : C0:18:03:B4:28:62
+[13:53:34] [A003-6-P12] CSV mis à jour (A003.csv) : A003-6-P12,C0:18:03:B4:2C:3A – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:26:44; MAC ajoutée(s) : C0:18:03:B4:2C:3A
+[13:53:34] [A003-7-P13] CSV mis à jour (A003.csv) : A003-7-P13,C0:18:03:B4:2B:AD – MAC retirée(s), inconnue(s) de WAPT pour ce poste : 48:9E:BD:A1:18:8F; MAC ajoutée(s) : C0:18:03:B4:2B:AD
+[13:53:34] [A003-7-P14] CSV mis à jour (A003-bis.csv, A003.csv) : A003-7-P14,48:9E:BD:A1:15:BC – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:23:E0; MAC ajoutée(s) : 48:9E:BD:A1:15:BC
+[13:53:34] [A003-3-P05] CSV non modifié : déjà à jour
+[13:53:34] [A003-3-P06] CSV non modifié : déjà à jour
+[13:54:07] ===== Actualiser l'état sur 1 PC =====
+[13:54:07] Actualiser l'état terminé – OK : 1
+[13:54:10] ===== Vérifier les sessions sur 1 PC =====
+[13:54:10] [A003-3-P06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsLoggedon.exe" -accepteula -nobanner -l -x \\A003-3-P06
+[13:54:11] [A003-3-P06] Code retour = 0
+[13:54:11] Connecting to Registry of \\A003-3-P06...                                                                              Users logged on locally:
+[13:54:11]      	NT SERVICE\SQLTELEMETRY$TEW_SQLEXPRESS
+[13:54:11] Vérifier les sessions terminé – OK : 1
+[13:54:18] Synchronisation WAPT : 157 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[14:11:20] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[14:24:24] Synchronisation WAPT : 157 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[14:43:21] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[14:54:54] Synchronisation WAPT : 157 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[14:59:21] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[15:25:25] Synchronisation WAPT : 157 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[15:33:49] Synchronisation WAPT : 157 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[16:04:17] Synchronisation WAPT : 157 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[16:34:48] Synchronisation WAPT : 157 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[17:05:14] Synchronisation WAPT : 157 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)

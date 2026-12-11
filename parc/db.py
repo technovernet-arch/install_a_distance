@@ -1,0 +1,379 @@
+"""Base SQLite : salles, PC, historique des actions, parametres."""
+
+import re
+import sqlite3
+import threading
+from datetime import datetime
+from pathlib import Path
+
+from .config import DEFAULTS
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS salles (
+    id        INTEGER PRIMARY KEY,
+    nom       TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    broadcast TEXT NOT NULL DEFAULT '',
+    notes     TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS pcs (
+    id               INTEGER PRIMARY KEY,
+    nom              TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    mac              TEXT NOT NULL DEFAULT '',
+    ip               TEXT NOT NULL DEFAULT '',
+    salle_id         INTEGER REFERENCES salles(id) ON DELETE SET NULL,
+    modele           TEXT NOT NULL DEFAULT '',
+    numero_serie     TEXT NOT NULL DEFAULT '',
+    date_achat       TEXT NOT NULL DEFAULT '',
+    fin_garantie     TEXT NOT NULL DEFAULT '',
+    notes            TEXT NOT NULL DEFAULT '',
+    etat             TEXT NOT NULL DEFAULT '',
+    utilisateur      TEXT NOT NULL DEFAULT '',
+    derniere_vue     TEXT NOT NULL DEFAULT '',
+    dernier_resultat TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS historique (
+    id      INTEGER PRIMARY KEY,
+    date    TEXT NOT NULL,
+    pc_id   INTEGER REFERENCES pcs(id) ON DELETE CASCADE,
+    pc_nom  TEXT NOT NULL,
+    action  TEXT NOT NULL,
+    statut  TEXT NOT NULL,
+    detail  TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_historique_pc ON historique(pc_id, date);
+CREATE TABLE IF NOT EXISTS tickets (
+    id           INTEGER PRIMARY KEY,
+    pc_id        INTEGER REFERENCES pcs(id) ON DELETE SET NULL,
+    pc_nom       TEXT NOT NULL DEFAULT '',        -- conserve si le PC est supprime
+    salle_id     INTEGER REFERENCES salles(id) ON DELETE SET NULL,
+    titre        TEXT NOT NULL,
+    categorie    TEXT NOT NULL DEFAULT '',
+    priorite     TEXT NOT NULL DEFAULT 'Normale',
+    statut       TEXT NOT NULL DEFAULT 'Ouvert',
+    hors_service INTEGER NOT NULL DEFAULT 0,      -- 1 = PC inutilisable en attendant la reparation
+    signale_par  TEXT NOT NULL DEFAULT '',
+    description  TEXT NOT NULL DEFAULT '',
+    resolution   TEXT NOT NULL DEFAULT '',
+    cree_le      TEXT NOT NULL,
+    maj_le       TEXT NOT NULL,
+    resolu_le    TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_tickets_pc ON tickets(pc_id);
+CREATE TABLE IF NOT EXISTS tickets_suivi (
+    id        INTEGER PRIMARY KEY,
+    ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+    date      TEXT NOT NULL,
+    texte     TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS groupes (
+    id        INTEGER PRIMARY KEY,
+    nom       TEXT NOT NULL,
+    parent_id INTEGER REFERENCES groupes(id) ON DELETE SET NULL,
+    notes     TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS parametres (
+    cle    TEXT PRIMARY KEY,
+    valeur TEXT NOT NULL
+);
+"""
+
+# Colonnes ajoutees apres la premiere version (creees automatiquement sur une base existante).
+COLONNES_AJOUTEES = {
+    "decouvert":   "INTEGER NOT NULL DEFAULT 0",   # 1 = trouve sur le reseau / dans WAPT, pas encore range
+    "wapt_uuid":   "TEXT NOT NULL DEFAULT ''",
+    "fabricant":   "TEXT NOT NULL DEFAULT ''",
+    "os":          "TEXT NOT NULL DEFAULT ''",
+    "cpu":         "TEXT NOT NULL DEFAULT ''",
+    "ram":         "TEXT NOT NULL DEFAULT ''",
+    "wapt_statut": "TEXT NOT NULL DEFAULT ''",     # OK / TO-UPGRADE / ERROR / '' (absent)
+    "wapt_detail": "TEXT NOT NULL DEFAULT ''",     # paquets en erreur ou a mettre a jour
+    "wapt_vu":     "TEXT NOT NULL DEFAULT ''",     # derniere remontee de l'agent WAPT
+    "annee_dotation": "TEXT NOT NULL DEFAULT ''",  # saisie a la main (onglet Salle)
+    "wapt_version": "TEXT NOT NULL DEFAULT ''",    # lue sur le poste : '2.6.1', 'Non installé', '' (non verifie)
+    "wapt_verifie": "TEXT NOT NULL DEFAULT ''",    # date de cette verification
+    "nom_reseau":  "TEXT NOT NULL DEFAULT ''",     # nom du PC qui repond a son IP (NetBIOS, sinon DNS inverse)
+    "nom_reseau_source": "TEXT NOT NULL DEFAULT ''",   # 'NetBIOS' (fiable) ou 'DNS' (peut etre ancien)
+    "mac_reseau":  "TEXT NOT NULL DEFAULT ''",     # MAC annoncee par NetBIOS
+    "nom_verifie": "TEXT NOT NULL DEFAULT ''",     # date de cette verification
+    "wapt_nom":    "TEXT NOT NULL DEFAULT ''",     # nom du poste dans WAPT
+    "wapt_macs":   "TEXT NOT NULL DEFAULT ''",     # cartes physiques du poste selon WAPT (LAN, Wi-Fi)
+    "macs_autres": "TEXT NOT NULL DEFAULT ''",     # MAC des autres cartes du PC (colonnes 3+ du CSV)
+}
+
+PC_FIELDS = ("nom", "mac", "ip", "salle_id", "modele", "numero_serie", "date_achat",
+             "fin_garantie", "notes", "etat", "utilisateur", "derniere_vue", "dernier_resultat",
+             *COLONNES_AJOUTEES)
+EXPLORATION = -1   # salle virtuelle : machines decouvertes non rangees
+SALLE_FIELDS = ("nom", "broadcast", "notes", "groupe_id")
+TICKET_FIELDS = ("pc_id", "pc_nom", "salle_id", "titre", "categorie", "priorite", "statut", "hors_service",
+                 "signale_par", "description", "resolution", "cree_le", "maj_le", "resolu_le")
+GROUPE_FIELDS = ("nom", "parent_id", "notes")
+SEPARATEUR = " › "   # dans les chemins "Lycée › Bâtiment A › A003"
+
+
+def maintenant():
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def normaliser_mac(texte):
+    """'84-69-93-48-7f-3d' -> '84:69:93:48:7F:3D'. Leve ValueError si invalide. '' accepte."""
+    brut = re.sub(r"[:\-.\s]", "", texte or "").upper()
+    if not brut:
+        return ""
+    if not re.fullmatch(r"[0-9A-F]{12}", brut):
+        raise ValueError(f"adresse MAC invalide : {texte!r}")
+    return ":".join(brut[i:i + 2] for i in range(0, 12, 2))
+
+
+class Database:
+    def __init__(self, path: Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.conn = sqlite3.connect(str(path), check_same_thread=False)
+        self.conn.row_factory = sqlite3.Row
+        self.lock = threading.RLock()
+        with self.lock, self.conn:
+            self.conn.execute("PRAGMA foreign_keys = ON")
+            self.conn.executescript(SCHEMA)
+            colonnes = {r[1] for r in self.conn.execute("PRAGMA table_info(pcs)")}
+            for nom, definition in COLONNES_AJOUTEES.items():   # base creee par une version precedente
+                if nom not in colonnes:
+                    self.conn.execute(f"ALTER TABLE pcs ADD COLUMN {nom} {definition}")
+            if "groupe_id" not in {r[1] for r in self.conn.execute("PRAGMA table_info(salles)")}:
+                # hierarchie (Lycee / College > batiments > salles) ajoutee apres la premiere version
+                self.conn.execute("ALTER TABLE salles ADD COLUMN groupe_id INTEGER "
+                                  "REFERENCES groupes(id) ON DELETE SET NULL")
+
+    # ------------------------------------------------------------ bas niveau
+    def query(self, sql, args=()):
+        with self.lock:
+            return [dict(r) for r in self.conn.execute(sql, args)]
+
+    def execute(self, sql, args=()):
+        with self.lock, self.conn:
+            return self.conn.execute(sql, args).lastrowid
+
+    # ------------------------------------------------------------ parametres
+    def params(self):
+        valeurs = dict(DEFAULTS)
+        valeurs.update({r["cle"]: r["valeur"] for r in self.query("SELECT cle, valeur FROM parametres")})
+        return valeurs
+
+    def set_params(self, valeurs: dict):
+        with self.lock, self.conn:
+            self.conn.executemany(
+                "INSERT INTO parametres(cle, valeur) VALUES(?, ?) "
+                "ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur",
+                [(k, str(v)) for k, v in valeurs.items()])
+
+    # ---------------------------------------------------------------- salles
+    def salles(self):
+        return self.query("""
+            SELECT s.*, COUNT(p.id) AS nb_pc
+            FROM salles s LEFT JOIN pcs p ON p.salle_id = s.id
+            GROUP BY s.id ORDER BY s.nom COLLATE NOCASE""")
+
+    def salle(self, salle_id):
+        rows = self.query("SELECT * FROM salles WHERE id = ?", (salle_id,))
+        return rows[0] if rows else None
+
+    def salle_par_nom(self, nom):
+        rows = self.query("SELECT * FROM salles WHERE nom = ?", (nom,))
+        return rows[0] if rows else None
+
+    def ajouter_salle(self, nom, broadcast="", notes="", groupe_id=None):
+        return self.execute("INSERT INTO salles(nom, broadcast, notes, groupe_id) VALUES(?, ?, ?, ?)",
+                            (nom.strip(), broadcast.strip(), notes, groupe_id))
+
+    def modifier_salle(self, salle_id, **champs):
+        self._update("salles", SALLE_FIELDS, salle_id, champs)
+
+    def supprimer_salle(self, salle_id):
+        self.execute("DELETE FROM salles WHERE id = ?", (salle_id,))
+
+    # --------------------------------------------------------------- groupes
+    def groupes(self):
+        return self.query("SELECT * FROM groupes ORDER BY nom COLLATE NOCASE")
+
+    def groupe(self, groupe_id):
+        rows = self.query("SELECT * FROM groupes WHERE id = ?", (groupe_id,))
+        return rows[0] if rows else None
+
+    def ajouter_groupe(self, nom, parent_id=None, notes=""):
+        return self.execute("INSERT INTO groupes(nom, parent_id, notes) VALUES(?, ?, ?)",
+                            (nom.strip(), parent_id, notes))
+
+    def modifier_groupe(self, groupe_id, **champs):
+        if champs.get("parent_id") is not None and champs["parent_id"] in self.sous_groupes(groupe_id):
+            raise ValueError("un groupe ne peut pas être placé dans lui-même ou dans un de ses sous-groupes")
+        self._update("groupes", GROUPE_FIELDS, groupe_id, champs)
+
+    def supprimer_groupe(self, groupe_id):
+        """Le contenu du groupe (sous-groupes et salles) remonte d'un niveau."""
+        g = self.groupe(groupe_id)
+        if not g:
+            return
+        with self.lock, self.conn:
+            self.conn.execute("UPDATE groupes SET parent_id = ? WHERE parent_id = ?", (g["parent_id"], groupe_id))
+            self.conn.execute("UPDATE salles SET groupe_id = ? WHERE groupe_id = ?", (g["parent_id"], groupe_id))
+            self.conn.execute("DELETE FROM groupes WHERE id = ?", (groupe_id,))
+
+    def sous_groupes(self, groupe_id):
+        """Ensemble du groupe et de tous ses descendants."""
+        enfants = {}
+        for g in self.query("SELECT id, parent_id FROM groupes"):
+            enfants.setdefault(g["parent_id"], []).append(g["id"])
+        resultat, a_voir = set(), [groupe_id]
+        while a_voir:
+            gid = a_voir.pop()
+            if gid not in resultat:
+                resultat.add(gid)
+                a_voir.extend(enfants.get(gid, []))
+        return resultat
+
+    def salles_du_groupe(self, groupe_id):
+        groupes = self.sous_groupes(groupe_id)
+        return [s["id"] for s in self.query("SELECT id, groupe_id FROM salles") if s["groupe_id"] in groupes]
+
+    def chemins(self):
+        """{('g', id): 'Lycée › Bâtiment A', id_salle: 'Lycée › Bâtiment A › A003'}"""
+        groupes = {g["id"]: g for g in self.groupes()}
+
+        def chemin_groupe(gid, vus=()):
+            g = groupes.get(gid)
+            if g is None or gid in vus:
+                return ""
+            parent = chemin_groupe(g["parent_id"], vus + (gid,))
+            return parent + SEPARATEUR + g["nom"] if parent else g["nom"]
+
+        resultat = {("g", gid): chemin_groupe(gid) for gid in groupes}
+        for s in self.query("SELECT id, nom, groupe_id FROM salles"):
+            parent = chemin_groupe(s["groupe_id"])
+            resultat[s["id"]] = parent + SEPARATEUR + s["nom"] if parent else s["nom"]
+        return resultat
+
+    # ------------------------------------------------------------------- pcs
+    def pcs(self, salle_id=None):
+        """salle_id=None -> tous les PC ; 0 -> PC sans salle ; EXPLORATION -> machines decouvertes ;
+        ('g', id) -> PC de toutes les salles du groupe et de ses sous-groupes."""
+        sql = ("SELECT p.*, COALESCE(s.nom, '') AS salle, COALESCE(s.broadcast, '') AS salle_broadcast "
+               "FROM pcs p LEFT JOIN salles s ON s.id = p.salle_id")
+        args = ()
+        if salle_id is None:
+            sql += " WHERE p.decouvert = 0"
+        elif salle_id == 0:
+            sql += " WHERE p.salle_id IS NULL AND p.decouvert = 0"
+        elif salle_id == EXPLORATION:
+            sql += " WHERE p.decouvert = 1"
+        elif isinstance(salle_id, tuple):
+            args = tuple(self.salles_du_groupe(salle_id[1]))
+            sql += f" WHERE p.salle_id IN ({','.join('?' * len(args)) or 'NULL'})"
+        else:
+            sql += " WHERE p.salle_id = ?"
+            args = (salle_id,)
+        return self.query(sql + " ORDER BY p.nom COLLATE NOCASE", args)
+
+    def pcs_par_ids(self, ids):
+        if not ids:
+            return []
+        marks = ",".join("?" * len(ids))
+        return self.query(
+            "SELECT p.*, COALESCE(s.nom, '') AS salle, COALESCE(s.broadcast, '') AS salle_broadcast "
+            f"FROM pcs p LEFT JOIN salles s ON s.id = p.salle_id WHERE p.id IN ({marks}) "
+            "ORDER BY p.nom COLLATE NOCASE", tuple(ids))
+
+    def pc(self, pc_id):
+        rows = self.pcs_par_ids([pc_id])
+        return rows[0] if rows else None
+
+    def pc_par_nom(self, nom):
+        rows = self.query("SELECT * FROM pcs WHERE nom = ?", (nom,))
+        return rows[0] if rows else None
+
+    def ajouter_pc(self, **champs):
+        champs = {k: v for k, v in champs.items() if k in PC_FIELDS}
+        champs["mac"] = normaliser_mac(champs.get("mac", ""))
+        cols = ", ".join(champs)
+        marks = ", ".join("?" * len(champs))
+        return self.execute(f"INSERT INTO pcs({cols}) VALUES({marks})", tuple(champs.values()))
+
+    def modifier_pc(self, pc_id, **champs):
+        if "mac" in champs:
+            champs["mac"] = normaliser_mac(champs["mac"])
+        if champs.get("salle_id") is not None:
+            champs["decouvert"] = 0      # range dans une salle : sort de l'exploration
+        self._update("pcs", PC_FIELDS, pc_id, champs)
+
+    def supprimer_pc(self, pc_id):
+        self.execute("DELETE FROM pcs WHERE id = ?", (pc_id,))
+
+    # ------------------------------------------------------- tickets (maintenance)
+    def tickets(self, pc_id=None, non_resolus=False):
+        sql = ("SELECT t.*, COALESCE(p.nom, t.pc_nom) AS pc, COALESCE(sp.id, t.salle_id) AS salle_actuelle, "
+               "COALESCE(sp.nom, st.nom, '') AS salle "
+               "FROM tickets t LEFT JOIN pcs p ON p.id = t.pc_id "
+               "LEFT JOIN salles sp ON sp.id = p.salle_id LEFT JOIN salles st ON st.id = t.salle_id")
+        conditions, args = [], []
+        if pc_id is not None:
+            conditions.append("t.pc_id = ?")
+            args.append(pc_id)
+        if non_resolus:
+            conditions.append("t.statut != 'Résolu'")
+        if conditions:
+            sql += " WHERE " + " AND ".join(conditions)
+        return self.query(sql + " ORDER BY t.id DESC", tuple(args))
+
+    def ticket(self, ticket_id):
+        rows = self.query("SELECT * FROM tickets WHERE id = ?", (ticket_id,))
+        return rows[0] if rows else None
+
+    def ajouter_ticket(self, **champs):
+        champs = {k: v for k, v in champs.items() if k in TICKET_FIELDS}
+        champs["cree_le"] = champs["maj_le"] = maintenant()
+        if champs.get("statut") == "Résolu":
+            champs["resolu_le"] = champs["maj_le"]
+        cols = ", ".join(champs)
+        return self.execute(f"INSERT INTO tickets({cols}) VALUES({', '.join('?' * len(champs))})",
+                            tuple(champs.values()))
+
+    def modifier_ticket(self, ticket_id, **champs):
+        avant = self.ticket(ticket_id)
+        champs["maj_le"] = maintenant()
+        if "statut" in champs and avant:
+            if champs["statut"] == "Résolu" and avant["statut"] != "Résolu":
+                champs["resolu_le"] = champs["maj_le"]
+            elif champs["statut"] != "Résolu":
+                champs["resolu_le"] = ""
+        self._update("tickets", TICKET_FIELDS + ("maj_le", "resolu_le"), ticket_id, champs)
+
+    def supprimer_ticket(self, ticket_id):
+        self.execute("DELETE FROM tickets WHERE id = ?", (ticket_id,))
+
+    def suivi_ticket(self, ticket_id):
+        return self.query("SELECT * FROM tickets_suivi WHERE ticket_id = ? ORDER BY date, id", (ticket_id,))
+
+    def ajouter_suivi(self, ticket_id, texte):
+        self.execute("INSERT INTO tickets_suivi(ticket_id, date, texte) VALUES(?, ?, ?)",
+                     (ticket_id, maintenant(), texte))
+
+    def maintenance_par_pc(self):
+        """{pc_id: (nb tickets non resolus, hors service)}"""
+        return {r["pc_id"]: (r["n"], bool(r["hs"])) for r in self.query(
+            "SELECT pc_id, COUNT(*) AS n, MAX(hors_service) AS hs FROM tickets "
+            "WHERE statut != 'Résolu' AND pc_id IS NOT NULL GROUP BY pc_id")}
+
+    # ------------------------------------------------------------ historique
+    def ajouter_historique(self, pc_id, pc_nom, action, statut, detail=""):
+        self.execute("INSERT INTO historique(date, pc_id, pc_nom, action, statut, detail) "
+                     "VALUES(?, ?, ?, ?, ?, ?)", (maintenant(), pc_id, pc_nom, action, statut, detail))
+
+    def historique(self, pc_id, limite=500):
+        return self.query("SELECT * FROM historique WHERE pc_id = ? ORDER BY date DESC, id DESC LIMIT ?",
+                          (pc_id, limite))
+
+    # ----------------------------------------------------------------- outil
+    def _update(self, table, autorises, row_id, champs):
+        champs = {k: v for k, v in champs.items() if k in autorises}
+        if not champs:
+            return
+        sets = ", ".join(f"{k} = ?" for k in champs)
+        self.execute(f"UPDATE {table} SET {sets} WHERE id = ?", (*champs.values(), row_id))

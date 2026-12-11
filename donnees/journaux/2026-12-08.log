@@ -1,0 +1,305 @@
+[13:12:23] Exploration du réseau : 5 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[13:12:46] ===== Allumer sur 1 PC =====
+[13:12:48] [B112-P18] Magic packet envoyé à 2C:58:B9:F1:4B:06 via 172.22.119.255
+[13:15:52] [B112-P18] ERREUR : Pas de réponse après 180 s
+[13:15:52] Allumer terminé – ERREUR : 1
+[13:20:09] ===== Vérifier WAPT sur les postes (présence et version) sur 30 PC =====
+[13:20:10] [B112-P04] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P05] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P08] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P03] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P12] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P14] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P11] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P09] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P17] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P02] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P19] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P06] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P07] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P28] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [CR25_B112_PROF] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P26] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P27] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P04] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P25] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P22] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.5.5.15697
+[13:20:10] [B112-P24] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P21] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P20] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:20:10] [B112-P05] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P08] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P03] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P12] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P14] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P11] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P09] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P17] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P02] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P19] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P06] OK : WAPT 2.6.1.17576
+[13:20:10] [B112-P07] OK : WAPT 2.6.1.17576
+[13:20:11] [B112-P28] OK : WAPT 2.6.1.17576
+[13:20:11] [CR25_B112_PROF] OK : WAPT 2.6.1.17576
+[13:20:11] [B112-P10] ERREUR : PC éteint ou injoignable
+[13:20:11] [B112-P13] ERREUR : PC éteint ou injoignable
+[13:20:11] [B112-P26] OK : WAPT 2.6.1.17576
+[13:20:11] [B112-P15] ERREUR : PC éteint ou injoignable
+[13:20:11] [B112-P16] ERREUR : PC éteint ou injoignable
+[13:20:11] [B112-P23] ERREUR : PC éteint ou injoignable
+[13:20:11] [B112-P27] OK : WAPT 2.6.1.17576
+[13:20:11] [B112-P25] OK : WAPT 2.6.1.17576
+[13:20:11] [B112-P22] OK : WAPT 2.5.5.15697
+[13:20:11] [B112-P24] OK : WAPT 2.6.1.17576
+[13:20:11] [B112-P21] OK : WAPT 2.6.1.17576
+[13:20:11] [B112-P20] OK : WAPT 2.6.1.17576
+[13:20:12] [B112-P01] ERREUR : PC éteint ou injoignable
+[13:20:12] [B112-P18] ERREUR : PC éteint ou injoignable
+[13:20:12] [B112-P29] ERREUR : PC éteint ou injoignable
+[13:20:12] Vérifier WAPT sur les postes (présence et version) terminé – OK : 22 | ERREUR : 8
+[13:20:18] ===== Allumer sur 1 PC =====
+[13:20:18] [B112-P23] Magic packet envoyé à 2C:58:B9:F1:4B:03 via 172.22.119.255
+[13:20:43] [B112-P23] OK : Allumé
+[13:20:43] Allumer terminé – OK : 1
+[13:21:17] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[13:21:17] [B112-P23] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[13:21:17] [B112-P23] OK : WAPT 2.6.1.17576
+[13:21:17] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[13:21:34] ===== Installer WAPT sur 1 PC =====
+[13:21:34] [B112-P22] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P22 -u "TLPU048\remymichel.laine" -p "********" \\TLPU048-APP22\Logiciels\WAPT\waptsetup.exe /VERYSILENT
+[13:21:45] Exploration du réseau : 2 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[13:21:55] ===== Allumer sur 1 PC =====
+[13:21:55] ===== Allumer sur 1 PC =====
+[13:21:57] [A002-PROF] OK : Allumé (simulé)
+[13:21:57] Allumer terminé – OK : 1
+[13:21:57] [A003-1-P01] OK : Allumé (simulé)
+[13:21:57] Allumer terminé – OK : 1
+[13:26:14] Installeur WAPT enregistré : C:\Users\REMYMI~1.003\AppData\Local\Temp\claude\572808587a9c7a9f\08ee7a4e-e156-4add-8b14-92189c9cf12d\scratchpad\waptsetup.exe (modifiable dans Fichier → Paramètres)
+[13:38:15] Exploration du réseau : 2 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[13:44:25] Annulation demandée.
+[13:44:25] [B112-P22] Code retour = None
+[13:44:25] [B112-P22] ANNULÉ : Interrompu
+[13:44:25] Installer WAPT terminé – ANNULÉ : 1
+[13:49:31] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[16:58:13] ===== Allumer sur 1 PC =====
+[16:58:15] [B112-P18] Magic packet envoyé à 2C:58:B9:F1:4B:06 via 172.22.119.255
+[16:58:16] ===== Allumer sur 1 PC =====
+[16:58:16] [B112-P19] Magic packet envoyé à 2C:58:B9:F1:4A:82 via 172.22.119.255
+[16:58:38] [B112-P19] OK : Allumé
+[16:58:38] Allumer terminé – OK : 1
+[16:58:38] ===== Allumer sur 1 PC =====
+[16:58:38] [B112-P29] Magic packet envoyé à 2C:58:B9:F1:4A:43 via 172.22.119.255
+[16:58:46] ===== Allumer sur 1 PC =====
+[16:58:46] [B112-P15] Magic packet envoyé à 2C:58:B9:F1:4B:2A via 172.22.119.255
+[16:59:03] [B112-P29] OK : Allumé
+[16:59:03] Allumer terminé – OK : 1
+[16:59:11] [B112-P15] OK : Allumé
+[16:59:11] Allumer terminé – OK : 1
+[16:59:28] Agent WAPT téléchargé depuis https://A003-labo.TLPU048.etab.local/wapt/waptagent.exe (48.3 Mo)
+[16:59:28] ===== Installer WAPT sur 1 PC =====
+[16:59:28] [B112-P22] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P22 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:00:22] [B112-P22] Code retour = 0
+[17:00:22] Connecting to B112-P22...Starting PSEXESVC service on B112-P22...Copying authentication key to B112-P22...Connecting with PsExec service on B112-P22...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P22...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P22...
+[17:00:22] waptagent.exe exited on B112-P22 with error code 0.
+[17:00:22] [B112-P22] OK : WAPT installé
+[17:00:22] Installer WAPT terminé – OK : 1
+[17:00:32] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[17:00:32] [B112-P15] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[17:00:32] [B112-P15] OK : WAPT 2.6.1.17576
+[17:00:32] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[17:00:37] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[17:00:38] [B112-P16] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[17:00:38] [B112-P16] OK : WAPT 2.6.1.17576
+[17:00:38] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[17:00:52] ===== Vérifier WAPT sur les postes (présence et version) sur 1 PC =====
+[17:00:52] [B112-P22] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:00:52] [B112-P22] OK : WAPT 2.6.1.17901
+[17:00:52] Vérifier WAPT sur les postes (présence et version) terminé – OK : 1
+[17:01:18] [B112-P18] ERREUR : Pas de réponse après 180 s
+[17:01:18] Allumer terminé – ERREUR : 1
+[17:02:04] ===== Installer WAPT sur 30 PC =====
+[17:02:04] [B112-P04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P04 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P11 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P06 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P08 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P12 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P13] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P13 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P10 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P14] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P14 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P07 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P15] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P15 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P16] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P16 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P17] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P17 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P19] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P19 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P20] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P20 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P22] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P22 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P21] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P21 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P23] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P23 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P24] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P24 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P09] ERREUR : PC éteint ou injoignable
+[17:02:04] [B112-P03] ERREUR : PC éteint ou injoignable
+[17:02:04] [B112-P25] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P25 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P26] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P26 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P27] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P27 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:04] [B112-P02] ERREUR : PC éteint ou injoignable
+[17:02:05] [B112-P28] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P28 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:05] [B112-P29] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P29 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:05] [B112-P01] ERREUR : PC éteint ou injoignable
+[17:02:05] [B112-P05] ERREUR : PC éteint ou injoignable
+[17:02:05] [CR25_B112_PROF] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CR25_B112_PROF -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:02:06] [B112-P18] ERREUR : PC éteint ou injoignable
+[17:02:54] [B112-P27] Code retour = 0
+[17:02:54] Connecting to B112-P27...Starting PSEXESVC service on B112-P27...Copying authentication key to B112-P27...Connecting with PsExec service on B112-P27...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P27...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P27...
+[17:02:54] waptagent.exe exited on B112-P27 with error code 0.
+[17:02:54] [B112-P27] OK : WAPT installé
+[17:02:55] [B112-P13] Code retour = 0
+[17:02:55] Connecting to B112-P13...Starting PSEXESVC service on B112-P13...Copying authentication key to B112-P13...Connecting with PsExec service on B112-P13...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P13...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P13...
+[17:02:55] waptagent.exe exited on B112-P13 with error code 0.
+[17:02:55] [B112-P13] OK : WAPT installé
+[17:02:55] [B112-P22] Code retour = 0
+[17:02:55] Connecting to B112-P22...Starting PSEXESVC service on B112-P22...Copying authentication key to B112-P22...Connecting with PsExec service on B112-P22...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P22...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P22...
+[17:02:55] waptagent.exe exited on B112-P22 with error code 0.
+[17:02:55] [B112-P22] OK : WAPT installé
+[17:02:57] [B112-P06] Code retour = 0
+[17:02:57] Connecting to B112-P06...Starting PSEXESVC service on B112-P06...Copying authentication key to B112-P06...Connecting with PsExec service on B112-P06...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P06...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P06...
+[17:02:57] waptagent.exe exited on B112-P06 with error code 0.
+[17:02:57] [B112-P06] OK : WAPT installé
+[17:02:57] [B112-P08] Code retour = 0
+[17:02:57] Connecting to B112-P08...Starting PSEXESVC service on B112-P08...Copying authentication key to B112-P08...Connecting with PsExec service on B112-P08...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P08...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P08...
+[17:02:57] waptagent.exe exited on B112-P08 with error code 0.
+[17:02:58] [B112-P08] OK : WAPT installé
+[17:02:58] [B112-P28] Code retour = 0
+[17:02:58] Connecting to B112-P28...Starting PSEXESVC service on B112-P28...Copying authentication key to B112-P28...Connecting with PsExec service on B112-P28...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P28...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P28...
+[17:02:58] waptagent.exe exited on B112-P28 with error code 0.
+[17:02:58] [B112-P28] OK : WAPT installé
+[17:02:58] [B112-P17] Code retour = 0
+[17:02:58] Connecting to B112-P17...Starting PSEXESVC service on B112-P17...Copying authentication key to B112-P17...Connecting with PsExec service on B112-P17...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P17...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P17...
+[17:02:58] waptagent.exe exited on B112-P17 with error code 0.
+[17:02:58] [B112-P17] OK : WAPT installé
+[17:02:59] [B112-P14] Code retour = 0
+[17:02:59] Connecting to B112-P14...Starting PSEXESVC service on B112-P14...Copying authentication key to B112-P14...Connecting with PsExec service on B112-P14...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P14...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P14...
+[17:02:59] waptagent.exe exited on B112-P14 with error code 0.
+[17:02:59] [B112-P14] OK : WAPT installé
+[17:03:01] [B112-P07] Code retour = 0
+[17:03:01] Connecting to B112-P07...Starting PSEXESVC service on B112-P07...Copying authentication key to B112-P07...Connecting with PsExec service on B112-P07...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P07...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P07...
+[17:03:01] waptagent.exe exited on B112-P07 with error code 0.
+[17:03:01] [B112-P07] OK : WAPT installé
+[17:03:02] [B112-P26] Code retour = 0
+[17:03:02] Connecting to B112-P26...Starting PSEXESVC service on B112-P26...Copying authentication key to B112-P26...Connecting with PsExec service on B112-P26...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P26...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P26...
+[17:03:02] waptagent.exe exited on B112-P26 with error code 0.
+[17:03:02] [B112-P26] OK : WAPT installé
+[17:03:02] [B112-P12] Code retour = 0
+[17:03:02] Connecting to B112-P12...Starting PSEXESVC service on B112-P12...Copying authentication key to B112-P12...Connecting with PsExec service on B112-P12...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P12...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P12...
+[17:03:02] waptagent.exe exited on B112-P12 with error code 0.
+[17:03:02] [B112-P12] OK : WAPT installé
+[17:03:02] [B112-P11] Code retour = 0
+[17:03:02] Connecting to B112-P11...Starting PSEXESVC service on B112-P11...Copying authentication key to B112-P11...Connecting with PsExec service on B112-P11...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P11...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P11...
+[17:03:02] waptagent.exe exited on B112-P11 with error code 0.
+[17:03:02] [B112-P11] OK : WAPT installé
+[17:03:03] [B112-P04] Code retour = 0
+[17:03:03] Connecting to B112-P04...Starting PSEXESVC service on B112-P04...Copying authentication key to B112-P04...Connecting with PsExec service on B112-P04...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P04...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P04...
+[17:03:03] waptagent.exe exited on B112-P04 with error code 0.
+[17:03:03] [B112-P04] OK : WAPT installé
+[17:03:05] [B112-P29] Code retour = 0
+[17:03:05] Connecting to B112-P29...Starting PSEXESVC service on B112-P29...Copying authentication key to B112-P29...Connecting with PsExec service on B112-P29...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P29...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P29...
+[17:03:05] waptagent.exe exited on B112-P29 with error code 0.
+[17:03:05] [B112-P29] OK : WAPT installé
+[17:03:06] [B112-P16] Code retour = 0
+[17:03:06] Connecting to B112-P16...Starting PSEXESVC service on B112-P16...Copying authentication key to B112-P16...Connecting with PsExec service on B112-P16...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P16...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P16...
+[17:03:06] waptagent.exe exited on B112-P16 with error code 0.
+[17:03:06] [B112-P16] OK : WAPT installé
+[17:03:06] [B112-P15] Code retour = 0
+[17:03:06] Connecting to B112-P15...Starting PSEXESVC service on B112-P15...Copying authentication key to B112-P15...Connecting with PsExec service on B112-P15...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P15...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P15...
+[17:03:06] waptagent.exe exited on B112-P15 with error code 0.
+[17:03:06] [B112-P15] OK : WAPT installé
+[17:03:08] [B112-P10] Code retour = 0
+[17:03:08] Connecting to B112-P10...Starting PSEXESVC service on B112-P10...Copying authentication key to B112-P10...Connecting with PsExec service on B112-P10...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P10...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P10...
+[17:03:08] waptagent.exe exited on B112-P10 with error code 0.
+[17:03:08] [B112-P10] OK : WAPT installé
+[17:03:08] [B112-P20] Code retour = 0
+[17:03:08] Connecting to B112-P20...Starting PSEXESVC service on B112-P20...Copying authentication key to B112-P20...Connecting with PsExec service on B112-P20...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P20...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P20...
+[17:03:08] waptagent.exe exited on B112-P20 with error code 0.
+[17:03:08] [B112-P20] OK : WAPT installé
+[17:03:09] [B112-P25] Code retour = 0
+[17:03:09] Connecting to B112-P25...Starting PSEXESVC service on B112-P25...Copying authentication key to B112-P25...Connecting with PsExec service on B112-P25...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P25...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P25...
+[17:03:09] waptagent.exe exited on B112-P25 with error code 0.
+[17:03:09] [B112-P25] OK : WAPT installé
+[17:03:10] [B112-P23] Code retour = 0
+[17:03:10] Connecting to B112-P23...Starting PSEXESVC service on B112-P23...Copying authentication key to B112-P23...Connecting with PsExec service on B112-P23...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P23...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P23...
+[17:03:10] waptagent.exe exited on B112-P23 with error code 0.
+[17:03:10] [B112-P23] OK : WAPT installé
+[17:03:10] [B112-P24] Code retour = 0
+[17:03:10] Connecting to B112-P24...Starting PSEXESVC service on B112-P24...Copying authentication key to B112-P24...Connecting with PsExec service on B112-P24...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P24...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P24...
+[17:03:10] waptagent.exe exited on B112-P24 with error code 0.
+[17:03:10] [B112-P24] OK : WAPT installé
+[17:03:11] [B112-P19] Code retour = 0
+[17:03:11] Connecting to B112-P19...Starting PSEXESVC service on B112-P19...Copying authentication key to B112-P19...Connecting with PsExec service on B112-P19...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P19...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P19...
+[17:03:11] waptagent.exe exited on B112-P19 with error code 0.
+[17:03:11] [B112-P19] OK : WAPT installé
+[17:03:12] [B112-P21] Code retour = 0
+[17:03:12] Connecting to B112-P21...Starting PSEXESVC service on B112-P21...Copying authentication key to B112-P21...Connecting with PsExec service on B112-P21...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P21...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P21...
+[17:03:12] waptagent.exe exited on B112-P21 with error code 0.
+[17:03:12] [B112-P21] OK : WAPT installé
+[17:03:13] [CR25_B112_PROF] Code retour = 0
+[17:03:13] Connecting to CR25_B112_PROF...Starting PSEXESVC service on CR25_B112_PROF...Copying authentication key to CR25_B112_PROF...Connecting with PsExec service on CR25_B112_PROF...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CR25_B112_PROF...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CR25_B112_PROF...
+[17:03:13] waptagent.exe exited on CR25_B112_PROF with error code 0.
+[17:03:13] [CR25_B112_PROF] OK : WAPT installé
+[17:03:13] Installer WAPT terminé – OK : 24 | ERREUR : 6
+[17:16:56] ===== Vérifier WAPT sur les postes (présence et version) sur 30 PC =====
+[17:16:57] [B112-P10] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P07] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P17] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P15] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P04] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P13] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P07] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P11] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P06] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P08] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P16] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P10] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P09] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17576
+[17:16:57] [B112-P12] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P14] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P20] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P19] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P21] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P23] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P22] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P25] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P24] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P26] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P17] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P29] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [CR25_B112_PROF] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P28] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P27] WAPT trouvé dans C:\Program Files (x86)\wapt : 2.6.1.17901
+[17:16:57] [B112-P15] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P04] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P13] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P03] ERREUR : PC éteint ou injoignable
+[17:16:57] [B112-P11] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P06] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P02] ERREUR : PC éteint ou injoignable
+[17:16:57] [B112-P05] ERREUR : PC éteint ou injoignable
+[17:16:57] [B112-P01] ERREUR : PC éteint ou injoignable
+[17:16:57] [B112-P08] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P16] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P12] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P09] OK : WAPT 2.6.1.17576
+[17:16:57] [B112-P14] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P20] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P19] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P21] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P23] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P22] OK : WAPT 2.6.1.17901
+[17:16:57] [B112-P25] OK : WAPT 2.6.1.17901
+[17:16:58] [B112-P24] OK : WAPT 2.6.1.17901
+[17:16:58] [B112-P26] OK : WAPT 2.6.1.17901
+[17:16:58] [B112-P29] OK : WAPT 2.6.1.17901
+[17:16:58] [CR25_B112_PROF] OK : WAPT 2.6.1.17901
+[17:16:58] [B112-P28] OK : WAPT 2.6.1.17901
+[17:16:58] [B112-P27] OK : WAPT 2.6.1.17901
+[17:16:59] [B112-P18] ERREUR : PC éteint ou injoignable
+[17:16:59] Vérifier WAPT sur les postes (présence et version) terminé – OK : 25 | ERREUR : 5
+[23:00:27] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »

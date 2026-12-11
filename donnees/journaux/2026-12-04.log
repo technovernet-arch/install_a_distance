@@ -1,0 +1,51 @@
+[13:19:35] ===== Allumer sur 1 PC =====
+[13:19:36] [A003-7-P14] Magic packet envoyé à C0:18:03:B4:23:E0 via 172.22.119.255
+[13:20:48] Exploration du réseau : 109 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[13:22:38] [A003-7-P14] ERREUR : Pas de réponse après 180 s
+[13:22:38] Allumer terminé – ERREUR : 1
+[13:38:31] Synchronisation WAPT : erreur – identifiants WAPT refusés
+[13:38:48] Synchronisation WAPT : erreur – identifiants WAPT refusés
+[13:43:52] Synchronisation WAPT : erreur – identifiants WAPT refusés
+[13:44:27] Synchronisation WAPT : erreur – certificat client inutilisable (fichier introuvable, clé ne correspondant pas au certificat, ou mot de passe de la clé incorrect) : [Errno 9] Bad file descriptor
+[13:47:31] Synchronisation WAPT : erreur – certificat client inutilisable (fichier introuvable, clé ne correspondant pas au certificat, ou mot de passe de la clé incorrect) : [Errno 9] Bad file descriptor
+[13:47:41] Synchronisation WAPT : erreur – certificat client inutilisable (fichier introuvable, clé ne correspondant pas au certificat, ou mot de passe de la clé incorrect) : [Errno 9] Bad file descriptor
+[13:48:46] Synchronisation WAPT : erreur – la clé privée du certificat client est protégée par un mot de passe : saisissez-le dans Paramètres → Mot de passe de la clé
+[13:49:23] Synchronisation WAPT : erreur – la clé privée du certificat client est protégée par un mot de passe : saisissez-le dans Paramètres → Mot de passe de la clé
+[13:49:37] Synchronisation WAPT : erreur – certificat du serveur refusé : HTTPSConnectionPool(host='a003-labo.tlpu048.etab.local', port=443): Max retries exceeded with url: /api/v3/login (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:997)')))
+[13:51:39] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[13:53:35] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[14:10:01] Exploration du réseau : 6 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[14:22:03] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[14:52:03] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[15:22:04] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[15:30:01] Exploration du réseau : 2 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[15:52:04] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[16:02:04] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[16:18:34] Exploration du réseau : 2 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[16:25:05] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[16:33:12] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[16:50:16] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[16:57:07] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[16:57:26] Synchronisation WAPT : erreur – la clé privée du certificat client est protégée par un mot de passe : saisissez-le dans Paramètres → Mot de passe de la clé
+[16:57:46] Synchronisation WAPT : erreur – certificat client inutilisable : mot de passe de la clé incorrect, ou clé ne correspondant pas au certificat ([SSL] PEM lib (_ssl.c:3874))
+[16:58:08] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[17:25:27] Synchronisation WAPT : erreur – le serveur WAPT refuse ce certificat client (il ne le reconnaît pas) : essayez l'autre certificat (API.crt / API.pem)
+[17:26:46] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[17:29:53] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[17:31:24] ===== Actualiser l'état sur 17 PC =====
+[17:31:24] Actualiser l'état terminé – OK : 17
+[17:39:21] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[18:09:44] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[18:40:14] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[19:10:44] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[19:41:14] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[20:11:44] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[20:42:14] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[21:12:44] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[21:15:44] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[21:43:14] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[22:13:16] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[22:43:18] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[22:52:48] Exploration du réseau : 7 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[23:13:20] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
+[23:43:22] Synchronisation WAPT : 154 postes, 1 en erreur, 0 à mettre à jour, 0 nouveau(x)
