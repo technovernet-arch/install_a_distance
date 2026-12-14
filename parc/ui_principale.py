@@ -17,15 +17,16 @@ from PySide6.QtWidgets import (
     QTreeWidgetItem, QVBoxLayout, QWidget, QStyledItemDelegate, QStyleOptionViewItem, QStyle,
 )
 
-from . import csv_salles, exploration, importation, wapt
-from .actions import ACTIONS, ALLUME, ETEINT, NON_INSTALLE, Contexte, executer
+from . import corrections, exploration, wapt
+from .actions import ACTIONS, ALLUME, ETEINT, NON_INSTALLE, SOLUTIONS, Contexte, executer
 from .config import DATA_DIR
 from .db import EXPLORATION
 from .maintenance import OngletMaintenance, libelle_maintenance
 from .ui_dialogues import (
-    GroupeDialog, ImportDialog, ParametresDialog, PcDialog, SalleDialog, cle_mdp_cle, cle_wapt, enregistrer_mdp,
+    GroupeDialog, ParametresDialog, PcDialog, SalleDialog, cle_mdp_cle, cle_wapt, enregistrer_mdp,
     mdp_enregistre,
 )
+from .ui_historique import HistoriqueDialog
 
 COULEURS_STATUT = {"OK": "#1a7f37", "ERREUR": "#c62828", "EN COURS": "#d97706",
                    "ANNULÉ": "#808080", "IGNORÉ": "#7b1fa2"}
@@ -33,9 +34,9 @@ COULEURS_ETAT = {ALLUME: "#1a7f37", ETEINT: "#808080"}
 COULEURS_WAPT = {"OK": "#1a7f37", "TO-UPGRADE": "#d97706", "ERROR": "#c62828", "": "#808080"}
 
 # Onglet "Controle" (modele, systeme... : onglet Inventaire WAPT)
-COLONNES = ["Nom", "Nom réseau", "État", "WAPT", "Version WAPT", "Tâche / dernier résultat", "IP", "MAC",
+COLONNES = ["Nom", "État", "Allumé / éteint", "WAPT", "Version WAPT", "Tâche / dernier résultat", "IP", "MAC",
             "Dernière vue"]
-C_NOM, C_NRES, C_ETAT, C_WAPT, C_WVER, C_TACHE, C_IP, C_MAC, C_VUE = range(len(COLONNES))
+C_NOM, C_PB, C_ETAT, C_WAPT, C_WVER, C_TACHE, C_IP, C_MAC, C_VUE = range(len(COLONNES))
 COULEUR_ALERTE = "#c62828"
 VERSION_SERVEUR = [""]   # version de l'agent du serveur WAPT, pour les filtres (mise a jour par la fenetre)
 
@@ -54,7 +55,7 @@ def libelle_version(pc, version_serveur):
     return f"{v} – à mettre à jour", "#d97706"
 
 # Onglet "Salle" : bilan de la salle
-COLONNES_SALLE = ["Nom", "État", "Client WAPT", "Version WAPT", "Année de dotation", "Version de Windows", "Maintenance"]
+COLONNES_SALLE = ["Nom", "Allumé / éteint", "Client WAPT", "Version WAPT", "Année de dotation", "Version de Windows", "Maintenance"]
 S_NOM, S_ETAT, S_WAPT, S_WVER, S_DOTATION, S_WIN, S_MAINT = range(len(COLONNES_SALLE))
 
 # Onglet "Inventaire WAPT"
@@ -108,7 +109,7 @@ FILTRES = {
     "WAPT : absents": lambda p: not p["wapt_uuid"],
     "WAPT : non installé (vérifié sur le poste)": lambda p: p["wapt_version"] == NON_INSTALLE,
     "WAPT : agent à mettre à jour": lambda p: "à mettre à jour" in libelle_version(p, VERSION_SERVEUR[0])[0],
-    "Nom incohérent (réseau / CSV / WAPT)": lambda p: bool(wapt.ecarts_nom(p)),
+    "Nom incohérent (réseau / parc / WAPT)": lambda p: bool(wapt.ecarts_nom(p)),
     "Problème (compteur rouge des salles)": lambda p: bool(wapt.problemes(p, VERSION_SERVEUR[0])),
     "WAPT : pas remonté depuis 7 j": lambda p: bool(p["wapt_vu"]) and p["wapt_vu"] < _il_y_a(7),
     "Maintenance : ticket ouvert": lambda p: bool(p.get("maintenance")),
@@ -222,6 +223,9 @@ class FenetrePrincipale(QMainWindow):
         self.exploration_en_cours = False
         self.prochaine_exploration = time.monotonic() + 60   # 1re exploration 1 min apres le lancement
         self.stop_exploration = threading.Event()
+        self.renommes = []                                   # PC renommes vus par la derniere exploration
+        self.renommes_signales = set()                       # deja ecrits dans le journal
+        self.proposer_renommes = False                       # exploration demandee par l'utilisateur
         self.synchro_en_cours = False
         self.prochaine_synchro = time.monotonic() + 5        # 1re synchro WAPT peu apres le lancement
         self.pcs_par_id = {}                                 # donnees des PC affiches (pour les filtres)
@@ -274,7 +278,7 @@ class FenetrePrincipale(QMainWindow):
                               "Clic droit : nouvelle salle, nouveau groupe, modifier, supprimer.\n"
                               "En rouge : nombre de PC à problème (WAPT non installé, agent ou paquets à "
                               "mettre à jour, paquets en erreur, absent du serveur WAPT ou non vu depuis "
-                              f"{wapt.JOURS_NON_VU} jours, hors service, nom incohérent entre réseau, CSV et WAPT).\n"
+                              f"{wapt.JOURS_NON_VU} jours, hors service, nom incohérent entre réseau, parc et WAPT).\n"
                               "Filtre « Problème (compteur rouge des salles) » pour les voir.")
         self.arbre.setItemDelegate(DelegueArbre(self.arbre))
         btn_plus = QToolButton(text="+ Nouveau")
@@ -313,7 +317,7 @@ class FenetrePrincipale(QMainWindow):
         haut.addWidget(self.filtre_rapide)
         haut.addWidget(self.filtre, 1)
 
-        self.table = self._nouvelle_table(COLONNES, {C_NOM: 150, C_NRES: 150, C_ETAT: 75, C_WAPT: 120, C_WVER: 190, C_IP: 105,
+        self.table = self._nouvelle_table(COLONNES, {C_NOM: 150, C_PB: 55, C_ETAT: 100, C_WAPT: 120, C_WVER: 190, C_IP: 105,
                                                      C_MAC: 125, C_VUE: 125}, C_TACHE)
         self.table_salle = self._nouvelle_table(COLONNES_SALLE, {S_NOM: 160, S_ETAT: 90, S_WAPT: 140, S_WVER: 110,
                                                                  S_DOTATION: 130, S_WIN: 200}, S_MAINT)
@@ -428,9 +432,6 @@ class FenetrePrincipale(QMainWindow):
         barre.addAction(self.a_annuler)
 
         m = self.menuBar().addMenu("&Fichier")
-        m.addAction("Importer des CSV de salle…", self.importer)
-        m.addAction("Exporter les PC affichés en CSV…", self.exporter)
-        m.addSeparator()
         m.addAction("Exporter le journal…", self.exporter_journal)
         m.addAction("Vider le journal", self.journal.clear)
         m.addSeparator()
@@ -453,7 +454,10 @@ class FenetrePrincipale(QMainWindow):
         m.addAction("Signaler une panne sur les PC sélectionnés…", self.signaler_panne)
         m.addAction("Nouveau ticket de maintenance…", self.nouveau_ticket)
         m.addSeparator()
-        m.addAction("Explorer le réseau maintenant", self.lancer_exploration)
+        m.addAction("Explorer le réseau maintenant", self.explorer_maintenant)
+        m.addAction("PC renommés détectés…", self.traiter_renommes)
+        m.addSeparator()
+        m.addAction("Historique des modifications…", lambda: HistoriqueDialog(self.db, self).exec())
 
         m = self.menuBar().addMenu("&Actions")
         m.addActions(self.actions_parc[:5])
@@ -464,6 +468,8 @@ class FenetrePrincipale(QMainWindow):
         if not self.pcs_selectionnes():
             return
         m = QMenu(self)
+        m.addAction("Résoudre les problèmes…", self.resoudre_problemes)
+        m.addSeparator()
         m.addAction("Fiche du PC…", self.fiche_pc)
         m.addAction("Signaler une panne…", self.signaler_panne)
         m.addSeparator()
@@ -473,7 +479,7 @@ class FenetrePrincipale(QMainWindow):
         m.addSeparator()
         m.addAction("Année de dotation…", self.saisir_dotation)
         m.addAction("Déplacer vers une salle…", self.deplacer_pcs)
-        m.addAction("Mettre à jour le fichier CSV avec les données du réseau…", self.maj_csv_reseau)
+        m.addAction("Corriger nom et MAC avec les données du réseau…", self.corriger_reseau)
         m.addAction("Supprimer du parc", self.supprimer_pcs)
         table = self.table_active() or self.onglet_maint.table
         m.exec(table.viewport().mapToGlobal(pos))
@@ -821,7 +827,7 @@ class FenetrePrincipale(QMainWindow):
             self._colorer(i, C_WAPT, COULEURS_WAPT.get(pc["wapt_statut"]), t)
         t.item(i, C_WAPT).setToolTip(infos_wapt)
         self._version_wapt(t, i, C_WVER, pc)
-        self._nom_reseau(i, pc)
+        self._etat_station(i, pc)
         if pc["id"] in self.taches:
             texte, statut = self.taches[pc["id"]]
             t.item(i, C_TACHE).setText(texte)
@@ -852,34 +858,33 @@ class FenetrePrincipale(QMainWindow):
         t.item(i, I_DETAIL).setToolTip(pc["wapt_detail"])
         t.item(i, I_CPU).setToolTip(pc["cpu"])
 
-    def _nom_reseau(self, ligne, pc):
-        """Colonne 'Nom réseau' : vrai nom de la machine qui repond, compare au CSV et a WAPT."""
-        item = self.table.item(ligne, C_NRES)
+    def _etat_station(self, ligne, pc):
+        """Colonne 'État' : OK ou Pb, memes criteres que le compteur rouge des salles ; details en infobulle."""
+        item = self.table.item(ligne, C_PB)
         if item is None:
             return
-        ecarts = wapt.ecarts_nom(pc)
         nom = pc["nom_reseau"]
-        if ecarts:
-            item.setText(f"⚠ {nom}" if nom else "⚠ voir infobulle")
-            couleur = COULEUR_ALERTE
-        elif nom:
-            item.setText(f"{nom} – OK")
-            couleur = "#1a7f37"
+        pbs = wapt.problemes(pc, self.version_serveur)
+        if pbs:
+            texte, couleur = "Pb", COULEUR_ALERTE
+            resume = [f"{len(pbs)} problème(s) :"] + [f"• {p}" for p in pbs]
+        elif pc["salle_id"] is None:
+            texte, couleur = "", None
+            resume = ["Station sans salle : problèmes non vérifiés"]
         else:
-            item.setText("")
-            couleur = None
-        self._colorer(ligne, C_NRES, couleur, self.table)
-        infos = [f"Nom dans l'application (fichier CSV) : {pc['nom']}",
+            texte, couleur = "OK", "#1a7f37"
+            resume = ["Aucun problème"]
+        item.setText(texte)
+        self._colorer(ligne, C_PB, couleur, self.table)
+        infos = resume + ["", f"Nom dans l'application : {pc['nom']}",
                  f"Nom sur le réseau : {nom} ({pc['nom_reseau_source']}, le {pc['nom_verifie'][:16]})" if nom
                  else "Nom sur le réseau : pas encore vérifié (PC éteint depuis l'ouverture de la page)",
                  f"Nom dans WAPT : {pc['wapt_nom'] or '—'}"]
-        infos.append(f"MAC du CSV : {', '.join(csv_salles.macs_pc(pc)) or '—'}")
+        infos.append(f"MAC enregistrée(s) : {', '.join(corrections.macs_pc(pc)) or '—'}")
         if pc["mac_reseau"]:
             infos.append(f"MAC de la carte qui répond : {pc['mac_reseau']}")
         if pc["wapt_macs"]:
             infos.append(f"Cartes connues de WAPT : {pc['wapt_macs'].replace(',', ', ')}")
-        if ecarts:
-            infos += ["", "À corriger :"] + [f"• {e}" for e in ecarts]
         item.setToolTip("\n".join(infos))
 
     def _version_wapt(self, table, ligne, col, pc):
@@ -974,6 +979,8 @@ class FenetrePrincipale(QMainWindow):
             f"{sum(p['maintenance'][0] for p in pcs if p['maintenance'])} ticket(s) non résolu(s) sur ces PC")
 
     def _maj_compte(self):
+        if self._remplissage:   # tableau en cours de remplissage : recalcule a la fin
+            return
         t = self.table_active()
         if t is None:
             self.lbl_compte.setText(self.onglet_maint.lbl.text())
@@ -1014,11 +1021,11 @@ class FenetrePrincipale(QMainWindow):
                 self._colorer(ligne, C_ETAT, COULEURS_ETAT.get(champs["etat"]))
             if "statut" in champs:
                 self._colorer(ligne, C_TACHE, COULEURS_STATUT.get(champs["statut"]))
-        if "nom_reseau" in champs and pc_id in self.pcs_par_id:
+        if champs.keys() & {"nom_reseau", "mac_reseau", "wapt_version"} and pc_id in self.pcs_par_id:
             item = self.lignes_tables[self.table].get(pc_id)
             if item is not None:
                 self._remplissage = True
-                self._nom_reseau(item.row(), self.pcs_par_id[pc_id])
+                self._etat_station(item.row(), self.pcs_par_id[pc_id])
                 self._remplissage = False
         if "wapt_version" in champs and pc_id in self.pcs_par_id:
             for table, col in ((self.table, C_WVER), (self.table_salle, S_WVER)):
@@ -1066,50 +1073,120 @@ class FenetrePrincipale(QMainWindow):
             self.db.modifier_pc(pc_id, salle_id=salle_id, decouvert=0)
         self.charger_salles(self.salle_courante())
 
-    def maj_csv_reseau(self):
-        """Corrige nom et MAC des PC selectionnes dans les CSV de salles/ d'apres NetBIOS et WAPT."""
-        ids = self.pcs_selectionnes()
-        if not ids:
-            return
+    def _proposer_corrections(self, ids):
+        """(corrections de nom et de MAC possibles, refus) pour ces PC, d'apres NetBIOS et WAPT."""
         tous = self.db.query("SELECT id, mac, macs_autres, mac_reseau FROM pcs")
         choisis = self.db.pcs_par_ids(ids)
         propositions, refus = [], []
         for pc in choisis:
             autres = {m for p in tous if p["id"] != pc["id"]
-                      for m in csv_salles.macs_pc(p) + [p["mac_reseau"]] if m}
-            p = csv_salles.proposer(self.db, pc, autres)
+                      for m in corrections.macs_pc(p) + [p["mac_reseau"]] if m}
+            p = corrections.proposer(self.db, pc, autres)
             (refus if "refus" in p else propositions).append(p)
+        return propositions, refus
+
+    def resoudre_problemes(self):
+        """Corrige ce qui peut l'etre sur les PC selectionnes ; liste ce qui reste a faire a la main."""
+        ids = self.pcs_selectionnes()
+        maintenance = self.db.maintenance_par_pc()
+        pbs = {}
+        for pc in self.db.pcs_par_ids(ids):
+            pc["maintenance"] = maintenance.get(pc["id"])
+            types = wapt.problemes_types(pc, self.version_serveur)
+            if types:
+                pbs[pc["id"]] = (pc, types)
+        if not pbs:
+            QMessageBox.information(self, "Résoudre les problèmes",
+                                    "Aucun problème connu sur les PC sélectionnés.\n"
+                                    "(les PC sans salle ne sont pas vérifiés)")
+            return
+
+        ids_nom = [i for i, (_, types) in pbs.items() if any(t == "nom" for t, _ in types)]
+        propositions, refus = self._proposer_corrections(ids_nom) if ids_nom else ([], [])
+        corriges = {p["pc"]["id"]: p for p in propositions}
+        refuses = {p["pc"]["id"]: p["refus"] for p in refus}
+        a_traiter, auto, manuel = {}, [], []
+        for pc_id, (pc, types) in pbs.items():
+            solutions = []
+            if pc_id in corriges:
+                solutions.append("corriger la fiche (" + "; ".join(corriges[pc_id]["motifs"]) + ")")
+            # Nom qui mene a une autre machine : ne rien lancer, l'action se ferait sur cette autre machine
+            reseau = wapt.nom_court(pc["nom_reseau"])
+            autre = bool(reseau) and reseau[:15] != wapt.nom_court(pc["nom"])[:15] and pc_id not in corriges
+            faisables = [t for t, _ in types if t in SOLUTIONS]
+            if faisables and not autre:
+                a_traiter[pc_id] = faisables
+                solutions += [SOLUTIONS[t] for t in faisables]
+            if solutions:
+                auto.append(f"• {pc['nom']} : {', '.join(solutions)}")
+            if autre:
+                manuel.append(f"• {pc['nom']} : ce nom mène à la machine {pc['nom_reseau']}, aucune action lancée")
+            else:
+                manuel += [f"• {pc['nom']} : {texte}" + (f" – {refuses[pc_id]}" if t == "nom" else "")
+                           for t, texte in types if t not in SOLUTIONS and not (t == "nom" and pc_id in corriges)]
+
+        details = "\n".join(auto + ([""] if auto and manuel else []) + (["À traiter à la main :"] + manuel if manuel else []))
+        if not auto:
+            boite = QMessageBox(QMessageBox.Information, "Résoudre les problèmes",
+                                "Aucun de ces problèmes ne peut être résolu automatiquement.\n\n"
+                                + "\n".join(manuel[:15]), QMessageBox.Ok, self)
+            boite.setDetailedText(details)
+            boite.exec()
+            return
+        texte = (f"Résoudre les problèmes de {len(auto)} PC ?\n\n" + "\n".join(auto[:15])
+                 + (f"\n… et {len(auto) - 15} autre(s), voir les détails" if len(auto) > 15 else "")
+                 + (f"\n\nÀ traiter à la main : {len(manuel)} problème(s), voir les détails." if manuel else "")
+                 + ("\n\nLes PC éteints seront ignorés : allumez-les avant." if a_traiter else ""))
+        boite = QMessageBox(QMessageBox.Question, "Résoudre les problèmes", texte,
+                            QMessageBox.Yes | QMessageBox.No, self)
+        boite.setDetailedText(details)
+        if boite.exec() != QMessageBox.Yes:
+            return
+        if self.pcs_occupes() & set(a_traiter):
+            QMessageBox.information(self, "Résoudre les problèmes",
+                                    "Une tâche est déjà en cours sur ces PC (par exemple l'actualisation automatique).\n"
+                                    "Rien n'a été lancé : réessayez quand elle sera terminée.")
+            return
+        if propositions:   # d'abord les noms : les actions s'adressent aux PC par leur nom
+            for m in corrections.appliquer(self.db, propositions, "Résolution des problèmes"):
+                self.journaliser(m)
+            self.charger_salles(self.salle_courante())
+        if a_traiter:
+            self.lancer_action("resoudre", list(a_traiter), problemes=a_traiter)
+
+    def corriger_reseau(self):
+        """Corrige nom et MAC des PC selectionnes dans la base d'apres NetBIOS et WAPT."""
+        ids = self.pcs_selectionnes()
+        if not ids:
+            return
+        propositions, refus = self._proposer_corrections(ids)
         details = [f"• {p['pc']['nom']} → {','.join([p['nom'], *p['macs']])}\n    " + "; ".join(p["motifs"])
                    for p in propositions]
         ignores = [f"• {p['pc']['nom']} : {p['refus']}" for p in refus]
         if not propositions:
-            QMessageBox.information(self, "Mise à jour des CSV", "Aucune modification à faire.\n\n"
+            QMessageBox.information(self, "Corriger nom et MAC", "Aucune modification à faire.\n\n"
                                     + "\n".join(ignores[:40]))
             return
-        texte = (f"Modifier {len(propositions)} PC dans les fichiers CSV de {csv_salles.SALLES_DIR} "
-                 "et dans le parc ? (une copie de chaque fichier modifié est gardée dans salles\\sauvegardes)\n\n"
+        texte = (f"Corriger {len(propositions)} PC dans le parc ? "
+                 "(les anciennes valeurs restent dans l'historique des modifications)\n\n"
                  "Données utilisées : nom et MAC donnés par la machine elle-même (NetBIOS, à la dernière "
                  "actualisation) et cartes réseau connues de WAPT.")
-        boite = QMessageBox(QMessageBox.Question, "Mise à jour des CSV", texte,
+        boite = QMessageBox(QMessageBox.Question, "Corriger nom et MAC", texte,
                             QMessageBox.Yes | QMessageBox.No, self)
         boite.setDetailedText("\n".join(details + ([""] + ["Non modifiés :"] + ignores if ignores else [])))
         if boite.exec() != QMessageBox.Yes:
             return
-        try:
-            messages = csv_salles.appliquer(self.db, propositions)
-        except OSError as e:
-            QMessageBox.warning(self, "Mise à jour des CSV", f"Écriture impossible : {e}")
-            return
-        for m in messages:
+        for m in corrections.appliquer(self.db, propositions, "Correction d'après le réseau"):
             self.journaliser(m)
         for p in refus:
-            self.journaliser(f"[{p['pc']['nom']}] CSV non modifié : {p['refus']}")
+            self.journaliser(f"[{p['pc']['nom']}] non corrigé : {p['refus']}")
         self.charger_salles(self.salle_courante())
 
     def supprimer_pcs(self):
         ids = self.pcs_selectionnes()
         if ids and QMessageBox.question(
-                self, "Supprimer", f"Supprimer {len(ids)} PC du parc (et leur historique) ?") == QMessageBox.Yes:
+                self, "Supprimer", f"Supprimer {len(ids)} PC du parc, et l'historique de leurs actions ?\n"
+                "L'historique des modifications est conservé.") == QMessageBox.Yes:
             for pc_id in ids:
                 self.db.supprimer_pc(pc_id)
             self.charger_salles(self.salle_courante())
@@ -1131,7 +1208,7 @@ class FenetrePrincipale(QMainWindow):
     def pcs_occupes(self):
         return {pc_id for t in self.en_cours.values() for pc_id in t["pcs"]}
 
-    def lancer_action(self, id_action, pc_ids=None, silencieux=False):
+    def lancer_action(self, id_action, pc_ids=None, silencieux=False, problemes=None):
         action = ACTIONS[id_action]
         if pc_ids is None:
             pc_ids = self.pcs_selectionnes()
@@ -1172,7 +1249,9 @@ class FenetrePrincipale(QMainWindow):
             mdp = self.motdepasse or mdp_enregistre(self.db.params()["utilisateur"]) or ""
 
         params = self.db.params()
-        if id_action == "wapt_installer":
+        if problemes:
+            params.update(problemes=problemes, version_serveur=self.version_serveur)
+        if id_action == "wapt_installer" or any("agent" in types for types in (problemes or {}).values()):
             params["installeur_wapt"] = self.preparer_installeur_wapt()
             if not params["installeur_wapt"]:
                 return
@@ -1180,7 +1259,8 @@ class FenetrePrincipale(QMainWindow):
         self.numero_tache += 1
         numero = self.numero_tache
         self.en_cours[numero] = {"ctx": ctx, "libelle": f"{action.libelle} – {len(pcs)} PC",
-                                 "pcs": {p["id"] for p in pcs}, "fait": 0, "total": len(pcs)}
+                                 "pcs": {p["id"] for p in pcs}, "fait": 0, "total": len(pcs),
+                                 "synchro": id_action == "resoudre"}   # relire l'etat WAPT a la fin
         self.derniere_actualisation = time.monotonic()
         self._maj_taches()
         if not silencieux:
@@ -1293,13 +1373,15 @@ class FenetrePrincipale(QMainWindow):
         self._maj_compte()
 
     def tache_finie(self, numero, resume):
-        self.en_cours.pop(numero, None)
+        tache = self.en_cours.pop(numero, None)
         self.maj_alertes_arbre()
         self._maj_taches(resume)
         if resume:
             self.journaliser(resume)
         if self.fermer_apres and not self.en_cours:
             self.close()
+        elif tache and tache["synchro"]:
+            self.lancer_synchro(manuelle=False)
 
     def _minuteur(self):
         params = self.db.params()
@@ -1314,6 +1396,10 @@ class FenetrePrincipale(QMainWindow):
             self.lancer_synchro(manuelle=False)
 
     # ================================================================ exploration
+    def explorer_maintenant(self):
+        self.proposer_renommes = True    # les PC renommes seront proposes a la fin
+        self.lancer_exploration()
+
     def lancer_exploration(self):
         """Exploration en tache de fond, independante des actions (ne les bloque pas)."""
         if self.exploration_en_cours:
@@ -1336,6 +1422,7 @@ class FenetrePrincipale(QMainWindow):
         intervalle = int(self.db.params()["exploration_intervalle"])
         self.prochaine_exploration = time.monotonic() + max(intervalle, 1) * 60
         heure = datetime.now().strftime("%H:%M")
+        proposer, self.proposer_renommes = self.proposer_renommes, False
         if stats is None:
             return
         if isinstance(stats, str):
@@ -1343,7 +1430,8 @@ class FenetrePrincipale(QMainWindow):
             self.journaliser(f"Exploration du réseau : erreur – {stats}")
             return
         self.lbl_exploration.setText(f"Exploration à {heure} : {stats['trouves']} machines, "
-                                     f"{stats['nouveaux']} nouvelle(s)")
+                                     f"{stats['nouveaux']} nouvelle(s)"
+                                     + (f", {len(stats['renommes'])} renommée(s)" if stats["renommes"] else ""))
         self.lbl_exploration.setToolTip(
             f"Plage : {stats['plages']}\nPC des salles vus : {stats['connus']}\n"
             f"Machines non rangées vues : {stats['decouverts']} (+ {stats['nouveaux']} nouvelles)\n"
@@ -1352,7 +1440,42 @@ class FenetrePrincipale(QMainWindow):
         if stats["nouveaux"] or stats["purges"]:
             self.journaliser(f"Exploration du réseau : {stats['nouveaux']} nouvelle(s) machine(s), "
                              f"{stats['purges']} supprimée(s) – voir la salle « Exploration du réseau »")
+        self.renommes = stats["renommes"]
+        for r in self.renommes:
+            cle = (r["pc"]["id"], r["nom"].lower())
+            if cle not in self.renommes_signales:
+                self.renommes_signales.add(cle)
+                self.journaliser(f"[{r['pc']['nom']}] PC renommé ? Sa carte réseau {r['mac']} répond maintenant sous "
+                                 f"le nom {r['nom']} ({r['ip']}) – voir le menu « PC renommés détectés… »")
         self.charger_salles(self.salle_courante())   # met a jour les compteurs (selection conservee)
+        if proposer and self.renommes:
+            self.traiter_renommes()
+
+    def traiter_renommes(self):
+        """Propose d'appliquer les nouveaux noms trouves par la derniere exploration."""
+        propositions, refus = corrections.proposer_renommes(self.db, self.renommes)
+        ignores = [f"• {r}" for r in refus]
+        if not propositions:
+            QMessageBox.information(self, "PC renommés", "\n".join(
+                ["Aucun PC à renommer d'après la dernière exploration."] + ([""] + ignores if ignores else [])))
+            return
+        lignes = [f"• {p['pc']['nom']} → {p['nom']}" for p in propositions]
+        texte = (f"{len(propositions)} PC répondent sous un nouveau nom (même carte réseau) :\n\n"
+                 + "\n".join(lignes[:25]) + ("\n…" if len(lignes) > 25 else "")
+                 + "\n\nLes renommer dans le parc ? "
+                   "(salle, historique et tickets sont conservés)"
+                 + (f"\n\n{len(refus)} autre(s) à vérifier à la main : voir les détails." if refus else ""))
+        boite = QMessageBox(QMessageBox.Question, "PC renommés", texte, QMessageBox.Yes | QMessageBox.No, self)
+        boite.setDetailedText("\n".join([f"• {p['pc']['nom']} : {'; '.join(p['motifs'])}" for p in propositions]
+                                        + (["", "Non modifiés :"] + ignores if ignores else [])))
+        if boite.exec() != QMessageBox.Yes:
+            return
+        for m in corrections.appliquer(self.db, propositions, "Exploration, confirmé"):
+            self.journaliser(m)
+        faits = {p["pc"]["id"] for p in propositions}
+        self.renommes = [r for r in self.renommes if r["pc"]["id"] not in faits]
+        self.charger_salles(self.salle_courante())
+        self.lancer_exploration()    # les machines qui portent maintenant les anciens noms peuvent etre ajoutees
 
     # ===================================================================== WAPT
     def client_wapt(self):
@@ -1472,21 +1595,6 @@ class FenetrePrincipale(QMainWindow):
                 f.write(self.journal.toPlainText())
 
     # ============================================================== fichiers
-    def importer(self):
-        d = ImportDialog(self.db, self)
-        if d.exec():
-            self.charger_salles(self.salle_courante())
-            QMessageBox.information(self, "Import terminé", d.rapport)
-
-    def exporter(self):
-        pcs = self.db.pcs_par_ids(self.pcs_affiches())
-        if not pcs:
-            return
-        chemin, _ = QFileDialog.getSaveFileName(self, "Exporter en CSV", "salle.csv", "CSV (*.csv)")
-        if chemin:
-            importation.exporter(pcs, chemin)
-            self.journaliser(f"{len(pcs)} PC exportés vers {chemin}")
-
     def parametres(self):
         d = ParametresDialog(self.db.params(), self)
         if not d.exec():
@@ -1526,10 +1634,9 @@ class FenetrePrincipale(QMainWindow):
             QTimer.singleShot(500, self._minuteur)
 
     def _premier_lancement(self):
-        if QMessageBox.question(self, "Bienvenue",
-                                "Le parc est vide.\nImporter maintenant les fichiers CSV du dossier « salles » ?") \
+        if QMessageBox.question(self, "Bienvenue", "Le parc est vide.\nExplorer le réseau maintenant ?") \
                 == QMessageBox.Yes:
-            self.importer()
+            self.explorer_maintenant()
 
     # =============================================================== fermeture
     def closeEvent(self, event):

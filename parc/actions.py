@@ -60,7 +60,7 @@ class Contexte:
 
     def maj(self, pc, **champs):
         """Met a jour des champs du PC en base et a l'ecran."""
-        self.db.modifier_pc(pc["id"], **champs)
+        self.db.modifier_pc(pc["id"], origine="Lecture sur le poste", **champs)
         self._on_pc(pc["id"], champs)
 
     def creds(self):
@@ -132,7 +132,7 @@ def _psexec_si_allume(fonction):
 # ============================================================================
 
 def _verifier_nom(pc, ctx):
-    """Vrai nom de la machine qui repond a l'IP du PC, compare au nom du CSV.
+    """Vrai nom de la machine qui repond a l'IP du PC, compare au nom dans le parc.
     Retourne False si une autre machine repond (confirme par NetBIOS)."""
     nom, mac, source = reseau.nom_reseau(pc.get("ip") or "")
     if not nom:
@@ -146,7 +146,7 @@ def actualiser(pc, ctx):
     allume = _ping_maj(pc, ctx)
     if allume and not ctx.cancel.is_set():
         if not _verifier_nom(pc, ctx):
-            return ERREUR, "Une autre machine répond à ce nom : vérifier le nom (CSV / DNS)"
+            return ERREUR, "Une autre machine répond à ce nom : vérifier le nom (fiche du PC / DNS)"
         _lire_wapt(pc, ctx, journal=False)
     return OK, ALLUME if allume else ETEINT
 
@@ -370,7 +370,57 @@ def _lire_wapt(pc, ctx, journal=True):
             reseau.run_cmd(f"net use {racine} /delete /y", None, 30)
 
 
+# Problemes (types de wapt.problemes_types) que resoudre() sait traiter -> ce qui sera fait
+SOLUTIONS = {
+    "agent": "installer l'agent WAPT du serveur",
+    "absent": "reconfigurer WAPT et réinscrire le poste sur le serveur",
+    "non_vu": "réinscrire le poste sur le serveur WAPT",
+    "paquets": "mettre à jour les paquets WAPT",
+}
+
+
+@_psexec_si_allume
+def resoudre(pc, ctx):
+    """Traite les problemes WAPT du PC (ctx.params['problemes'][id] = types). S'arrete a la premiere erreur."""
+    a_faire = set(ctx.params["problemes"].get(pc["id"], ()))
+    faits = []
+
+    def etape(libelle, fonction):
+        if ctx.cancel.is_set():
+            return ANNULE, "Interrompu"
+        ctx.tache(pc, EN_COURS, libelle)
+        statut, detail = fonction()
+        if statut == OK:
+            faits.append(libelle)
+            return None
+        return statut, f"{libelle} : {detail}" + (f" (déjà fait : {', '.join(faits)})" if faits else "")
+
+    etapes = []
+    if "agent" in a_faire:
+        # la version connue peut etre ancienne : relue sur le poste, l'agent a pu etre mis a jour entre-temps
+        statut, _ = _lire_wapt(pc, ctx)
+        if statut == OK and ctx.db.pc(pc["id"])["wapt_version"] == ctx.params["version_serveur"]:
+            faits.append("Agent WAPT déjà à jour")
+        else:
+            etapes.append(("Installation de l'agent WAPT", lambda: wapt_installer(pc, ctx)))
+    elif "absent" in a_faire:   # l'agent fourni par le serveur est, lui, deja configure
+        etapes.append(("Configuration WAPT", lambda: wapt_configurer(pc, ctx)))
+    if a_faire & {"agent", "absent", "non_vu"}:
+        etapes.append(("Inscription sur le serveur WAPT",
+                       lambda: _resultat(ctx.psexec(pc, f"{WAPT_GET} register"), "Inscrit")))
+    if "paquets" in a_faire:
+        etapes.append(("Mise à jour des paquets", lambda: wapt_mettre_a_jour(pc, ctx)))
+    for libelle, fonction in etapes:
+        echec = etape(libelle, fonction)
+        if echec:
+            return echec
+    if "agent" in a_faire:
+        _lire_wapt(pc, ctx)   # nouvelle version affichee tout de suite
+    return OK, ", ".join(faits)
+
+
 ACTIONS = {a.id: a for a in [
+    Action("resoudre", "Résoudre les problèmes", resoudre, psexec=True),
     Action("actualiser", "Actualiser l'état", actualiser, historiser=False, afficher_tache=False),
     Action("sessions", "Vérifier les sessions", verifier_session, historiser=False),
     Action("allumer", "Allumer", allumer),

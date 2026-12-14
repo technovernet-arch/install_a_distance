@@ -39,7 +39,6 @@ APP_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = APP_DIR / "donnees"
 DB_PATH = DATA_DIR / "parc.db"
 TOOLS_DIR = APP_DIR / "outils"
-SALLES_DIR = APP_DIR / "salles"
 
 PSEXEC = TOOLS_DIR / "PsExec64.exe"
 PSLOGGEDON = TOOLS_DIR / "PsLoggedon.exe"

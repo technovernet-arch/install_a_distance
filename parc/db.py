@@ -1,4 +1,6 @@
-"""Base SQLite : salles, PC, historique des actions, parametres."""
+"""Base SQLite : salles, PC, historique des actions et des modifications, parametres.
+
+Toute modification suivie (voir CHAMPS_SUIVIS) est enregistree ici, quelle que soit son origine."""
 
 import re
 import sqlite3
@@ -71,6 +73,18 @@ CREATE TABLE IF NOT EXISTS groupes (
     parent_id INTEGER REFERENCES groupes(id) ON DELETE SET NULL,
     notes     TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS modifications (
+    id        INTEGER PRIMARY KEY,
+    date      TEXT NOT NULL,
+    objet     TEXT NOT NULL,                      -- 'PC', 'Salle', 'Groupe', 'Ticket', 'Paramètre'
+    objet_id  INTEGER,                            -- sans cle etrangere : conserve apres suppression
+    objet_nom TEXT NOT NULL,
+    champ     TEXT NOT NULL,                      -- colonne modifiee, 'ajout' ou 'suppression'
+    avant     TEXT NOT NULL DEFAULT '',
+    apres     TEXT NOT NULL DEFAULT '',
+    origine   TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_modifications ON modifications(objet, objet_id);
 CREATE TABLE IF NOT EXISTS parametres (
     cle    TEXT PRIMARY KEY,
     valeur TEXT NOT NULL
@@ -97,7 +111,7 @@ COLONNES_AJOUTEES = {
     "nom_verifie": "TEXT NOT NULL DEFAULT ''",     # date de cette verification
     "wapt_nom":    "TEXT NOT NULL DEFAULT ''",     # nom du poste dans WAPT
     "wapt_macs":   "TEXT NOT NULL DEFAULT ''",     # cartes physiques du poste selon WAPT (LAN, Wi-Fi)
-    "macs_autres": "TEXT NOT NULL DEFAULT ''",     # MAC des autres cartes du PC (colonnes 3+ du CSV)
+    "macs_autres": "TEXT NOT NULL DEFAULT ''",     # MAC des autres cartes du PC (Wi-Fi, station d'accueil...)
 }
 
 PC_FIELDS = ("nom", "mac", "ip", "salle_id", "modele", "numero_serie", "date_achat",
@@ -108,6 +122,31 @@ SALLE_FIELDS = ("nom", "broadcast", "notes", "groupe_id")
 TICKET_FIELDS = ("pc_id", "pc_nom", "salle_id", "titre", "categorie", "priorite", "statut", "hors_service",
                  "signale_par", "description", "resolution", "cree_le", "maj_le", "resolu_le")
 GROUPE_FIELDS = ("nom", "parent_id", "notes")
+
+MANUEL = "Saisie manuelle"
+# Historique des modifications. Les valeurs qui bougent sans cesse (etat, IP, utilisateur...) n'y sont pas.
+CHAMPS_SUIVIS = {
+    "pcs": ("PC", ("nom", "salle_id", "mac", "macs_autres", "modele", "numero_serie", "date_achat", "fin_garantie",
+                   "annee_dotation", "notes", "fabricant", "os", "cpu", "ram", "wapt_version")),
+    "salles": ("Salle", ("nom", "groupe_id", "broadcast", "notes")),
+    "groupes": ("Groupe", ("nom", "parent_id", "notes")),
+    "tickets": ("Ticket", ("titre", "categorie", "priorite", "statut", "hors_service", "description", "resolution")),
+}
+LIBELLES_CHAMPS = {
+    "ajout": "Ajout", "suppression": "Suppression", "nom": "Renommage", "salle_id": "Salle", "groupe_id": "Groupe",
+    "parent_id": "Groupe parent", "mac": "Adresse MAC", "macs_autres": "Autres adresses MAC", "modele": "Modèle",
+    "numero_serie": "N° de série", "date_achat": "Date d'achat", "fin_garantie": "Fin de garantie",
+    "annee_dotation": "Année de dotation", "notes": "Notes", "fabricant": "Fabricant", "os": "Système",
+    "cpu": "Processeur", "ram": "Mémoire", "wapt_version": "Version de l'agent WAPT", "broadcast": "Broadcast WOL",
+    "titre": "Titre", "categorie": "Catégorie", "priorite": "Priorité", "statut": "Statut",
+    "hors_service": "Hors service", "description": "Description", "resolution": "Résolution", "valeur": "Valeur",
+}
+CATEGORIES_MODIFICATIONS = {
+    "renommages": ("Renommages", ("nom",)),
+    "deplacements": ("Déplacements (salle, groupe)", ("salle_id", "groupe_id", "parent_id")),
+    "ajouts": ("Ajouts et suppressions", ("ajout", "suppression")),
+    "mac": ("Adresses MAC", ("mac", "macs_autres")),
+}
 SEPARATEUR = " › "   # dans les chemins "Lycée › Bâtiment A › A003"
 
 
@@ -123,6 +162,12 @@ def normaliser_mac(texte):
     if not re.fullmatch(r"[0-9A-F]{12}", brut):
         raise ValueError(f"adresse MAC invalide : {texte!r}")
     return ":".join(brut[i:i + 2] for i in range(0, 12, 2))
+
+
+def normaliser_macs(texte):
+    """Plusieurs MAC separees par des virgules -> 'AA:..,BB:..' sans doublon. Leve ValueError si invalide."""
+    macs = [normaliser_mac(m) for m in re.split(r"[,;]", texte or "") if m.strip()]
+    return ",".join(dict.fromkeys(macs))
 
 
 class Database:
@@ -160,6 +205,10 @@ class Database:
 
     def set_params(self, valeurs: dict):
         with self.lock, self.conn:
+            avant = self.params()
+            for k, v in valeurs.items():
+                if k in DEFAULTS and str(v) != avant[k]:   # reglages seulement, pas les donnees internes
+                    self._noter("Paramètre", None, k, "valeur", avant[k], v, MANUEL)
             self.conn.executemany(
                 "INSERT INTO parametres(cle, valeur) VALUES(?, ?) "
                 "ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur",
@@ -181,14 +230,25 @@ class Database:
         return rows[0] if rows else None
 
     def ajouter_salle(self, nom, broadcast="", notes="", groupe_id=None):
-        return self.execute("INSERT INTO salles(nom, broadcast, notes, groupe_id) VALUES(?, ?, ?, ?)",
-                            (nom.strip(), broadcast.strip(), notes, groupe_id))
+        with self.lock, self.conn:
+            salle_id = self.conn.execute("INSERT INTO salles(nom, broadcast, notes, groupe_id) VALUES(?, ?, ?, ?)",
+                                         (nom.strip(), broadcast.strip(), notes, groupe_id)).lastrowid
+            self._noter("Salle", salle_id, nom.strip(), "ajout", "", self._texte("groupe_id", groupe_id), MANUEL)
+        return salle_id
 
     def modifier_salle(self, salle_id, **champs):
         self._update("salles", SALLE_FIELDS, salle_id, champs)
 
     def supprimer_salle(self, salle_id):
-        self.execute("DELETE FROM salles WHERE id = ?", (salle_id,))
+        salle = self.salle(salle_id)
+        if not salle:
+            return
+        with self.lock, self.conn:
+            chemin = self._texte("salle_id", salle_id)
+            for p in self.query("SELECT id, nom FROM pcs WHERE salle_id = ?", (salle_id,)):
+                self._noter("PC", p["id"], p["nom"], "salle_id", chemin, "", "Salle supprimée")
+            self._noter("Salle", salle_id, salle["nom"], "suppression", chemin, "", MANUEL)
+            self.conn.execute("DELETE FROM salles WHERE id = ?", (salle_id,))
 
     # --------------------------------------------------------------- groupes
     def groupes(self):
@@ -199,8 +259,11 @@ class Database:
         return rows[0] if rows else None
 
     def ajouter_groupe(self, nom, parent_id=None, notes=""):
-        return self.execute("INSERT INTO groupes(nom, parent_id, notes) VALUES(?, ?, ?)",
-                            (nom.strip(), parent_id, notes))
+        with self.lock, self.conn:
+            groupe_id = self.conn.execute("INSERT INTO groupes(nom, parent_id, notes) VALUES(?, ?, ?)",
+                                          (nom.strip(), parent_id, notes)).lastrowid
+            self._noter("Groupe", groupe_id, nom.strip(), "ajout", "", self._texte("parent_id", parent_id), MANUEL)
+        return groupe_id
 
     def modifier_groupe(self, groupe_id, **champs):
         if champs.get("parent_id") is not None and champs["parent_id"] in self.sous_groupes(groupe_id):
@@ -213,6 +276,11 @@ class Database:
         if not g:
             return
         with self.lock, self.conn:
+            chemin, parent = self._texte("parent_id", groupe_id), self._texte("parent_id", g["parent_id"])
+            for objet, table, champ in (("Groupe", "groupes", "parent_id"), ("Salle", "salles", "groupe_id")):
+                for x in self.query(f"SELECT id, nom FROM {table} WHERE {champ} = ?", (groupe_id,)):
+                    self._noter(objet, x["id"], x["nom"], champ, chemin, parent, "Groupe supprimé")
+            self._noter("Groupe", groupe_id, g["nom"], "suppression", chemin, "", MANUEL)
             self.conn.execute("UPDATE groupes SET parent_id = ? WHERE parent_id = ?", (g["parent_id"], groupe_id))
             self.conn.execute("UPDATE salles SET groupe_id = ? WHERE groupe_id = ?", (g["parent_id"], groupe_id))
             self.conn.execute("DELETE FROM groupes WHERE id = ?", (groupe_id,))
@@ -289,22 +357,34 @@ class Database:
         rows = self.query("SELECT * FROM pcs WHERE nom = ?", (nom,))
         return rows[0] if rows else None
 
-    def ajouter_pc(self, **champs):
+    def ajouter_pc(self, origine=MANUEL, **champs):
         champs = {k: v for k, v in champs.items() if k in PC_FIELDS}
         champs["mac"] = normaliser_mac(champs.get("mac", ""))
+        if "macs_autres" in champs:
+            champs["macs_autres"] = normaliser_macs(champs["macs_autres"])
         cols = ", ".join(champs)
         marks = ", ".join("?" * len(champs))
-        return self.execute(f"INSERT INTO pcs({cols}) VALUES({marks})", tuple(champs.values()))
+        with self.lock, self.conn:
+            pc_id = self.conn.execute(f"INSERT INTO pcs({cols}) VALUES({marks})", tuple(champs.values())).lastrowid
+            self._noter("PC", pc_id, champs["nom"], "ajout", "", self._resume_pc(champs), origine)
+        return pc_id
 
-    def modifier_pc(self, pc_id, **champs):
+    def modifier_pc(self, pc_id, origine=MANUEL, **champs):
         if "mac" in champs:
             champs["mac"] = normaliser_mac(champs["mac"])
+        if "macs_autres" in champs:
+            champs["macs_autres"] = normaliser_macs(champs["macs_autres"])
         if champs.get("salle_id") is not None:
             champs["decouvert"] = 0      # range dans une salle : sort de l'exploration
-        self._update("pcs", PC_FIELDS, pc_id, champs)
+        self._update("pcs", PC_FIELDS, pc_id, champs, origine)
 
-    def supprimer_pc(self, pc_id):
-        self.execute("DELETE FROM pcs WHERE id = ?", (pc_id,))
+    def supprimer_pc(self, pc_id, origine=MANUEL):
+        pc = self.pc(pc_id)
+        if not pc:
+            return
+        with self.lock, self.conn:
+            self._noter("PC", pc_id, pc["nom"], "suppression", self._resume_pc(pc), "", origine)
+            self.conn.execute("DELETE FROM pcs WHERE id = ?", (pc_id,))
 
     # ------------------------------------------------------- tickets (maintenance)
     def tickets(self, pc_id=None, non_resolus=False):
@@ -332,8 +412,11 @@ class Database:
         if champs.get("statut") == "Résolu":
             champs["resolu_le"] = champs["maj_le"]
         cols = ", ".join(champs)
-        return self.execute(f"INSERT INTO tickets({cols}) VALUES({', '.join('?' * len(champs))})",
-                            tuple(champs.values()))
+        with self.lock, self.conn:
+            ticket_id = self.conn.execute(f"INSERT INTO tickets({cols}) VALUES({', '.join('?' * len(champs))})",
+                                          tuple(champs.values())).lastrowid
+            self._noter("Ticket", ticket_id, self._nom_ticket(ticket_id), "ajout", "", champs.get("titre", ""), MANUEL)
+        return ticket_id
 
     def modifier_ticket(self, ticket_id, **champs):
         avant = self.ticket(ticket_id)
@@ -346,7 +429,12 @@ class Database:
         self._update("tickets", TICKET_FIELDS + ("maj_le", "resolu_le"), ticket_id, champs)
 
     def supprimer_ticket(self, ticket_id):
-        self.execute("DELETE FROM tickets WHERE id = ?", (ticket_id,))
+        ticket = self.ticket(ticket_id)
+        if not ticket:
+            return
+        with self.lock, self.conn:
+            self._noter("Ticket", ticket_id, self._nom_ticket(ticket_id), "suppression", ticket["titre"], "", MANUEL)
+            self.conn.execute("DELETE FROM tickets WHERE id = ?", (ticket_id,))
 
     def suivi_ticket(self, ticket_id):
         return self.query("SELECT * FROM tickets_suivi WHERE ticket_id = ? ORDER BY date, id", (ticket_id,))
@@ -370,10 +458,70 @@ class Database:
         return self.query("SELECT * FROM historique WHERE pc_id = ? ORDER BY date DESC, id DESC LIMIT ?",
                           (pc_id, limite))
 
+    # --------------------------------------------------------- modifications
+    def modifications(self, objet="", objet_id=None, categorie="", texte="", limite=2000):
+        """Modifications enregistrees, les plus recentes d'abord. texte : cherche aussi les anciennes valeurs."""
+        conditions, args = [], []
+        if objet:
+            conditions.append("objet = ?")
+            args.append(objet)
+        if objet_id is not None:
+            # SQLite peut reattribuer l'id d'un objet supprime : on s'arrete au dernier ajout de cet id
+            conditions.append("objet_id = ? AND id >= COALESCE((SELECT MAX(id) FROM modifications "
+                              "WHERE objet = ? AND objet_id = ? AND champ = 'ajout'), 0)")
+            args += [objet_id, objet, objet_id]
+        if categorie:
+            champs = CATEGORIES_MODIFICATIONS[categorie][1]
+            conditions.append(f"champ IN ({','.join('?' * len(champs))})")
+            args += champs
+        if texte:
+            conditions.append("instr(lower(date || ' ' || objet || ' ' || objet_nom || ' ' || avant || ' ' || apres "
+                              "|| ' ' || origine), lower(?)) > 0")
+            args.append(texte)
+        sql = "SELECT * FROM modifications" + (" WHERE " + " AND ".join(conditions) if conditions else "")
+        return self.query(sql + " ORDER BY id DESC LIMIT ?", (*args, limite))
+
+    def _noter(self, objet, objet_id, nom, champ, avant, apres, origine):
+        """A appeler dans la transaction de la modification elle-meme."""
+        self.conn.execute("INSERT INTO modifications(date, objet, objet_id, objet_nom, champ, avant, apres, origine) "
+                          "VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+                          (maintenant(), objet, objet_id, nom, champ, str(avant), str(apres), origine))
+
+    def _texte(self, champ, valeur):
+        """Valeur lisible : chemin de la salle ou du groupe au lieu de son id."""
+        if valeur is None:
+            return ""
+        if champ == "salle_id":
+            return self.chemins().get(valeur, "")
+        if champ in ("groupe_id", "parent_id"):
+            return self.chemins().get(("g", valeur), "")
+        if champ == "hors_service":
+            return "Oui" if valeur else "Non"
+        return str(valeur)
+
+    def _resume_pc(self, pc):
+        infos = (("", self._texte("salle_id", pc.get("salle_id")) or "sans salle"), ("MAC ", pc.get("mac")),
+                 ("IP ", pc.get("ip")), ("n° de série ", pc.get("numero_serie")))
+        return ", ".join(libelle + v for libelle, v in infos if v)
+
+    def _nom_ticket(self, ticket_id):
+        t = self.query("SELECT COALESCE(p.nom, t.pc_nom) AS pc FROM tickets t LEFT JOIN pcs p ON p.id = t.pc_id "
+                       "WHERE t.id = ?", (ticket_id,))
+        return f"N° {ticket_id}" + (f" ({t[0]['pc']})" if t and t[0]["pc"] else "")
+
     # ----------------------------------------------------------------- outil
-    def _update(self, table, autorises, row_id, champs):
+    def _update(self, table, autorises, row_id, champs, origine=MANUEL):
         champs = {k: v for k, v in champs.items() if k in autorises}
         if not champs:
             return
         sets = ", ".join(f"{k} = ?" for k in champs)
-        self.execute(f"UPDATE {table} SET {sets} WHERE id = ?", (*champs.values(), row_id))
+        objet, suivis = CHAMPS_SUIVIS[table]
+        suivis = [k for k in suivis if k in champs]
+        with self.lock, self.conn:
+            avant = self.query(f"SELECT * FROM {table} WHERE id = ?", (row_id,)) if suivis else []
+            changes = [(k, self._texte(k, avant[0][k]), self._texte(k, champs[k])) for k in suivis
+                       if avant and avant[0][k] != champs[k]]
+            self.conn.execute(f"UPDATE {table} SET {sets} WHERE id = ?", (*champs.values(), row_id))
+            for k, ancien, nouveau in changes:
+                nom = self._nom_ticket(row_id) if table == "tickets" else avant[0]["nom"]
+                self._noter(objet, row_id, nom, k, ancien, nouveau, origine)

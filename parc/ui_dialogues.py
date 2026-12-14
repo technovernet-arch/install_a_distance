@@ -1,21 +1,20 @@
-"""Fenetres de dialogue : parametres, salle, fiche PC, import CSV."""
+"""Fenetres de dialogue : parametres, salle, fiche PC."""
 
 import re
 import sqlite3
-from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QBrush, QColor
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QHBoxLayout,
-    QHeaderView, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QPushButton, QSpinBox,
+    QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QPushButton, QSpinBox,
     QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget,
 )
 
-from . import importation
-from .config import KEYRING_SERVICE, SALLES_DIR
-from .db import normaliser_mac
+from .config import KEYRING_SERVICE
+from .db import normaliser_mac, normaliser_macs
 from .maintenance import OngletMaintenance
+from .ui_historique import remplir, table_modifications
 
 try:
     import keyring
@@ -330,8 +329,8 @@ class SalleDialog(QDialog):
 
 # ============================================================================
 class PcDialog(QDialog):
-    CHAMPS = [("nom", "Nom du PC"), ("mac", "Adresse MAC"), ("modele", "Modèle"),
-              ("numero_serie", "N° de série"), ("date_achat", "Date d'achat"),
+    CHAMPS = [("nom", "Nom du PC"), ("mac", "Adresse MAC"), ("macs_autres", "Autres MAC (Wi-Fi…)"),
+              ("modele", "Modèle"), ("numero_serie", "N° de série"), ("date_achat", "Date d'achat"),
               ("fin_garantie", "Fin de garantie"), ("annee_dotation", "Année de dotation")]
 
     def __init__(self, db, pc=None, salle_id=None, parent=None, client_wapt=None):
@@ -349,6 +348,7 @@ class PcDialog(QDialog):
         for cle, libelle in self.CHAMPS:
             self.champs[cle] = QLineEdit(pc[cle] if pc else "")
             form.addRow(libelle + " :", self.champs[cle])
+        self.champs["macs_autres"].setPlaceholderText("séparées par des virgules")
         self.champs["date_achat"].setPlaceholderText("AAAA-MM-JJ")
         self.champs["fin_garantie"].setPlaceholderText("AAAA-MM-JJ")
         self.champs["annee_dotation"].setPlaceholderText("AAAA")
@@ -410,7 +410,13 @@ class PcDialog(QDialog):
                     table.setItem(i, j, QTableWidgetItem(h[cle]))
             table.resizeColumnsToContents()
             table.horizontalHeader().setStretchLastSection(True)
-            onglets.addTab(table, f"Historique ({len(hist)})")
+            onglets.addTab(table, f"Actions ({len(hist)})")
+
+            modifs = db.modifications("PC", pc["id"])
+            table = table_modifications()
+            remplir(table, modifs)
+            table.hideColumn(1)   # type : toujours « PC » ici
+            onglets.addTab(table, f"Modifications ({len(modifs)})")
 
         lay = QVBoxLayout(self)
         lay.addWidget(onglets)
@@ -487,6 +493,7 @@ class PcDialog(QDialog):
             return
         try:
             normaliser_mac(valeurs["mac"])
+            normaliser_macs(valeurs["macs_autres"])
             if self.pc:
                 self.db.modifier_pc(self.pc["id"], **valeurs)
             else:
@@ -497,90 +504,4 @@ class PcDialog(QDialog):
         except sqlite3.IntegrityError:
             QMessageBox.warning(self, "PC", f"Un PC nommé « {valeurs['nom']} » existe déjà.")
             return
-        super().accept()
-
-
-# ============================================================================
-class ImportDialog(QDialog):
-    def __init__(self, db, parent=None):
-        super().__init__(parent)
-        self.db = db
-        self.rapport = ""
-        self.setWindowTitle("Importer des fichiers CSV de salle")
-        self.resize(760, 600)
-
-        self.dossier = QLineEdit(str(SALLES_DIR))
-        btn = QPushButton("Choisir le dossier…")
-        btn.clicked.connect(self.choisir_dossier)
-        ligne = QHBoxLayout()
-        ligne.addWidget(QLabel("Dossier :"))
-        ligne.addWidget(self.dossier)
-        ligne.addWidget(btn)
-
-        aide = QLabel("Cochez les fichiers à importer et ajustez le nom de salle (modifiable). "
-                      "Les fichiers « bis » (sous-listes) sont décochés par défaut.")
-        aide.setWordWrap(True)
-
-        self.table = QTableWidget(0, 3)
-        self.table.setHorizontalHeaderLabels(["Fichier", "Salle (modifiable)", "PC"])
-        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.Stretch)
-        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
-        self.table.verticalHeader().hide()
-
-        self.deplacer = QCheckBox("Si un PC existe déjà : le déplacer dans la salle importée (sinon : ignoré)")
-
-        lay = QVBoxLayout(self)
-        lay.addLayout(ligne)
-        lay.addWidget(aide)
-        lay.addWidget(self.table)
-        lay.addWidget(self.deplacer)
-        lay.addWidget(_boutons(self))
-        self.charger()
-
-    def choisir_dossier(self):
-        d = QFileDialog.getExistingDirectory(self, "Dossier des CSV", self.dossier.text())
-        if d:
-            self.dossier.setText(d)
-            self.charger()
-
-    def charger(self):
-        fichiers = sorted(Path(self.dossier.text()).glob("*.csv"), key=lambda p: p.name.lower())
-        self.table.setRowCount(len(fichiers))
-        for i, f in enumerate(fichiers):
-            try:
-                postes, erreurs = importation.lire_csv(f)
-                nb = f"{len(postes)}" + (f" ({len(erreurs)} erreur(s))" if erreurs else "")
-            except OSError as e:
-                postes, nb = [], f"illisible : {e}"
-            item = QTableWidgetItem(f.name)
-            item.setData(Qt.UserRole, str(f))
-            item.setFlags(Qt.ItemIsUserCheckable | Qt.ItemIsEnabled)
-            bis = "bis" in f.stem.lower()
-            item.setCheckState(Qt.Checked if postes and not bis else Qt.Unchecked)
-            self.table.setItem(i, 0, item)
-            self.table.setItem(i, 1, QTableWidgetItem(f.stem))
-            n = QTableWidgetItem(nb)
-            n.setFlags(Qt.ItemIsEnabled)
-            self.table.setItem(i, 2, n)
-        self.table.resizeColumnToContents(2)
-
-    def accept(self):
-        lignes = []
-        total = {"ajoutes": 0, "deplaces": 0, "ignores": 0}
-        for i in range(self.table.rowCount()):
-            item = self.table.item(i, 0)
-            if item.checkState() != Qt.Checked:
-                continue
-            salle = self.table.item(i, 1).text().strip() or Path(item.text()).stem
-            stats = importation.importer(self.db, item.data(Qt.UserRole), salle, self.deplacer.isChecked())
-            for k in total:
-                total[k] += stats[k]
-            lignes.append(f"{item.text()} → {salle} : {stats['ajoutes']} ajouté(s), "
-                          f"{stats['deplaces']} déplacé(s), {stats['ignores']} déjà connu(s)")
-            lignes += [f"    {e}" for e in stats["erreurs"]]
-        if not lignes:
-            QMessageBox.information(self, "Import", "Aucun fichier coché.")
-            return
-        self.rapport = (f"Total : {total['ajoutes']} ajouté(s), {total['deplaces']} déplacé(s), "
-                        f"{total['ignores']} déjà connu(s)\n\n" + "\n".join(lignes))
         super().accept()

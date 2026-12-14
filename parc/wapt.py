@@ -283,6 +283,9 @@ def resumer(h):
     }
 
 
+ORIGINE = "Synchronisation WAPT"   # dans l'historique des modifications
+
+
 def synchroniser(db, client, exemple=None):
     """Recupere tous les postes WAPT et met a jour la base. Retourne des statistiques."""
     bruts = client.postes()
@@ -298,13 +301,14 @@ def synchroniser(db, client, exemple=None):
 
     connus = db.query("SELECT id, nom, mac, ip, wapt_uuid, decouvert FROM pcs")
     par_uuid = {p["wapt_uuid"]: p for p in connus if p["wapt_uuid"]}
-    # MAC partagee par plusieurs PC (erreur de saisie dans un CSV, machine renommee) : inutilisable
+    # MAC partagee par plusieurs PC (erreur de saisie, machine renommee) : inutilisable
     macs = Counter(p["mac"] for p in connus if p["mac"])
     par_mac = {p["mac"]: p for p in connus if p["mac"] and macs[p["mac"]] == 1}
     par_nom = {p["nom"].split(".")[0].lower(): p for p in connus}
 
     stats = {"postes": len(postes), "associes": 0, "nouveaux": 0, "erreurs": 0, "a_mettre_a_jour": 0}
     vus = set()
+    a_ecrire = {}   # en une fois : deux postes WAPT pour un meme PC ne remplissent pas l'historique
     for p in postes:
         # le nom d'abord (unique dans le parc), puis l'uuid (PC renomme), puis la MAC si elle est unique
         pc = (par_nom.get(p["nom"].split(".")[0].lower()) or par_uuid.get(p["uuid"])
@@ -315,7 +319,7 @@ def synchroniser(db, client, exemple=None):
                 continue   # poste WAPT ancien (machine reinstallee / sortie du parc) : ignore
             try:
                 pc_id = db.ajouter_pc(nom=p["nom"], mac=p["macs"][0] if p["macs"] else "",
-                                      ip=p["ips"][0] if p["ips"] else "", decouvert=1,
+                                      ip=p["ips"][0] if p["ips"] else "", decouvert=1, origine=ORIGINE,
                                       derniere_vue=p["champs"]["wapt_vu"], **champs)
             except (sqlite3.IntegrityError, ValueError):
                 continue
@@ -327,12 +331,15 @@ def synchroniser(db, client, exemple=None):
                 champs["mac"] = p["macs"][0]
             if not pc["ip"] and p["ips"]:
                 champs["ip"] = p["ips"][0]
-            db.modifier_pc(pc["id"], **champs)
+            a_ecrire.setdefault(pc["id"], {}).update(champs)
             stats["associes"] += 1
         par_uuid[p["uuid"]] = pc
         vus.add(pc["id"])
         stats["erreurs"] += p["champs"]["wapt_statut"] == "ERROR"
         stats["a_mettre_a_jour"] += p["champs"]["wapt_statut"] == "TO-UPGRADE"
+
+    for pc_id, champs in a_ecrire.items():
+        db.modifier_pc(pc_id, origine=ORIGINE, **champs)
 
     # PC qui ne sont (plus) dans WAPT
     for p in db.query("SELECT id FROM pcs WHERE wapt_uuid != ''"):
@@ -356,7 +363,7 @@ def synchroniser(db, client, exemple=None):
                     pass
             ram = _taille(_memoire({champ: donnees}, {}))
             if ram:
-                db.modifier_pc(pc["id"], ram=ram)
+                db.modifier_pc(pc["id"], origine=ORIGINE, ram=ram)
                 stats["ram"] += 1
                 break
     stats["date"] = maintenant()
@@ -446,8 +453,8 @@ def nom_court(nom):
 
 
 def ecarts_nom(pc):
-    """Incoherences entre le nom du PC dans l'application (fichier CSV de la salle), son vrai nom sur le
-    reseau et son nom dans WAPT, et entre sa MAC du CSV et celle annoncee sur le reseau."""
+    """Incoherences entre le nom du PC dans l'application, son vrai nom sur le
+    reseau et son nom dans WAPT, et entre sa MAC enregistree et celle annoncee sur le reseau."""
     ecarts = []
     nom = nom_court(pc.get("nom"))
     reseau = nom_court(pc.get("nom_reseau"))
@@ -459,36 +466,41 @@ def ecarts_nom(pc):
         ecarts.append(f"nom dans WAPT : {pc['wapt_nom']}")
     if ecarts:   # nom different : c'est une autre machine, ses MAC different forcement
         return ecarts
-    # un PC peut avoir plusieurs cartes (LAN, Wi-Fi) : MAC principale + autres MAC du CSV
-    csv = [m for m in [pc.get("mac") or "", *(pc.get("macs_autres") or "").split(",")] if m]
+    # un PC peut avoir plusieurs cartes (LAN, Wi-Fi) : MAC principale + autres MAC
+    macs = [m for m in [pc.get("mac") or "", *(pc.get("macs_autres") or "").split(",")] if m]
     wapt_macs = [m for m in (pc.get("wapt_macs") or "").split(",") if m]
-    if pc.get("mac_reseau") and csv and pc["mac_reseau"] not in csv:
-        ecarts.append(f"MAC réelle {pc['mac_reseau']} absente du CSV ({', '.join(csv)})")
-    elif wapt_macs and csv and not set(csv) & set(wapt_macs):
-        ecarts.append(f"aucune MAC du CSV ({', '.join(csv)}) parmi les cartes connues de WAPT "
+    if pc.get("mac_reseau") and macs and pc["mac_reseau"] not in macs:
+        ecarts.append(f"MAC réelle {pc['mac_reseau']} absente de la fiche ({', '.join(macs)})")
+    elif wapt_macs and macs and not set(macs) & set(wapt_macs):
+        ecarts.append(f"aucune MAC de la fiche ({', '.join(macs)}) parmi les cartes connues de WAPT "
                       f"({', '.join(wapt_macs)})")
     return ecarts
 
 
 def problemes(pc, version_serveur):
     """Liste des problemes d'un PC (WAPT, maintenance) : sert au compteur rouge de la liste des salles."""
+    return [texte for _, texte in problemes_types(pc, version_serveur)]
+
+
+def problemes_types(pc, version_serveur):
+    """[(type, texte)] ; type : 'agent', 'paquets', 'absent', 'non_vu', 'hors_service' ou 'nom'."""
     if pc.get("salle_id") is None:
         return []   # PC sans salle (imprimantes, anciens postes, machines a ranger) : jamais signales
     p = []
     version = pc.get("wapt_version", "")
     if version == NON_INSTALLE:
-        p.append("WAPT non installé")
+        p.append(("agent", "WAPT non installé"))
     elif version and version_serveur and version != version_serveur:
-        p.append(f"agent WAPT {version} à mettre à jour ({version_serveur})")
+        p.append(("agent", f"agent WAPT {version} à mettre à jour ({version_serveur})"))
     if pc.get("wapt_statut") == "ERROR":
-        p.append("paquets WAPT en erreur")
+        p.append(("paquets", "paquets WAPT en erreur"))
     elif pc.get("wapt_statut") == "TO-UPGRADE":
-        p.append("paquets WAPT à mettre à jour")
+        p.append(("paquets", "paquets WAPT à mettre à jour"))
     if not pc.get("wapt_uuid") and version != NON_INSTALLE:
-        p.append("absent du serveur WAPT")
+        p.append(("absent", "absent du serveur WAPT"))
     elif pc.get("wapt_vu") and pc["wapt_vu"] < (datetime.now() - timedelta(days=JOURS_NON_VU)).strftime("%Y-%m-%d %H:%M:%S"):
-        p.append(f"pas vu par WAPT depuis plus de {JOURS_NON_VU} jours")
+        p.append(("non_vu", f"pas vu par WAPT depuis plus de {JOURS_NON_VU} jours"))
     if pc.get("maintenance") and pc["maintenance"][1]:
-        p.append("hors service (maintenance)")
-    p += [f"nom : {e}" for e in ecarts_nom(pc)]
+        p.append(("hors_service", "hors service (maintenance)"))
+    p += [("nom", f"nom : {e}") for e in ecarts_nom(pc)]
     return p
