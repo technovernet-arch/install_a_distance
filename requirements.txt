@@ -1,0 +1,6 @@
+# Installation : C:\Python314\python.exe -m pip install -r requirements.txt
+# (dans un PowerShell administrateur pour installer pour tous les comptes du PC)
+PySide6>=6.12,<7
+requests>=2.34,<3
+# Optionnel : memorisation du mot de passe
+keyring>=25.7
