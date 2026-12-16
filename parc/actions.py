@@ -20,6 +20,7 @@ from . import wapt
 from .wapt import NON_INSTALLE
 
 OK, ERREUR, ANNULE, IGNORE, EN_COURS = "OK", "ERREUR", "ANNULÉ", "IGNORÉ", "EN COURS"
+ERREUR_TYPE_SESSION = 1385   # "l'utilisateur ne beneficie pas du type d'ouverture de session demande"
 ALLUME, ETEINT = "ALLUMÉ", "ÉTEINT"
 
 
@@ -74,23 +75,46 @@ class Contexte:
         return r
 
     def psexec(self, pc, commande_distante, options="-h"):
-        cmd = (f'"{PSEXEC}" -accepteula -nobanner {options} -n 20 \\\\{pc["nom"]} '
+        cmd = (f'"{PSEXEC}" -accepteula -nobanner {options} -n 20 \\\\{_adresse(pc)} '
                f'{self.creds()} {commande_distante}')
-        return self.lancer(pc, cmd)
+        r = self.lancer(pc, cmd)
+        if r.code == ERREUR_TYPE_SESSION and "-h" in options.split() and not self.cancel.is_set():
+            # Le poste interdit l'ouverture de session de ce compte (strategie de groupe, ex. salle S002) :
+            # le compte systeme (-s) n'ouvre pas de session et dispose des droits administrateur.
+            self.log(pc, "Ouverture de session refusée par le poste (erreur 1385) : "
+                         "nouvel essai avec le compte système")
+            options = " ".join("-s" if o == "-h" else o for o in options.split())
+            r = self.lancer(pc, f'"{PSEXEC}" -accepteula -nobanner {options} -n 20 \\\\{_adresse(pc)} '
+                                f'{self.creds()} {commande_distante}')
+        return r
 
 
 # ============================================================================
 # Fonctions utilitaires
 # ============================================================================
 
+def _macs(pc):
+    return {m.strip().upper() for m in ",".join((pc.get("mac") or "", pc.get("macs_autres") or "")).split(",")
+            if m.strip()}
+
+
+def _adresse(pc):
+    """Nom a viser pour les commandes (PsExec, C$...) : l'IP si le DNS donne une ancienne adresse."""
+    return pc.get("adresse") or pc["nom"]
+
+
 def _ping_maj(pc, ctx, essais=1):
-    allume, ip = reseau.joignable(pc["nom"], essais, ctx.cancel)
+    allume, ip, adresse = reseau.joignable(pc["nom"], essais, ctx.cancel,
+                                ip_connue=pc.get("ip") or "", macs=_macs(pc))
+    pc["adresse"] = adresse if adresse != pc["nom"] else ""
+    if adresse != pc["nom"]:
+        ctx.log(pc, f"Le DNS donne une ancienne adresse : le PC est visé par son IP {adresse}")
     champs = {"etat": ALLUME if allume else ETEINT}
-    if ip:
-        champs["ip"] = ip
-        pc["ip"] = ip   # IP du moment, pour la verification du nom
     if allume:
         champs["derniere_vue"] = maintenant()
+        if ip:   # PC eteint : on garde l'IP connue (celle du DNS peut etre perimee)
+            champs["ip"] = ip
+            pc["ip"] = ip   # IP du moment, pour la verification du nom
     else:
         champs["utilisateur"] = ""
     ctx.maj(pc, **champs)
@@ -99,7 +123,7 @@ def _ping_maj(pc, ctx, essais=1):
 
 def _session(pc, ctx):
     """Retourne (verification_ok, utilisateur)."""
-    r = ctx.lancer(pc, f'"{PSLOGGEDON}" -accepteula -nobanner -l -x \\\\{pc["nom"]}', timeout=60)
+    r = ctx.lancer(pc, f'"{PSLOGGEDON}" -accepteula -nobanner -l -x \\\\{_adresse(pc)}', timeout=60)
     if r.annule:
         return False, ""
     texte = r.out + "\n" + r.err
@@ -122,6 +146,9 @@ def _psexec_si_allume(fonction):
         ctx.tache(pc, EN_COURS, "Vérification que le PC est allumé")
         if not _ping_maj(pc, ctx, essais=3):
             return ERREUR, "PC éteint ou injoignable (ni ping ni port 445 après 3 essais)"
+        if not _verifier_nom(pc, ctx):   # DNS ancien : la commande partirait sur une autre machine
+            return ERREUR, (f"une autre machine ({pc.get('nom_reseau') or '?'}) répond à ce nom : rien n'a été "
+                            "lancé (DNS ancien ou fiche à corriger)")
         ctx.tache(pc, EN_COURS, "Commande envoyée")
         return fonction(pc, ctx)
     return wrapper
@@ -138,6 +165,7 @@ def _verifier_nom(pc, ctx):
     if not nom:
         return True
     ctx.maj(pc, nom_reseau=nom, nom_reseau_source=source, mac_reseau=mac, nom_verifie=maintenant())
+    pc.update(nom_reseau=nom, nom_reseau_source=source, mac_reseau=mac)
     return not (source == "NetBIOS" and wapt.nom_court(nom) != wapt.nom_court(pc["nom"])[:15])
 
 
@@ -163,8 +191,7 @@ def verifier_session(pc, ctx):
 def allumer(pc, ctx):
     if not pc["mac"]:
         return ERREUR, "Adresse MAC inconnue"
-    if reseau.ping(pc["nom"])[0]:
-        _ping_maj(pc, ctx)
+    if _ping_maj(pc, ctx):
         return OK, "Déjà allumé"
     broadcast = pc.get("salle_broadcast") or ctx.params["broadcast"]
     macs = [pc["mac"]] + [m for m in (pc.get("macs_autres") or "").split(",") if m and m != pc["mac"]]
@@ -172,7 +199,8 @@ def allumer(pc, ctx):
         reseau.envoyer_wol(mac, broadcast)
     ctx.log(pc, f"Magic packet envoyé à {', '.join(macs)} via {broadcast}")
     ctx.tache(pc, EN_COURS, "Attente démarrage")
-    etat = reseau.attendre_etat(pc["nom"], True, ctx.delai, ctx.cancel)
+    etat = reseau.attendre_etat(pc["nom"], True, ctx.delai, ctx.cancel,
+                                ip_connue=pc.get("ip") or "", macs=_macs(pc))
     if etat is None:
         return ANNULE, "Interrompu"
     _ping_maj(pc, ctx)
@@ -191,14 +219,15 @@ def _arreter(pc, ctx, redemarrer, forcer):
             return IGNORE, f"Session active : {info}"
     option = "-r" if redemarrer else "-s"
     ctx.tache(pc, EN_COURS, "Redémarrage" if redemarrer else "Extinction")
-    r = ctx.lancer(pc, f'"{PSSHUTDOWN}" -accepteula -nobanner \\\\{pc["nom"]} {ctx.creds()} {option} -f -t 0',
+    r = ctx.lancer(pc, f'"{PSSHUTDOWN}" -accepteula -nobanner \\\\{_adresse(pc)} {ctx.creds()} {option} -f -t 0',
                    timeout=90)
     if not r.ok:
         return _resultat(r, "")
     if redemarrer:
         return OK, "Redémarrage lancé"
     ctx.tache(pc, EN_COURS, "Attente extinction")
-    etat = reseau.attendre_etat(pc["nom"], False, ctx.delai, ctx.cancel)
+    etat = reseau.attendre_etat(pc["nom"], False, ctx.delai, ctx.cancel,
+                                ip_connue=pc.get("ip") or "", macs=_macs(pc))
     if etat is None:
         return ANNULE, "Interrompu"
     _ping_maj(pc, ctx)
@@ -325,7 +354,7 @@ def _version_wapt(dossier):
 def _ouvrir_c(pc, ctx, journal=True):
     """Acces a \\\\PC\\C$. Retourne (racine, connexion_ouverte) ; leve OSError si inaccessible.
     Essaie d'abord avec le compte Windows courant, puis avec les identifiants de l'application (net use)."""
-    racine = rf"\\{pc['nom']}\C$"
+    racine = rf"\\{_adresse(pc)}\C$"
     try:
         os.listdir(racine)
         return racine, False
@@ -376,7 +405,10 @@ SOLUTIONS = {
     "absent": "reconfigurer WAPT et réinscrire le poste sur le serveur",
     "non_vu": "réinscrire le poste sur le serveur WAPT",
     "paquets": "mettre à jour les paquets WAPT",
+    "nom_wapt": "relancer la configuration WAPT pour que le poste se redéclare sous son nom",
+    "renomme": "relancer la configuration WAPT pour que le poste se redéclare sous son nouveau nom",
 }
+REDECLARER = {"absent", "nom_wapt", "renomme"}   # configuration WAPT puis inscription sur le serveur
 
 
 @_psexec_si_allume
@@ -403,9 +435,9 @@ def resoudre(pc, ctx):
             faits.append("Agent WAPT déjà à jour")
         else:
             etapes.append(("Installation de l'agent WAPT", lambda: wapt_installer(pc, ctx)))
-    elif "absent" in a_faire:   # l'agent fourni par le serveur est, lui, deja configure
+    elif a_faire & REDECLARER:   # l'agent fourni par le serveur est, lui, deja configure
         etapes.append(("Configuration WAPT", lambda: wapt_configurer(pc, ctx)))
-    if a_faire & {"agent", "absent", "non_vu"}:
+    if a_faire & ({"agent", "non_vu"} | REDECLARER):
         etapes.append(("Inscription sur le serveur WAPT",
                        lambda: _resultat(ctx.psexec(pc, f"{WAPT_GET} register"), "Inscrit")))
     if "paquets" in a_faire:

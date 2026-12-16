@@ -20,13 +20,14 @@ from PySide6.QtWidgets import (
 from . import corrections, exploration, wapt
 from .actions import ACTIONS, ALLUME, ETEINT, NON_INSTALLE, SOLUTIONS, Contexte, executer
 from .config import DATA_DIR
-from .db import EXPLORATION
+from .db import EXPLORATION, SALLE_NON_PC
 from .maintenance import OngletMaintenance, libelle_maintenance
 from .ui_dialogues import (
     GroupeDialog, ParametresDialog, PcDialog, SalleDialog, cle_mdp_cle, cle_wapt, enregistrer_mdp,
     mdp_enregistre,
 )
 from .ui_historique import HistoriqueDialog
+from .ui_taches import PanneauTaches
 
 COULEURS_STATUT = {"OK": "#1a7f37", "ERREUR": "#c62828", "EN COURS": "#d97706",
                    "ANNULÉ": "#808080", "IGNORÉ": "#7b1fa2"}
@@ -253,6 +254,9 @@ class FenetrePrincipale(QMainWindow):
 
         self.minuteur = QTimer(self, interval=30_000, timeout=self._minuteur)
         self.minuteur.start()
+        self.minuteur_taches = QTimer(self, interval=1000, timeout=self._maj_bouton_taches)
+        self.minuteur_taches.start()
+        self._maj_bouton_taches()
         QTimer.singleShot(2_000, self.maj_version_serveur)
         QTimer.singleShot(5_000, self._minuteur)   # declenche la 1re synchro WAPT sans attendre 30 s
 
@@ -380,7 +384,12 @@ class FenetrePrincipale(QMainWindow):
         self.lbl_etat = QLabel("Prêt")
         self.lbl_exploration = QLabel("Exploration du réseau : dans 1 min")
         self.lbl_wapt = QLabel("WAPT : …")
+        self.bt_taches = QToolButton(checkable=True, autoRaise=True)
+        self.bt_taches.setToolTip("Détail de chaque tâche en cours (actions sur les PC, exploration, WAPT)")
+        self.bt_taches.clicked.connect(self._basculer_taches)
+        self.panneau_taches = PanneauTaches(self)
         self.statusBar().addWidget(self.lbl_etat, 1)
+        self.statusBar().addPermanentWidget(self.bt_taches)
         self.statusBar().addPermanentWidget(self.progression)
         self.statusBar().addPermanentWidget(self.lbl_wapt)
         self.statusBar().addPermanentWidget(self.lbl_exploration)
@@ -507,6 +516,9 @@ class FenetrePrincipale(QMainWindow):
         par_salle = Counter(p["salle_id"] for p in tous)
         groupes = {g["id"]: g for g in self.db.groupes()}
         salles = self.db.salles()
+        for s in salles:   # salle des appareils non-PC : absente de « Tous les PC », comptee a part
+            if s["nom"] == SALLE_NON_PC:
+                par_salle[s["id"]] = s["nb_pc"]
 
         enfants_g, enfants_s = {}, {}
         for g in groupes.values():
@@ -564,7 +576,7 @@ class FenetrePrincipale(QMainWindow):
         sans = par_salle[None]
         if sans:
             ajouter(None, f"Sans salle ({sans})", SANS_SALLE)
-        item = ajouter(None, f"Exploration du réseau ({len(self.db.pcs(EXPLORATION))})", EXPLORATION,
+        item = ajouter(None, f"Exploration du réseau (non classés) ({len(self.db.pcs(EXPLORATION))})", EXPLORATION,
                        "Machines trouvées sur le réseau et rangées dans aucune salle.\n"
                        "Mise à jour automatique ; utilisez « Déplacer vers une salle » pour les ranger.")
         police = item.font(0)
@@ -1007,6 +1019,9 @@ class FenetrePrincipale(QMainWindow):
     def maj_pc(self, pc_id, champs):
         if "tache" in champs:
             self.taches[pc_id] = (champs["tache"], champs.get("statut", ""))
+            for tache in self.en_cours.values():
+                if pc_id in tache["pcs"]:
+                    tache["etats"][pc_id] = (champs.get("statut", ""), champs["tache"])
         if pc_id in self.pcs_par_id:
             self.pcs_par_id[pc_id].update({k: v for k, v in champs.items() if k in self.pcs_par_id[pc_id]})
         item = self.lignes_tables[self.table].get(pc_id)
@@ -1074,15 +1089,23 @@ class FenetrePrincipale(QMainWindow):
         self.charger_salles(self.salle_courante())
 
     def _proposer_corrections(self, ids):
-        """(corrections de nom et de MAC possibles, refus) pour ces PC, d'apres NetBIOS et WAPT."""
-        tous = self.db.query("SELECT id, mac, macs_autres, mac_reseau FROM pcs")
+        """(corrections de nom et de MAC possibles, refus) pour ces PC, d'apres le reseau (qui fait foi)."""
+        tous = self.db.query("SELECT * FROM pcs")
         choisis = self.db.pcs_par_ids(ids)
+        annuaire = corrections.NomsAnnuaire()   # lu une fois, seulement pour un nom NetBIOS tronque
         propositions, refus = [], []
         for pc in choisis:
             autres = {m for p in tous if p["id"] != pc["id"]
                       for m in corrections.macs_pc(p) + [p["mac_reseau"]] if m}
-            p = corrections.proposer(self.db, pc, autres)
+            p = corrections.proposer(self.db, pc, autres, annuaire, tous)
             (refus if "refus" in p else propositions).append(p)
+        supprimes = {p["supprimer"]["id"] for p in propositions if p.get("supprimer")}
+        # fiche gardee d'un doublon : jamais supprimee ni modifiee par une autre proposition
+        gardes = {p["doublon_de"]["id"] for p in propositions if p.get("doublon_de")}
+        supprimes |= {p["pc"]["id"] for p in propositions if p["pc"]["id"] in gardes}
+        refus += [{"pc": p["pc"], "refus": "doublon supprimé par le renommage d'un autre PC"}
+                  for p in propositions if p["pc"]["id"] in supprimes]
+        propositions = [p for p in propositions if p["pc"]["id"] not in supprimes]
         return propositions, refus
 
     def resoudre_problemes(self):
@@ -1109,11 +1132,17 @@ class FenetrePrincipale(QMainWindow):
         for pc_id, (pc, types) in pbs.items():
             solutions = []
             if pc_id in corriges:
-                solutions.append("corriger la fiche (" + "; ".join(corriges[pc_id]["motifs"]) + ")")
+                solutions.append(("supprimer la fiche (" if corriges[pc_id].get("doublon_de") else
+                                  "corriger la fiche (") + "; ".join(corriges[pc_id]["motifs"]) + ")")
+            if corriges.get(pc_id, {}).get("doublon_de"):   # fiche supprimee : rien a lancer
+                auto.append(f"• {pc['nom']} : {solutions[0]}")
+                continue
             # Nom qui mene a une autre machine : ne rien lancer, l'action se ferait sur cette autre machine
             reseau = wapt.nom_court(pc["nom_reseau"])
             autre = bool(reseau) and reseau[:15] != wapt.nom_court(pc["nom"])[:15] and pc_id not in corriges
             faisables = [t for t, _ in types if t in SOLUTIONS]
+            if corriges.get(pc_id, {}).get("renomme"):   # se redeclarer sur WAPT sous le nouveau nom
+                faisables = [t for t in faisables if t != "nom_wapt"] + ["renomme"]
             if faisables and not autre:
                 a_traiter[pc_id] = faisables
                 solutions += [SOLUTIONS[t] for t in faisables]
@@ -1133,7 +1162,11 @@ class FenetrePrincipale(QMainWindow):
             boite.setDetailedText(details)
             boite.exec()
             return
-        texte = (f"Résoudre les problèmes de {len(auto)} PC ?\n\n" + "\n".join(auto[:15])
+        n_doublons = sum(1 for p in propositions if p.get("doublon_de"))
+        texte = (f"Résoudre les problèmes de {len(auto)} PC ?\n\n"
+                 + (f"⚠ {n_doublons} fiche(s) en doublon seront SUPPRIMÉES (même carte réseau qu'un autre PC, "
+                    "qui répond sous son nom sur le réseau).\n\n" if n_doublons else "")
+                 + "\n".join(auto[:15])
                  + (f"\n… et {len(auto) - 15} autre(s), voir les détails" if len(auto) > 15 else "")
                  + (f"\n\nÀ traiter à la main : {len(manuel)} problème(s), voir les détails." if manuel else "")
                  + ("\n\nLes PC éteints seront ignorés : allumez-les avant." if a_traiter else ""))
@@ -1148,20 +1181,22 @@ class FenetrePrincipale(QMainWindow):
                                     "Rien n'a été lancé : réessayez quand elle sera terminée.")
             return
         if propositions:   # d'abord les noms : les actions s'adressent aux PC par leur nom
-            for m in corrections.appliquer(self.db, propositions, "Résolution des problèmes"):
+            for m in corrections.appliquer(self.db, propositions, "Résolution des problèmes (réseau)"):
                 self.journaliser(m)
             self.charger_salles(self.salle_courante())
         if a_traiter:
             self.lancer_action("resoudre", list(a_traiter), problemes=a_traiter)
 
     def corriger_reseau(self):
-        """Corrige nom et MAC des PC selectionnes dans la base d'apres NetBIOS et WAPT."""
+        """Corrige nom et MAC des PC selectionnes d'apres le reseau ; propose la suppression des doublons."""
         ids = self.pcs_selectionnes()
         if not ids:
             return
         propositions, refus = self._proposer_corrections(ids)
-        details = [f"• {p['pc']['nom']} → {','.join([p['nom'], *p['macs']])}\n    " + "; ".join(p["motifs"])
+        details = [(f"• {p['pc']['nom']} : SUPPRIMÉ" if p.get("doublon_de") else
+                     f"• {p['pc']['nom']} → {','.join([p['nom'], *p['macs']])}") + "\n    " + "; ".join(p["motifs"])
                    for p in propositions]
+        n_doublons = sum(1 for p in propositions if p.get("doublon_de"))
         ignores = [f"• {p['pc']['nom']} : {p['refus']}" for p in refus]
         if not propositions:
             QMessageBox.information(self, "Corriger nom et MAC", "Aucune modification à faire.\n\n"
@@ -1169,8 +1204,11 @@ class FenetrePrincipale(QMainWindow):
             return
         texte = (f"Corriger {len(propositions)} PC dans le parc ? "
                  "(les anciennes valeurs restent dans l'historique des modifications)\n\n"
-                 "Données utilisées : nom et MAC donnés par la machine elle-même (NetBIOS, à la dernière "
-                 "actualisation) et cartes réseau connues de WAPT.")
+                 + (f"Dont {n_doublons} doublon(s) à SUPPRIMER : même carte réseau qu'un autre PC, qui répond "
+                    "sous son nom sur le réseau (voir les détails).\n\n" if n_doublons else "")
+                 + "Le réseau fait foi : nom et MAC donnés par la machine elle-même (NetBIOS, à la dernière "
+                 "actualisation). WAPT n'est pas utilisé."
+                 + self._texte_redeclarer(propositions))
         boite = QMessageBox(QMessageBox.Question, "Corriger nom et MAC", texte,
                             QMessageBox.Yes | QMessageBox.No, self)
         boite.setDetailedText("\n".join(details + ([""] + ["Non modifiés :"] + ignores if ignores else [])))
@@ -1181,6 +1219,19 @@ class FenetrePrincipale(QMainWindow):
         for p in refus:
             self.journaliser(f"[{p['pc']['nom']}] non corrigé : {p['refus']}")
         self.charger_salles(self.salle_courante())
+        self._redeclarer(propositions)
+
+    @staticmethod
+    def _texte_redeclarer(propositions):
+        n = sum(1 for p in propositions if p.get("renomme"))
+        return (f"\n\nPuis, pour les {n} PC renommé(s) : configuration WAPT relancée pour qu'ils se "
+                "redéclarent sur le serveur WAPT sous leur nouveau nom (les PC éteints seront ignorés).") if n else ""
+
+    def _redeclarer(self, propositions):
+        """PC renommes : relance la configuration WAPT pour qu'ils se redeclarent sous leur nouveau nom."""
+        ids = [p["pc"]["id"] for p in propositions if p.get("renomme")]
+        if ids:
+            self.lancer_action("resoudre", ids, problemes={i: ["renomme"] for i in ids})
 
     def supprimer_pcs(self):
         ids = self.pcs_selectionnes()
@@ -1260,7 +1311,9 @@ class FenetrePrincipale(QMainWindow):
         numero = self.numero_tache
         self.en_cours[numero] = {"ctx": ctx, "libelle": f"{action.libelle} – {len(pcs)} PC",
                                  "pcs": {p["id"] for p in pcs}, "fait": 0, "total": len(pcs),
-                                 "synchro": id_action == "resoudre"}   # relire l'etat WAPT a la fin
+                                 "synchro": id_action == "resoudre",   # relire l'etat WAPT a la fin
+                                 "debut": time.monotonic(), "noms": {p["id"]: p["nom"] for p in pcs},
+                                 "etats": {}, "afficher": action.afficher_tache}   # panneau "Taches en cours"
         self.derniere_actualisation = time.monotonic()
         self._maj_taches()
         if not silencieux:
@@ -1323,6 +1376,7 @@ class FenetrePrincipale(QMainWindow):
         if self.agent_en_cours or self.db.params()["installeur_wapt"]:
             return
         self.agent_en_cours = True
+        self.debut_agent = time.monotonic()
         params = self.db.params()
 
         def travail():
@@ -1366,6 +1420,23 @@ class FenetrePrincipale(QMainWindow):
         elif texte is not None:
             self.lbl_etat.setText(texte or "Prêt")
 
+    def _nb_taches(self):
+        return len(self.en_cours) + sum((self.exploration_en_cours, self.synchro_en_cours, self.agent_en_cours))
+
+    def _maj_bouton_taches(self):
+        n = self._nb_taches()
+        self.bt_taches.setText(f"▲ Tâches en cours : {n}" if n else "Tâches en cours : aucune")
+        police = self.bt_taches.font()
+        police.setBold(bool(n))
+        self.bt_taches.setFont(police)
+
+    def _basculer_taches(self):
+        if self.panneau_taches.isVisible():
+            self.panneau_taches.hide()
+        else:
+            self.panneau_taches.afficher(self.bt_taches)
+            self.bt_taches.setChecked(True)
+
     def maj_progression(self, numero, fait, total):
         if numero in self.en_cours:
             self.en_cours[numero].update(fait=fait, total=total)
@@ -1405,6 +1476,7 @@ class FenetrePrincipale(QMainWindow):
         if self.exploration_en_cours:
             return
         self.exploration_en_cours = True
+        self.debut_exploration = time.monotonic()
         self.lbl_exploration.setText("Exploration du réseau : en cours…")
         plages = self.db.params()["exploration_plages"]
 
@@ -1440,6 +1512,13 @@ class FenetrePrincipale(QMainWindow):
         if stats["nouveaux"] or stats["purges"]:
             self.journaliser(f"Exploration du réseau : {stats['nouveaux']} nouvelle(s) machine(s), "
                              f"{stats['purges']} supprimée(s) – voir la salle « Exploration du réseau »")
+        if stats.get("non_pc"):
+            detail = ", ".join(f"{n} {genre.lower()}" for genre, n in sorted(stats["non_pc"].items()))
+            self.journaliser(f"Exploration du réseau : appareils non-PC rangés dans la salle « {SALLE_NON_PC} » "
+                             f"({detail})")
+        if stats.get("ranges_wapt"):
+            self.journaliser(f"Exploration du réseau : {stats['ranges_wapt']} poste(s) équipé(s) de WAPT sans salle "
+                             f"rangé(s) dans la salle « {exploration.SALLE_WAPT} » – à déplacer dans leur vraie salle")
         self.renommes = stats["renommes"]
         for r in self.renommes:
             cle = (r["pc"]["id"], r["nom"].lower())
@@ -1464,6 +1543,7 @@ class FenetrePrincipale(QMainWindow):
                  + "\n".join(lignes[:25]) + ("\n…" if len(lignes) > 25 else "")
                  + "\n\nLes renommer dans le parc ? "
                    "(salle, historique et tickets sont conservés)"
+                 + self._texte_redeclarer(propositions)
                  + (f"\n\n{len(refus)} autre(s) à vérifier à la main : voir les détails." if refus else ""))
         boite = QMessageBox(QMessageBox.Question, "PC renommés", texte, QMessageBox.Yes | QMessageBox.No, self)
         boite.setDetailedText("\n".join([f"• {p['pc']['nom']} : {'; '.join(p['motifs'])}" for p in propositions]
@@ -1475,6 +1555,7 @@ class FenetrePrincipale(QMainWindow):
         faits = {p["pc"]["id"] for p in propositions}
         self.renommes = [r for r in self.renommes if r["pc"]["id"] not in faits]
         self.charger_salles(self.salle_courante())
+        self._redeclarer(propositions)
         self.lancer_exploration()    # les machines qui portent maintenant les anciens noms peuvent etre ajoutees
 
     # ===================================================================== WAPT
@@ -1532,6 +1613,7 @@ class FenetrePrincipale(QMainWindow):
                                                       "dans Fichier → Paramètres.")
             return
         self.synchro_en_cours = True
+        self.debut_synchro = time.monotonic()
         self.lbl_wapt.setText("WAPT : synchronisation…")
 
         def travail():

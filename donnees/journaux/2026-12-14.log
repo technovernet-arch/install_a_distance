@@ -1,0 +1,138 @@
+[14:47:49] Synchronisation WAPT arrêtée : mot de passe du compte WAPT « admin » non enregistré (Fichier → Paramètres) – dernière synchronisation : 2026-12-11 17:05. La colonne WAPT est grisée.
+[14:48:41] Synchronisation WAPT : 157 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[14:49:33] Exploration du réseau : 3 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[15:18:46] Synchronisation WAPT : 157 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[15:49:16] Synchronisation WAPT : 157 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[16:19:47] Synchronisation WAPT : 157 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[16:21:56] ===== Actualiser l'état sur 1 PC =====
+[16:21:59] Actualiser l'état terminé – OK : 1
+[16:34:57] Synchronisation WAPT : 157 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[16:36:51] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[16:36:51] [CV22-PORTSVT-03] PC renommé ? Sa carte réseau 20:C1:9B:A9:3E:63 répond maintenant sous le nom CV22-SVTPORT-03 (172.22.112.225) – voir le menu « PC renommés détectés… »
+[16:36:51] [CV23-SVTPORT-01] PC renommé ? Sa carte réseau 00:41:0E:58:3A:BB répond maintenant sous le nom CV23-SVTPORT-13 (172.22.112.232) – voir le menu « PC renommés détectés… »
+[16:36:51] [CV22-SVTPORT-01] PC renommé ? Sa carte réseau 20:C1:9B:A8:49:36 répond maintenant sous le nom CV22-SVTPORT-02 (172.22.113.28) – voir le menu « PC renommés détectés… »
+[16:36:51] [CV23-SVTPORT-05] PC renommé ? Sa carte réseau 00:41:0E:58:39:D9 répond maintenant sous le nom CV23-SVTPORT-11 (172.22.113.30) – voir le menu « PC renommés détectés… »
+[16:36:51] [CV23-SVTPORT-04] PC renommé ? Sa carte réseau 00:41:0E:58:4C:2F répond maintenant sous le nom CV23-SVTPORT-12 (172.22.113.63) – voir le menu « PC renommés détectés… »
+[16:36:51] [S111-PROF] PC renommé ? Sa carte réseau 04:0E:3C:C5:61:B1 répond maintenant sous le nom S11-prof (172.22.113.151) – voir le menu « PC renommés détectés… »
+[16:36:51] [A004-PROF] PC renommé ? Sa carte réseau 84:69:93:48:7F:3D répond maintenant sous le nom A004-P06 (172.22.113.251) – voir le menu « PC renommés détectés… »
+[16:36:51] [A004-P03] PC renommé ? Sa carte réseau C0:18:03:B4:25:56 répond maintenant sous le nom A004-P01 (172.22.114.21) – voir le menu « PC renommés détectés… »
+[16:36:51] [A004-P14] PC renommé ? Sa carte réseau 48:9E:BD:A0:F6:5D répond maintenant sous le nom A004-P12 (172.22.114.49) – voir le menu « PC renommés détectés… »
+[16:36:51] [CV23-SVTPORT-9b] PC renommé ? Sa carte réseau 00:41:0E:58:3A:C1 répond maintenant sous le nom CV23-SVTPORT-10 (172.22.114.111) – voir le menu « PC renommés détectés… »
+[16:36:51] [CV23-SVTPORT-02] PC renommé ? Sa carte réseau 00:41:0E:58:4C:33 répond maintenant sous le nom CV23-SVTPORT-15 (172.22.114.133) – voir le menu « PC renommés détectés… »
+[16:37:34] [CV22-PORTSVT-03] CSV mis à jour (S006.csv (ajouté)) : CV22-SVTPORT-03,20:C1:9B:A9:3E:63 – renommé : CV22-PORTSVT-03 → CV22-SVTPORT-03 (même carte réseau 20:C1:9B:A9:3E:63, nom confirmé par NetBIOS)
+[16:37:34] [CV23-SVTPORT-01] CSV mis à jour (S006.csv (ajouté)) : CV23-SVTPORT-13,00:41:0E:58:3A:BB – renommé : CV23-SVTPORT-01 → CV23-SVTPORT-13 (même carte réseau 00:41:0E:58:3A:BB, nom confirmé par NetBIOS)
+[16:37:34] [CV22-SVTPORT-01] CSV mis à jour (S006.csv (ajouté)) : CV22-SVTPORT-02,20:C1:9B:A8:49:36 – renommé : CV22-SVTPORT-01 → CV22-SVTPORT-02 (même carte réseau 20:C1:9B:A8:49:36, nom confirmé par NetBIOS)
+[16:37:34] [CV23-SVTPORT-05] CSV mis à jour (S006.csv (ajouté)) : CV23-SVTPORT-11,00:41:0E:58:39:D9 – renommé : CV23-SVTPORT-05 → CV23-SVTPORT-11 (même carte réseau 00:41:0E:58:39:D9, nom confirmé par DNS)
+[16:37:34] [CV23-SVTPORT-04] CSV mis à jour (S006.csv (ajouté)) : CV23-SVTPORT-12,00:41:0E:58:4C:2F – renommé : CV23-SVTPORT-04 → CV23-SVTPORT-12 (même carte réseau 00:41:0E:58:4C:2F, nom confirmé par NetBIOS)
+[16:37:34] [S111-PROF] CSV mis à jour (profs.csv) : S11-prof,04:0E:3C:C5:61:B1 – renommé : S111-PROF → S11-prof (même carte réseau 04:0E:3C:C5:61:B1, nom confirmé par NetBIOS)
+[16:37:34] [CV23-SVTPORT-9b] CSV mis à jour (S006.csv (ajouté)) : CV23-SVTPORT-10,00:41:0E:58:3A:C1 – renommé : CV23-SVTPORT-9b → CV23-SVTPORT-10 (même carte réseau 00:41:0E:58:3A:C1, nom confirmé par NetBIOS)
+[16:37:34] [CV23-SVTPORT-02] CSV mis à jour (S006.csv (ajouté)) : CV23-SVTPORT-15,00:41:0E:58:4C:33 – renommé : CV23-SVTPORT-02 → CV23-SVTPORT-15 (même carte réseau 00:41:0E:58:4C:33, nom confirmé par DNS)
+[16:58:00] Synchronisation WAPT : 157 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[17:00:08] Exploration du réseau : 5 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[17:00:08] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[17:00:08] [A004-PROF] PC renommé ? Sa carte réseau 84:69:93:48:7F:3D répond maintenant sous le nom A004-P06 (172.22.113.251) – voir le menu « PC renommés détectés… »
+[17:00:08] [A004-P03] PC renommé ? Sa carte réseau C0:18:03:B4:25:56 répond maintenant sous le nom A004-P01 (172.22.114.21) – voir le menu « PC renommés détectés… »
+[17:00:08] [A004-P14] PC renommé ? Sa carte réseau 48:9E:BD:A0:F6:5D répond maintenant sous le nom A004-P12 (172.22.114.49) – voir le menu « PC renommés détectés… »
+[17:10:33] ===== Allumer sur 14 PC =====
+[17:10:33] [CV22-SVTPORT-04] Magic packet envoyé à 20:C1:9B:A2:C9:52 via 172.22.119.255
+[17:10:33] [CV23-SVTPORT-13] Magic packet envoyé à 00:41:0E:58:3A:BB via 172.22.119.255
+[17:10:33] [CV22-SVTPORT-05] Magic packet envoyé à 7C:21:4A:01:50:04 via 172.22.119.255
+[17:10:33] [CV22-SVTPORT-01] Magic packet envoyé à 20:C1:9B:A5:5A:37 via 172.22.119.255
+[17:10:33] [CV23-SVTPORT-11] Magic packet envoyé à 00:41:0E:58:39:D9 via 172.22.119.255
+[17:10:33] [CV23-SVTPORT-12] Magic packet envoyé à 00:41:0E:58:4C:2F via 172.22.119.255
+[17:10:33] [CV22-SVTPORT-03] Magic packet envoyé à 20:C1:9B:A9:3E:63 via 172.22.119.255
+[17:10:33] [CV23-SVTPORT-14] Magic packet envoyé à 00:41:0E:58:39:D1 via 172.22.119.255
+[17:10:33] [CV23-SVTPORT-09] Magic packet envoyé à 00:41:0E:58:3A:65 via 172.22.119.255
+[17:10:33] [CV23-SVTPORT-10] Magic packet envoyé à 00:41:0E:58:3A:C1 via 172.22.119.255
+[17:10:33] [CV22-SVTPORT-02] OK : Déjà allumé
+[17:10:33] [CV23-SVTPORT-06] OK : Déjà allumé
+[17:10:33] [CV23-SVTPORT-15] OK : Déjà allumé
+[17:10:34] [CV23-SVTPORT-07] OK : Déjà allumé
+[17:10:34] [CV22-SVTPORT-04] OK : Allumé
+[17:10:34] [CV22-SVTPORT-01] OK : Allumé
+[17:10:34] [CV22-SVTPORT-05] OK : Allumé
+[17:10:54] [CV23-SVTPORT-13] OK : Allumé
+[17:13:32] [CV23-SVTPORT-09] OK : Allumé
+[17:13:38] [CV23-SVTPORT-14] ERREUR : Pas de réponse après 180 s
+[17:13:38] [CV23-SVTPORT-10] ERREUR : Pas de réponse après 180 s
+[17:13:38] [CV23-SVTPORT-11] ERREUR : Pas de réponse après 180 s
+[17:13:38] [CV23-SVTPORT-12] ERREUR : Pas de réponse après 180 s
+[17:13:38] [CV22-SVTPORT-03] ERREUR : Pas de réponse après 180 s
+[17:13:38] Allumer terminé – OK : 9 | ERREUR : 5
+[17:14:06] ===== Installer WAPT sur 14 PC =====
+[17:14:06] [CV23-SVTPORT-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-07 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:14:07] [CV22-SVTPORT-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV22-SVTPORT-02 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:14:07] [CV23-SVTPORT-15] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-15 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:14:07] [CV23-SVTPORT-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-06 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:14:14] [CV23-SVTPORT-14] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-14 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[17:14:16] [CV23-SVTPORT-10] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV22-SVTPORT-04] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV22-SVTPORT-01] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV23-SVTPORT-11] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV22-SVTPORT-05] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV23-SVTPORT-13] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV23-SVTPORT-12] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV23-SVTPORT-09] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:14:16] [CV22-SVTPORT-03] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[17:16:20] [CV23-SVTPORT-06] Code retour = 6
+[17:16:20] Connecting to CV23-SVTPORT-06...Starting PSEXESVC service on CV23-SVTPORT-06...Copying authentication key to CV23-SVTPORT-06...Connecting with PsExec service on CV23-SVTPORT-06...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-06...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-06...
+[17:16:20] Error communicating with PsExec service on CV23-SVTPORT-06:
+[17:16:20] Descripteur non valide
+[17:16:20] Could not delete waptagent.exe from CV23-SVTPORT-06:
+[17:16:20] Le processus ne peut pas accÚder au fichier car ce fichier est utilisÚ par un autre processus.
+[17:16:20] [CV23-SVTPORT-06] ERREUR : Le processus ne peut pas accÚder au fichier car ce fichier est utilisÚ par un autre processus.
+[17:16:20] [CV23-SVTPORT-07] Code retour = 6
+[17:16:20] Connecting to CV23-SVTPORT-07...Starting PSEXESVC service on CV23-SVTPORT-07...Copying authentication key to CV23-SVTPORT-07...Connecting with PsExec service on CV23-SVTPORT-07...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-07...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-07...
+[17:16:20] Error communicating with PsExec service on CV23-SVTPORT-07:
+[17:16:20] Descripteur non valide
+[17:16:20] Could not delete waptagent.exe from CV23-SVTPORT-07:
+[17:16:20] Le processus ne peut pas accÚder au fichier car ce fichier est utilisÚ par un autre processus.
+[17:16:20] [CV23-SVTPORT-07] ERREUR : Le processus ne peut pas accÚder au fichier car ce fichier est utilisÚ par un autre processus.
+[17:16:26] [CV22-SVTPORT-02] Code retour = 0
+[17:16:26] Connecting to CV22-SVTPORT-02...Starting PSEXESVC service on CV22-SVTPORT-02...Copying authentication key to CV22-SVTPORT-02...Connecting with PsExec service on CV22-SVTPORT-02...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV22-SVTPORT-02...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV22-SVTPORT-02...
+[17:16:26] waptagent.exe exited on CV22-SVTPORT-02 with error code 0.
+[17:16:26] [CV22-SVTPORT-02] OK : WAPT installé
+[17:16:27] [CV23-SVTPORT-15] Code retour = 0
+[17:16:27] Connecting to CV23-SVTPORT-15...Starting PSEXESVC service on CV23-SVTPORT-15...Copying authentication key to CV23-SVTPORT-15...Connecting with PsExec service on CV23-SVTPORT-15...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-15...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-15...
+[17:16:27] waptagent.exe exited on CV23-SVTPORT-15 with error code 0.
+[17:16:27] [CV23-SVTPORT-15] OK : WAPT installé
+[17:17:30] [CV23-SVTPORT-14] Code retour = 6
+[17:17:30] Connecting to CV23-SVTPORT-14...Starting PSEXESVC service on CV23-SVTPORT-14...Copying authentication key to CV23-SVTPORT-14...Connecting with PsExec service on CV23-SVTPORT-14...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-14...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-14...
+[17:17:30] Error communicating with PsExec service on CV23-SVTPORT-14:
+[17:17:30] Descripteur non valide
+[17:17:30] Could not delete waptagent.exe from CV23-SVTPORT-14:
+[17:17:30] Le chemin rÚseau nÆa pas ÚtÚ trouvÚ.
+[17:17:30] [CV23-SVTPORT-14] ERREUR : Le chemin rÚseau nÆa pas ÚtÚ trouvÚ.
+[17:17:30] Installer WAPT terminé – ERREUR : 12 | OK : 2
+[17:17:43] ===== Actualiser l'état sur 14 PC =====
+[17:17:46] Actualiser l'état terminé – OK : 14
+[17:17:57] ===== Allumer sur 14 PC =====
+[17:17:58] [CV22-SVTPORT-02] OK : Déjà allumé
+[17:17:58] [CV23-SVTPORT-07] OK : Déjà allumé
+[17:17:58] [CV23-SVTPORT-15] OK : Déjà allumé
+[17:17:58] [CV23-SVTPORT-06] OK : Déjà allumé
+[17:17:58] [CV23-SVTPORT-09] Magic packet envoyé à 00:41:0E:58:3A:65 via 172.22.119.255
+[17:17:58] [CV23-SVTPORT-10] Magic packet envoyé à 00:41:0E:58:3A:C1 via 172.22.119.255
+[17:17:58] [CV22-SVTPORT-03] Magic packet envoyé à 20:C1:9B:A9:3E:63 via 172.22.119.255
+[17:17:58] [CV23-SVTPORT-12] Magic packet envoyé à 00:41:0E:58:4C:2F via 172.22.119.255
+[17:17:58] [CV23-SVTPORT-14] Magic packet envoyé à 00:41:0E:58:39:D1 via 172.22.119.255
+[17:17:58] [CV23-SVTPORT-13] Magic packet envoyé à 00:41:0E:58:3A:BB via 172.22.119.255
+[17:17:58] [CV22-SVTPORT-04] Magic packet envoyé à 20:C1:9B:A2:C9:52 via 172.22.119.255
+[17:17:58] [CV23-SVTPORT-11] Magic packet envoyé à 00:41:0E:58:39:D9 via 172.22.119.255
+[17:17:58] [CV22-SVTPORT-05] Magic packet envoyé à 7C:21:4A:01:50:04 via 172.22.119.255
+[17:17:58] [CV22-SVTPORT-01] Magic packet envoyé à 20:C1:9B:A5:5A:37 via 172.22.119.255
+[17:17:58] [CV22-SVTPORT-03] OK : Allumé
+[17:18:16] [CV22-SVTPORT-05] OK : Allumé
+[17:19:15] [CV23-SVTPORT-14] OK : Allumé
+[17:20:21] [CV23-SVTPORT-10] OK : Allumé
+[17:20:50] [CV22-SVTPORT-01] OK : Allumé
+[17:21:03] [CV23-SVTPORT-09] ERREUR : Pas de réponse après 180 s
+[17:21:03] [CV23-SVTPORT-11] ERREUR : Pas de réponse après 180 s
+[17:21:03] [CV22-SVTPORT-04] ERREUR : Pas de réponse après 180 s
+[17:21:03] [CV23-SVTPORT-12] ERREUR : Pas de réponse après 180 s
+[17:21:03] [CV23-SVTPORT-13] ERREUR : Pas de réponse après 180 s
+[17:21:03] Allumer terminé – OK : 9 | ERREUR : 5
+[17:28:25] Synchronisation WAPT : 161 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[17:40:09] Synchronisation WAPT : 161 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[17:48:19] Synchronisation WAPT : 161 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[17:48:34] [A004-PROF] corrigé : A004-PROF, 84:69:93:48:7D:01 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : 84:69:93:48:7F:3D; MAC ajoutée(s) : 84:69:93:48:7D:01

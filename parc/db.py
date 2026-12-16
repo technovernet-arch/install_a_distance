@@ -118,6 +118,7 @@ PC_FIELDS = ("nom", "mac", "ip", "salle_id", "modele", "numero_serie", "date_ach
              "fin_garantie", "notes", "etat", "utilisateur", "derniere_vue", "dernier_resultat",
              *COLONNES_AJOUTEES)
 EXPLORATION = -1   # salle virtuelle : machines decouvertes non rangees
+SALLE_NON_PC = "Appareils non-PC"   # imprimantes, Apple TV, tablettes... : hors de « Tous les PC » et des problemes
 SALLE_FIELDS = ("nom", "broadcast", "notes", "groupe_id")
 TICKET_FIELDS = ("pc_id", "pc_nom", "salle_id", "titre", "categorie", "priorite", "statut", "hors_service",
                  "signale_par", "description", "resolution", "cree_le", "maj_le", "resolu_le")
@@ -229,11 +230,11 @@ class Database:
         rows = self.query("SELECT * FROM salles WHERE nom = ?", (nom,))
         return rows[0] if rows else None
 
-    def ajouter_salle(self, nom, broadcast="", notes="", groupe_id=None):
+    def ajouter_salle(self, nom, broadcast="", notes="", groupe_id=None, origine=MANUEL):
         with self.lock, self.conn:
             salle_id = self.conn.execute("INSERT INTO salles(nom, broadcast, notes, groupe_id) VALUES(?, ?, ?, ?)",
                                          (nom.strip(), broadcast.strip(), notes, groupe_id)).lastrowid
-            self._noter("Salle", salle_id, nom.strip(), "ajout", "", self._texte("groupe_id", groupe_id), MANUEL)
+            self._noter("Salle", salle_id, nom.strip(), "ajout", "", self._texte("groupe_id", groupe_id), origine)
         return salle_id
 
     def modifier_salle(self, salle_id, **champs):
@@ -327,7 +328,8 @@ class Database:
                "FROM pcs p LEFT JOIN salles s ON s.id = p.salle_id")
         args = ()
         if salle_id is None:
-            sql += " WHERE p.decouvert = 0"
+            sql += " WHERE p.decouvert = 0 AND COALESCE(s.nom, '') != ?"
+            args = (SALLE_NON_PC,)
         elif salle_id == 0:
             sql += " WHERE p.salle_id IS NULL AND p.decouvert = 0"
         elif salle_id == EXPLORATION:

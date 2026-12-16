@@ -1,7 +1,9 @@
 """Operations reseau de base : ping, Wake-on-LAN, execution de commandes (PsTools)."""
 
+import ctypes
 import re
 import socket
+import struct
 import subprocess
 import time
 from dataclasses import dataclass
@@ -87,27 +89,57 @@ def port_ouvert(hote, port=445, timeout=1.5):
         return False
 
 
-def joignable(hote, essais=1, cancel=None):
-    """Retourne (allume, ip). Un ping peut se perdre ou etre filtre : on teste aussi le port 445,
-    et on reessaie `essais` fois avant de conclure que le PC est eteint."""
+def mac_de(ip):
+    """Adresse MAC de la machine qui a cette IP (requete ARP, meme reseau local), ou None.
+    Repond meme si le pare-feu bloque le ping."""
+    try:
+        dest = struct.unpack("<I", socket.inet_aton(ip))[0]
+    except OSError:
+        return None
+    tampon = ctypes.c_buffer(8)
+    longueur = ctypes.c_ulong(6)
+    if ctypes.windll.iphlpapi.SendARP(dest, 0, ctypes.byref(tampon), ctypes.byref(longueur)) == 0 \
+            and longueur.value == 6:
+        return ":".join(f"{b:02X}" for b in tampon.raw[:6])
+    return None
+
+
+def _ip_du_pc(ip, macs, nom=""):
+    """Vrai si l'IP repond (ping ou port 445) ET appartient bien au PC : une de ses MAC, et pas d'autre nom
+    annonce par NetBIOS (une MAC fausse dans la base, copiee d'un autre PC, viserait sinon cet autre PC).
+    Sert quand le DNS donne une ancienne adresse (portable en Wi-Fi qui a change d'IP)."""
+    if not (ip and macs) or not (ping(ip, 500)[0] or port_ouvert(ip)) or (mac_de(ip) or "") not in macs:
+        return False
+    nom_nb = nom_netbios(ip)[0] if nom else ""
+    return not nom_nb or nom_nb.upper() == nom.split(".")[0].upper()[:15]
+
+
+def joignable(hote, essais=1, cancel=None, ip_connue="", macs=()):
+    """Retourne (allume, ip, adresse). Un ping peut se perdre ou etre filtre : on teste aussi le port 445,
+    et on reessaie `essais` fois avant de conclure que le PC est eteint.
+    Si le nom ne repond pas, on essaie l'IP connue (trouvee par l'exploration) quand le DNS en donne
+    une autre : `adresse` vaut alors cette IP, a utiliser a la place du nom pour viser le PC."""
     ip = ""
     for n in range(essais):
         repond, ip_ping = ping(hote, 1000 if n else 500)
         ip = ip_ping or ip
         if repond or (ip and port_ouvert(ip)):   # sans IP (nom non resolu), inutile d'essayer le port
-            return True, ip
+            return True, ip, hote
+        if ip_connue and ip_connue != ip and _ip_du_pc(ip_connue, macs, hote):
+            return True, ip_connue, ip_connue
         if cancel is not None and cancel.wait(1):
             break
-    return False, ip
+    return False, ip, hote
 
 
-def attendre_etat(hote, allume, delai_s, cancel, intervalle=3):
+def attendre_etat(hote, allume, delai_s, cancel, intervalle=3, ip_connue="", macs=()):
     """Ping jusqu'a ce que l'hote soit allume/eteint. Retourne True, False (delai) ou None (annule)."""
     fin = time.monotonic() + delai_s
     while time.monotonic() < fin:
         if cancel.is_set():
             return None
-        if ping(hote)[0] == allume:
+        repond = ping(hote)[0] or (ip_connue and _ip_du_pc(ip_connue, macs, hote))
+        if bool(repond) == allume:
             return True
         cancel.wait(intervalle)
     return False

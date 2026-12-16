@@ -18,7 +18,7 @@ from pathlib import Path
 import requests
 from requests.adapters import HTTPAdapter
 
-from .db import maintenant, normaliser_mac
+from .db import SALLE_NON_PC, maintenant, normaliser_mac
 
 COLONNES = ("uuid,computer_name,computer_fqdn,mac_addresses,connected_ips,manufacturer,productname,"
             "serialnr,os_name,os_version,host_status,last_seen_on,last_update_status,host_info,"
@@ -453,8 +453,7 @@ def nom_court(nom):
 
 
 def ecarts_nom(pc):
-    """Incoherences entre le nom du PC dans l'application, son vrai nom sur le
-    reseau et son nom dans WAPT, et entre sa MAC enregistree et celle annoncee sur le reseau."""
+    """Incoherences entre le nom et les MAC du PC dans l'application et ce que dit le reseau (qui fait foi)."""
     ecarts = []
     nom = nom_court(pc.get("nom"))
     reseau = nom_court(pc.get("nom_reseau"))
@@ -462,19 +461,22 @@ def ecarts_nom(pc):
     if reseau and reseau != (nom[:15] if pc.get("nom_reseau_source") == "NetBIOS" else nom):
         source = "d'après le DNS, peut-être ancien" if pc.get("nom_reseau_source") == "DNS" else "la machine répond"
         ecarts.append(f"sur le réseau, ce nom mène à {pc['nom_reseau']} ({source})")
-    if pc.get("wapt_nom") and nom_court(pc["wapt_nom"]) != nom:
-        ecarts.append(f"nom dans WAPT : {pc['wapt_nom']}")
-    if ecarts:   # nom different : c'est une autre machine, ses MAC different forcement
-        return ecarts
+        return ecarts   # nom different : c'est une autre machine, ses MAC different forcement
     # un PC peut avoir plusieurs cartes (LAN, Wi-Fi) : MAC principale + autres MAC
     macs = [m for m in [pc.get("mac") or "", *(pc.get("macs_autres") or "").split(",")] if m]
-    wapt_macs = [m for m in (pc.get("wapt_macs") or "").split(",") if m]
     if pc.get("mac_reseau") and macs and pc["mac_reseau"] not in macs:
         ecarts.append(f"MAC réelle {pc['mac_reseau']} absente de la fiche ({', '.join(macs)})")
-    elif wapt_macs and macs and not set(macs) & set(wapt_macs):
-        ecarts.append(f"aucune MAC de la fiche ({', '.join(macs)}) parmi les cartes connues de WAPT "
-                      f"({', '.join(wapt_macs)})")
     return ecarts
+
+
+def ecart_nom_wapt(pc):
+    """Nom sous lequel le poste est declare dans WAPT, s'il differe de son nom (que le reseau ne contredit pas) :
+    le poste doit se redeclarer sur le serveur WAPT."""
+    if not pc.get("wapt_nom") or nom_court(pc["wapt_nom"]) == nom_court(pc.get("nom")):
+        return ""
+    if any("mène à" in e for e in ecarts_nom(pc)):   # le reseau contredit le nom : traite par le renommage
+        return ""
+    return pc["wapt_nom"]
 
 
 def problemes(pc, version_serveur):
@@ -483,9 +485,11 @@ def problemes(pc, version_serveur):
 
 
 def problemes_types(pc, version_serveur):
-    """[(type, texte)] ; type : 'agent', 'paquets', 'absent', 'non_vu', 'hors_service' ou 'nom'."""
+    """[(type, texte)] ; type : 'agent', 'paquets', 'absent', 'non_vu', 'hors_service', 'nom' ou 'nom_wapt'."""
     if pc.get("salle_id") is None:
         return []   # PC sans salle (imprimantes, anciens postes, machines a ranger) : jamais signales
+    if pc.get("salle") == SALLE_NON_PC:
+        return []   # imprimantes, Apple TV... : pas de WAPT, pas de problemes
     p = []
     version = pc.get("wapt_version", "")
     if version == NON_INSTALLE:
@@ -503,4 +507,6 @@ def problemes_types(pc, version_serveur):
     if pc.get("maintenance") and pc["maintenance"][1]:
         p.append(("hors_service", "hors service (maintenance)"))
     p += [("nom", f"nom : {e}") for e in ecarts_nom(pc)]
+    if ecart_nom_wapt(pc):
+        p.append(("nom_wapt", f"déclaré dans WAPT sous l'ancien nom {pc['wapt_nom']}"))
     return p

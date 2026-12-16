@@ -1,0 +1,982 @@
+[08:09:05] Synchronisation WAPT : 162 postes, 1 en erreur, 2 à mettre à jour, 0 nouveau(x)
+[08:09:22] ===== Allumer sur 3 PC =====
+[08:09:22] [CV23-SVTPORT-12] Magic packet envoyé à 00:41:0E:58:4C:2F via 172.22.119.255
+[08:09:22] [CV23-SVTPORT-11] Magic packet envoyé à 00:41:0E:58:39:D9 via 172.22.119.255
+[08:09:22] [CV23-SVTPORT-13] Magic packet envoyé à 00:41:0E:58:3A:BB via 172.22.119.255
+[08:09:29] ===== Allumer sur 4 PC =====
+[08:09:29] [CV22-SVTPORT-02] OK : Déjà allumé
+[08:09:29] [CV22-SVTPORT-01] Magic packet envoyé à 20:C1:9B:A5:5A:37 via 172.22.119.255
+[08:09:29] [CV22-SVTPORT-04] Magic packet envoyé à 20:C1:9B:A2:C9:52 via 172.22.119.255
+[08:09:29] [CV22-SVTPORT-05] Magic packet envoyé à 7C:21:4A:01:50:04 via 172.22.119.255
+[08:09:30] [CV22-SVTPORT-05] OK : Allumé
+[08:09:30] [CV22-SVTPORT-01] OK : Allumé
+[08:09:30] [CV22-SVTPORT-04] OK : Allumé
+[08:09:30] Allumer terminé – OK : 4
+[08:09:51] ===== Installer WAPT sur 1 PC =====
+[08:09:52] [CV23-SVTPORT-09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-09 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:11:01] ===== Installer WAPT sur 3 PC =====
+[08:11:01] [CV22-SVTPORT-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV22-SVTPORT-03 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:11:11] [CV22-SVTPORT-05] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:11:11] [CV22-SVTPORT-04] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:11:12] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[08:11:13] [CV23-SVTPORT-09] Code retour = 0
+[08:11:13] Connecting to CV23-SVTPORT-09...Starting PSEXESVC service on CV23-SVTPORT-09...Copying authentication key to CV23-SVTPORT-09...Connecting with PsExec service on CV23-SVTPORT-09...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-09...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-09...
+[08:11:13] waptagent.exe exited on CV23-SVTPORT-09 with error code 0.
+[08:11:13] [CV23-SVTPORT-09] OK : WAPT installé
+[08:11:13] Installer WAPT terminé – OK : 1
+[08:11:29] Installer WAPT : 3 PC ignoré(s), déjà occupé(s) par une tâche en cours
+[08:11:31] ===== Installer WAPT sur 1 PC =====
+[08:11:31] [CV23-SVTPORT-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-10 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:12:18] [CV22-SVTPORT-03] Code retour = 0
+[08:12:18] Connecting to CV22-SVTPORT-03...Starting PSEXESVC service on CV22-SVTPORT-03...Copying authentication key to CV22-SVTPORT-03...Connecting with PsExec service on CV22-SVTPORT-03...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV22-SVTPORT-03...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV22-SVTPORT-03...
+[08:12:18] waptagent.exe exited on CV22-SVTPORT-03 with error code 0.
+[08:12:18] [CV22-SVTPORT-03] OK : WAPT installé
+[08:12:18] Installer WAPT terminé – ERREUR : 2 | OK : 1
+[08:12:19] ===== Allumer sur 22 PC =====
+[08:12:19] [A109-PROF] OK : Déjà allumé
+[08:12:19] [A116-PROF] OK : Déjà allumé
+[08:12:19] [A105-PROF] OK : Déjà allumé
+[08:12:19] [A102-PROF] OK : Déjà allumé
+[08:12:19] [A114-PROF] Magic packet envoyé à 84:69:93:48:75:11 via 172.22.119.255
+[08:12:19] [A104-PROF] Magic packet envoyé à 84:69:93:48:79:38 via 172.22.119.255
+[08:12:19] [A103-PROF] Magic packet envoyé à 84:69:93:48:74:10 via 172.22.119.255
+[08:12:19] [A006-PROF] Magic packet envoyé à 84:69:93:48:7D:DD via 172.22.119.255
+[08:12:19] [A005-PROF] OK : Déjà allumé
+[08:12:19] [A108-PROF] Magic packet envoyé à 84:69:93:48:78:12 via 172.22.119.255
+[08:12:19] [A111-PROF] Magic packet envoyé à 84:69:93:48:79:31 via 172.22.119.255
+[08:12:19] [A101-PROF] Magic packet envoyé à 84:69:93:48:79:F9 via 172.22.119.255
+[08:12:19] [A113-PROF] OK : Déjà allumé
+[08:12:19] [A117-PROF] OK : Déjà allumé
+[08:12:19] [A107-PROF] Magic packet envoyé à 84:69:93:48:76:A5 via 172.22.119.255
+[08:12:20] [A124-PROF] Magic packet envoyé à 00:68:EB:B3:BF:38 via 172.22.119.255
+[08:12:20] [A112-PROF] OK : Déjà allumé
+[08:12:20] [A115-PROF] OK : Déjà allumé
+[08:12:20] [A118-PROF2] OK : Déjà allumé
+[08:12:20] [A106-PROF] OK : Déjà allumé
+[08:12:20] [A122-PROF] OK : Déjà allumé
+[08:12:21] [A110-PROF] Magic packet envoyé à 84:69:93:48:7E:E2 via 172.22.119.255
+[08:12:28] [CV23-SVTPORT-13] ERREUR : Pas de réponse après 180 s
+[08:12:28] [CV23-SVTPORT-12] ERREUR : Pas de réponse après 180 s
+[08:12:28] [CV23-SVTPORT-11] ERREUR : Pas de réponse après 180 s
+[08:12:28] Allumer terminé – ERREUR : 3
+[08:12:38] ===== Allumer sur 17 PC =====
+[08:12:38] [A004-P03] Magic packet envoyé à C0:18:03:B4:25:56 via 172.22.119.255
+[08:12:38] [A004-P06] Magic packet envoyé à C0:18:03:B4:18:7F via 172.22.119.255
+[08:12:38] [A002-LABO] Magic packet envoyé à 84:69:93:48:7D:E3 via 172.22.119.255
+[08:12:38] [A004-P11] Magic packet envoyé à 48:9E:BD:A1:1C:18 via 172.22.119.255
+[08:12:38] [A004-P02] Magic packet envoyé à C0:18:03:B4:29:3F via 172.22.119.255
+[08:12:38] [A004-P14] Magic packet envoyé à 48:9E:BD:A0:F6:5D via 172.22.119.255
+[08:12:39] [A004-P04] Magic packet envoyé à C0:18:03:B4:29:3F via 172.22.119.255
+[08:12:39] [A004-P09] Magic packet envoyé à 48:9E:BD:A1:1C:18 via 172.22.119.255
+[08:12:39] [A004-P15] Magic packet envoyé à 48:9E:BD:A1:1A:E3 via 172.22.119.255
+[08:12:39] [A004-P10] Magic packet envoyé à 48:9E:BD:A1:31:0F via 172.22.119.255
+[08:12:39] [A004-P01] Magic packet envoyé à C0:18:03:B4:28:E7 via 172.22.119.255
+[08:12:39] [A004-P13] Magic packet envoyé à 48:9E:BD:A1:49:FE via 172.22.119.255
+[08:12:39] [A004-P08] Magic packet envoyé à 48:9E:BD:A1:31:0F via 172.22.119.255
+[08:12:39] [A004-PROF] Magic packet envoyé à 84:69:93:48:7D:01 via 172.22.119.255
+[08:12:39] [A004-P12] Magic packet envoyé à 48:9E:BD:A1:14:DE via 172.22.119.255
+[08:12:40] [A004-P05] Magic packet envoyé à 48:9E:BD:A1:17:42 via 172.22.119.255
+[08:12:40] [CV23-SVTPORT-10] Code retour = 0
+[08:12:40] Connecting to CV23-SVTPORT-10...Starting PSEXESVC service on CV23-SVTPORT-10...Copying authentication key to CV23-SVTPORT-10...Connecting with PsExec service on CV23-SVTPORT-10...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-10...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-10...
+[08:12:40] waptagent.exe exited on CV23-SVTPORT-10 with error code 0.
+[08:12:40] [CV23-SVTPORT-10] OK : WAPT installé
+[08:12:40] Installer WAPT terminé – OK : 1
+[08:12:40] [A004-P07] Magic packet envoyé à 48:9E:BD:A1:18:A1 via 172.22.119.255
+[08:12:41] [A111-PROF] OK : Allumé
+[08:12:41] [A107-PROF] OK : Allumé
+[08:12:41] [A108-PROF] OK : Allumé
+[08:12:44] [A114-PROF] OK : Allumé
+[08:12:44] [A124-PROF] OK : Allumé
+[08:12:44] [A104-PROF] OK : Allumé
+[08:12:51] [A103-PROF] OK : Allumé
+[08:12:55] ===== Allumer sur 1 PC =====
+[08:12:57] [B112-P18] Magic packet envoyé à 2C:58:B9:F1:4B:06 via 172.22.119.255
+[08:13:00] [A004-P11] OK : Allumé
+[08:13:03] [A004-P04] OK : Allumé
+[08:13:03] [A004-P10] OK : Allumé
+[08:13:03] [A004-P09] OK : Allumé
+[08:13:03] [A004-P02] OK : Allumé
+[08:13:07] [A002-LABO] OK : Allumé
+[08:13:07] [A004-P01] OK : Allumé
+[08:13:07] [A004-PROF] OK : Allumé
+[08:13:09] ===== Installer WAPT sur 1 PC =====
+[08:13:09] [B112-P30] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\B112-P30 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:13:10] [A004-P15] OK : Allumé
+[08:13:10] [A004-P08] OK : Allumé
+[08:13:10] [A004-P12] OK : Allumé
+[08:13:10] [A004-P14] OK : Allumé
+[08:13:14] [A004-P03] OK : Allumé
+[08:13:30] [A101-PROF] OK : Allumé
+[08:13:32] ===== Allumer sur 8 PC =====
+[08:13:32] [CR21-CDI-02.TLPU048.etab.local] Magic packet envoyé à B0:22:7A:E3:29:85 via 172.22.119.255
+[08:13:32] [CR21-CDI-13.TLPU048.etab.local] Magic packet envoyé à B0:22:7A:E3:63:02 via 172.22.119.255
+[08:13:32] [CR21-CDI-11.TLPU048.etab.local] Magic packet envoyé à B0:22:7A:E3:2C:54 via 172.22.119.255
+[08:13:32] [CR25_CDI_PROF.TLPU048.etab.local] Magic packet envoyé à 48:EA:62:50:66:F9 via 172.22.119.255
+[08:13:32] [CR21-CDI-01.TLPU048.etab.local] Magic packet envoyé à B0:22:7A:E3:63:21 via 172.22.119.255
+[08:13:33] [CR21-CDI-20tmp.TLPU048.etab.local] OK : Déjà allumé
+[08:13:33] [CR21-CDI-09.TLPU048.etab.local] OK : Déjà allumé
+[08:13:33] [CR21-CDI-17.TLPU048.etab.local] OK : Déjà allumé
+[08:13:53] [B112-P30] Code retour = 0
+[08:13:53] Connecting to B112-P30...Starting PSEXESVC service on B112-P30...Copying authentication key to B112-P30...Connecting with PsExec service on B112-P30...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to B112-P30...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on B112-P30...
+[08:13:53] waptagent.exe exited on B112-P30 with error code 0.
+[08:13:53] [B112-P30] OK : WAPT installé
+[08:13:53] Installer WAPT terminé – OK : 1
+[08:13:54] [CR21-CDI-02.TLPU048.etab.local] OK : Allumé
+[08:13:54] [CR21-CDI-01.TLPU048.etab.local] OK : Allumé
+[08:13:57] [CR21-CDI-11.TLPU048.etab.local] OK : Allumé
+[08:13:57] [CR25_CDI_PROF.TLPU048.etab.local] OK : Allumé
+[08:14:26] ===== Actualiser l'état sur 14 PC =====
+[08:14:30] Actualiser l'état terminé – OK : 14
+[08:14:32] [CR21-CDI-13.TLPU048.etab.local] OK : Allumé
+[08:14:32] Allumer terminé – OK : 8
+[08:14:50] ===== Résoudre les problèmes sur 1 PC =====
+[08:14:50] [CV22-SVTPORT-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CV22-SVTPORT-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[08:15:01] [CV22-SVTPORT-03] Code retour = 0
+[08:15:01] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[08:15:01] Connecting to CV22-SVTPORT-03...Starting PSEXESVC service on CV22-SVTPORT-03...Copying authentication key to CV22-SVTPORT-03...Connecting with PsExec service on CV22-SVTPORT-03...Starting C:\progra~2\wapt\wapt-get.exe on CV22-SVTPORT-03...
+[08:15:01] C:\progra~2\wapt\wapt-get.exe exited on CV22-SVTPORT-03 with error code 0.
+[08:15:01] [CV22-SVTPORT-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\CV22-SVTPORT-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe register
+[08:15:06] ===== Résoudre les problèmes sur 1 PC =====
+[08:15:06] [CV23-SVTPORT-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CV23-SVTPORT-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[08:15:07] [CV22-SVTPORT-03] Code retour = 1385
+[08:15:07] Connecting to CV22-SVTPORT-03...Starting PSEXESVC service on CV22-SVTPORT-03...Copying authentication key to CV22-SVTPORT-03...Connecting with PsExec service on CV22-SVTPORT-03...Starting C:\progra~2\wapt\wapt-get.exe on CV22-SVTPORT-03...
+[08:15:07] PsExec could not start C:\progra~2\wapt\wapt-get.exe on CV22-SVTPORT-03:
+[08:15:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[08:15:07] [CV22-SVTPORT-03] ERREUR : Inscription sur le serveur WAPT : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur. (déjà fait : Configuration WAPT)
+[08:15:07] Résoudre les problèmes terminé – ERREUR : 1
+[08:15:08] [CV23-SVTPORT-10] Code retour = 0
+[08:15:08] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[08:15:08] Connecting to CV23-SVTPORT-10...Starting PSEXESVC service on CV23-SVTPORT-10...Copying authentication key to CV23-SVTPORT-10...Connecting with PsExec service on CV23-SVTPORT-10...Starting C:\progra~2\wapt\wapt-get.exe on CV23-SVTPORT-10...
+[08:15:08] C:\progra~2\wapt\wapt-get.exe exited on CV23-SVTPORT-10 with error code 0.
+[08:15:08] [CV23-SVTPORT-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\CV23-SVTPORT-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe register
+[08:15:09] Synchronisation WAPT : 166 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[08:15:10] [CV23-SVTPORT-10] Code retour = 1385
+[08:15:10] Connecting to CV23-SVTPORT-10...Starting PSEXESVC service on CV23-SVTPORT-10...Copying authentication key to CV23-SVTPORT-10...Connecting with PsExec service on CV23-SVTPORT-10...Starting C:\progra~2\wapt\wapt-get.exe on CV23-SVTPORT-10...
+[08:15:10] PsExec could not start C:\progra~2\wapt\wapt-get.exe on CV23-SVTPORT-10:
+[08:15:10] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[08:15:10] [CV23-SVTPORT-10] ERREUR : Inscription sur le serveur WAPT : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur. (déjà fait : Configuration WAPT)
+[08:15:10] Résoudre les problèmes terminé – ERREUR : 1
+[08:15:11] Synchronisation WAPT : 166 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[08:15:25] [A006-PROF] ERREUR : Pas de réponse après 180 s
+[08:15:26] [A110-PROF] ERREUR : Pas de réponse après 180 s
+[08:15:26] Allumer terminé – OK : 20 | ERREUR : 2
+[08:15:28] Synchronisation WAPT : 166 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[08:15:43] [A004-P06] ERREUR : Pas de réponse après 180 s
+[08:15:44] [A004-P13] ERREUR : Pas de réponse après 180 s
+[08:15:45] [A004-P07] ERREUR : Pas de réponse après 180 s
+[08:15:45] [A004-P05] ERREUR : Pas de réponse après 180 s
+[08:15:45] Allumer terminé – OK : 13 | ERREUR : 4
+[08:16:01] [B112-P18] ERREUR : Pas de réponse après 180 s
+[08:16:02] Allumer terminé – ERREUR : 1
+[08:17:25] ===== Actualiser l'état sur 14 PC =====
+[08:17:28] Actualiser l'état terminé – OK : 14
+[08:22:13] ===== Actualiser l'état sur 14 PC =====
+[08:22:23] Actualiser l'état terminé – OK : 14
+[08:22:25] ===== Installer WAPT sur 3 PC =====
+[08:22:25] [CV22-SVTPORT-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV22-SVTPORT-01 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:22:25] [CV22-SVTPORT-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV22-SVTPORT-04 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:22:25] [CV22-SVTPORT-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV22-SVTPORT-05 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:22:33] ===== Installer WAPT sur 2 PC =====
+[08:22:33] [CV23-SVTPORT-11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-11 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:22:33] [CV23-SVTPORT-13] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\CV23-SVTPORT-13 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[08:22:45] ===== Résoudre les problèmes sur 1 PC =====
+[08:22:55] [CV23-SVTPORT-12] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[08:22:55] Résoudre les problèmes terminé – ERREUR : 1
+[08:22:57] Synchronisation WAPT : 166 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[08:23:05] ===== Configurer WAPT sur 1 PC =====
+[08:23:05] [CV23-SVTPORT-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CV23-SVTPORT-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[08:23:18] [CV23-SVTPORT-10] Code retour = 0
+[08:23:18] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[08:23:18] Connecting to CV23-SVTPORT-10...Starting PSEXESVC service on CV23-SVTPORT-10...Copying authentication key to CV23-SVTPORT-10...Connecting with PsExec service on CV23-SVTPORT-10...Starting C:\progra~2\wapt\wapt-get.exe on CV23-SVTPORT-10...
+[08:23:18] C:\progra~2\wapt\wapt-get.exe exited on CV23-SVTPORT-10 with error code 0.
+[08:23:19] [CV23-SVTPORT-10] OK : WAPT configuré
+[08:23:19] Configurer WAPT terminé – OK : 1
+[08:23:52] Actualiser l'état : 5 PC ignoré(s), déjà occupé(s) par une tâche en cours
+[08:23:52] ===== Actualiser l'état sur 9 PC =====
+[08:23:54] Actualiser l'état terminé – OK : 9
+[08:24:59] [CV22-SVTPORT-04] Code retour = 6
+[08:24:59] Connecting to CV22-SVTPORT-04...Starting PSEXESVC service on CV22-SVTPORT-04...Copying authentication key to CV22-SVTPORT-04...Connecting with PsExec service on CV22-SVTPORT-04...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV22-SVTPORT-04...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV22-SVTPORT-04...Error communicating with PsExec service on CV22-SVTPORT-04:
+[08:24:59] Descripteur non valide
+[08:24:59] [CV22-SVTPORT-04] ERREUR : Descripteur non valide
+[08:25:26] [CV23-SVTPORT-13] Code retour = 0
+[08:25:26] Connecting to CV23-SVTPORT-13...Starting PSEXESVC service on CV23-SVTPORT-13...Copying authentication key to CV23-SVTPORT-13...Connecting with PsExec service on CV23-SVTPORT-13...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-13...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-13...
+[08:25:26] waptagent.exe exited on CV23-SVTPORT-13 with error code 0.
+[08:25:26] [CV23-SVTPORT-13] OK : WAPT installé
+[08:25:52] [CV22-SVTPORT-05] Code retour = 0
+[08:25:52] Connecting to CV22-SVTPORT-05...Starting PSEXESVC service on CV22-SVTPORT-05...Copying authentication key to CV22-SVTPORT-05...Connecting with PsExec service on CV22-SVTPORT-05...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV22-SVTPORT-05...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV22-SVTPORT-05...
+[08:25:52] waptagent.exe exited on CV22-SVTPORT-05 with error code 0.
+[08:25:52] [CV22-SVTPORT-05] OK : WAPT installé
+[08:25:55] [CV22-SVTPORT-01] Code retour = 0
+[08:25:55] Connecting to CV22-SVTPORT-01...Starting PSEXESVC service on CV22-SVTPORT-01...Copying authentication key to CV22-SVTPORT-01...Connecting with PsExec service on CV22-SVTPORT-01...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV22-SVTPORT-01...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV22-SVTPORT-01...
+[08:25:55] waptagent.exe exited on CV22-SVTPORT-01 with error code 0.
+[08:25:55] [CV22-SVTPORT-01] OK : WAPT installé
+[08:25:55] Installer WAPT terminé – OK : 2 | ERREUR : 1
+[08:25:59] [CV23-SVTPORT-11] Code retour = 0
+[08:25:59] Connecting to CV23-SVTPORT-11...Starting PSEXESVC service on CV23-SVTPORT-11...Copying authentication key to CV23-SVTPORT-11...Connecting with PsExec service on CV23-SVTPORT-11...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to CV23-SVTPORT-11...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on CV23-SVTPORT-11...
+[08:25:59] waptagent.exe exited on CV23-SVTPORT-11 with error code 0.
+[08:25:59] [CV23-SVTPORT-11] OK : WAPT installé
+[08:25:59] Installer WAPT terminé – OK : 2
+[08:27:42] [A004-P10] PC renommé ? Sa carte réseau 48:9E:BD:A1:31:0F répond maintenant sous le nom A004-P08 (172.22.112.180) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P11] PC renommé ? Sa carte réseau 48:9E:BD:A1:1C:18 répond maintenant sous le nom A004-P09 (172.22.113.221) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P03] PC renommé ? Sa carte réseau C0:18:03:B4:25:56 répond maintenant sous le nom A004-P01 (172.22.114.21) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P14] PC renommé ? Sa carte réseau 48:9E:BD:A0:F6:5D répond maintenant sous le nom A004-P12 (172.22.114.49) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P04] PC renommé ? Sa carte réseau C0:18:03:B4:29:3F répond maintenant sous le nom A004-P02 (172.22.114.55) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P12] PC renommé ? Sa carte réseau 48:9E:BD:A1:14:DE répond maintenant sous le nom A004-P10 (172.22.114.57) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P06] PC renommé ? Sa carte réseau C0:18:03:B4:18:7F répond maintenant sous le nom A004-P04 (172.22.114.116) – voir le menu « PC renommés détectés… »
+[08:27:42] [A004-P01] PC renommé ? Sa carte réseau C0:18:03:B4:28:E7 répond maintenant sous le nom A004-P14 (172.22.114.155) – voir le menu « PC renommés détectés… »
+[08:29:24] ===== Actualiser l'état sur 14 PC =====
+[08:29:27] Actualiser l'état terminé – OK : 14
+[08:31:40] ===== Actualiser l'état sur 14 PC =====
+[08:31:43] Actualiser l'état terminé – OK : 14
+[08:52:59] Synchronisation WAPT : 170 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[09:00:40] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[09:23:30] Synchronisation WAPT : 170 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[09:35:14] Annulation demandée (1 tâche(s)).
+[09:44:20] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[09:44:20] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[09:44:22] [B112-VPI] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.112.79
+[09:44:24] Synchronisation WAPT : 170 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[09:44:32] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:44:45] [BRN_80DED2] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.245
+[09:44:46] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:44:51] [TEC2-HL-L8360] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.235
+[09:45:04] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:45:20] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:45:20] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:45:30] ===== Actualiser l'état sur 1 PC =====
+[09:45:32] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:45:32] Actualiser l'état terminé – OK : 1
+[09:45:43] ===== Résoudre les problèmes sur 1 PC =====
+[09:45:45] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:45:47] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:45:47] [CV23-SVTPORT-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\172.22.113.63 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[09:45:48] ===== Résoudre les problèmes sur 1 PC =====
+[09:45:53] ===== Résoudre les problèmes sur 1 PC =====
+[09:45:56] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:45:58] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:45:58] [CV23-SVTPORT-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\172.22.114.50 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[09:45:58] [CV23-SVTPORT-09] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[09:45:58] Résoudre les problèmes terminé – ERREUR : 1
+[09:45:59] Synchronisation WAPT : 170 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[09:46:01] ===== Résoudre les problèmes sur 1 PC =====
+[09:46:10] [CV22-SVTPORT-04] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[09:46:11] Résoudre les problèmes terminé – ERREUR : 1
+[09:46:12] Synchronisation WAPT : 170 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[09:46:29] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P10] PC renommé ? Sa carte réseau 48:9E:BD:A1:31:0F répond maintenant sous le nom A004-P08 (172.22.112.180) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P11] PC renommé ? Sa carte réseau 48:9E:BD:A1:1C:18 répond maintenant sous le nom A004-P09 (172.22.113.221) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P03] PC renommé ? Sa carte réseau C0:18:03:B4:25:56 répond maintenant sous le nom A004-P01 (172.22.114.21) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P14] PC renommé ? Sa carte réseau 48:9E:BD:A0:F6:5D répond maintenant sous le nom A004-P12 (172.22.114.49) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P04] PC renommé ? Sa carte réseau C0:18:03:B4:29:3F répond maintenant sous le nom A004-P02 (172.22.114.55) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P12] PC renommé ? Sa carte réseau 48:9E:BD:A1:14:DE répond maintenant sous le nom A004-P10 (172.22.114.57) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P06] PC renommé ? Sa carte réseau C0:18:03:B4:18:7F répond maintenant sous le nom A004-P04 (172.22.114.116) – voir le menu « PC renommés détectés… »
+[09:46:29] [A004-P01] PC renommé ? Sa carte réseau C0:18:03:B4:28:E7 répond maintenant sous le nom A004-P14 (172.22.114.155) – voir le menu « PC renommés détectés… »
+[09:47:01] [CV23-SVTPORT-12] Code retour = 0
+[09:47:01] Connecting to 172.22.113.63...Starting PSEXESVC service on 172.22.113.63...Copying authentication key to 172.22.113.63...Connecting with PsExec service on 172.22.113.63...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to 172.22.113.63...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on 172.22.113.63...
+[09:47:01] waptagent.exe exited on 172.22.113.63 with error code 0.
+[09:47:01] [CV23-SVTPORT-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\172.22.113.63 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe register
+[09:47:03] [CV23-SVTPORT-12] Code retour = 1385
+[09:47:03] Connecting to 172.22.113.63...Starting PSEXESVC service on 172.22.113.63...Copying authentication key to 172.22.113.63...Connecting with PsExec service on 172.22.113.63...Starting C:\progra~2\wapt\wapt-get.exe on 172.22.113.63...
+[09:47:03] PsExec could not start C:\progra~2\wapt\wapt-get.exe on 172.22.113.63:
+[09:47:03] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[09:47:03] [CV23-SVTPORT-12] ERREUR : Inscription sur le serveur WAPT : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur. (déjà fait : Installation de l'agent WAPT)
+[09:47:03] Résoudre les problèmes terminé – ERREUR : 1
+[09:47:04] Synchronisation WAPT : 171 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[09:47:20] [CV23-SVTPORT-08] Code retour = 0
+[09:47:20] Connecting to 172.22.114.50...Starting PSEXESVC service on 172.22.114.50...Copying authentication key to 172.22.114.50...Connecting with PsExec service on 172.22.114.50...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to 172.22.114.50...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on 172.22.114.50...
+[09:47:20] waptagent.exe exited on 172.22.114.50 with error code 0.
+[09:47:20] [CV23-SVTPORT-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\172.22.114.50 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe register
+[09:47:25] [CV23-SVTPORT-08] Code retour = 1385
+[09:47:25] Connecting to 172.22.114.50...Starting PSEXESVC service on 172.22.114.50...Copying authentication key to 172.22.114.50...Connecting with PsExec service on 172.22.114.50...Starting C:\progra~2\wapt\wapt-get.exe on 172.22.114.50...
+[09:47:25] PsExec could not start C:\progra~2\wapt\wapt-get.exe on 172.22.114.50:
+[09:47:25] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[09:47:25] [CV23-SVTPORT-08] ERREUR : Inscription sur le serveur WAPT : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur. (déjà fait : Installation de l'agent WAPT)
+[09:47:25] Résoudre les problèmes terminé – ERREUR : 1
+[09:47:26] Synchronisation WAPT : 172 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[09:47:37] ===== Actualiser l'état sur 15 PC =====
+[09:47:39] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:47:39] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:47:40] Actualiser l'état terminé – OK : 15
+[09:48:44] ===== Actualiser l'état sur 15 PC =====
+[09:48:47] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:48:47] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:49:05] Actualiser l'état terminé – OK : 15
+[09:53:48] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[09:53:48] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:58:48] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[09:58:48] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:02:58] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[10:03:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:03:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:08:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:08:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:13:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:13:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:17:48] Synchronisation WAPT : 172 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[10:18:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:18:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:19:29] Exploration du réseau : 3 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[10:19:29] [CR17-SALLESVT10] PC renommé ? Sa carte réseau 6C:4B:90:10:9B:BF répond maintenant sous le nom A106-LINUX1 (172.22.112.189) – voir le menu « PC renommés détectés… »
+[10:23:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:23:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:28:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:28:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:33:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:33:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:38:49] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:38:49] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:44:19] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:44:19] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:48:18] Synchronisation WAPT : 172 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[10:49:48] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:49:48] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[10:55:18] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[10:55:18] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[11:00:48] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[11:00:48] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[11:06:18] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[11:06:18] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[11:11:18] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[11:11:18] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[11:16:48] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[11:16:48] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[11:18:48] Synchronisation WAPT : 172 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[11:19:46] ===== Actualiser l'état sur 15 PC =====
+[11:19:48] [CV23-SVTPORT-12] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.63
+[11:19:48] [CV23-SVTPORT-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.50
+[11:19:49] Actualiser l'état terminé – OK : 15
+[11:20:31] [A004-P01] corrigé : A004-P01, C0:18:03:B4:25:56 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:28:E7; MAC ajoutée(s) : C0:18:03:B4:25:56
+[11:20:31] [A004-P03] corrigé : A004-P03, 48:9E:BD:A1:17:42 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:25:56; MAC ajoutée(s) : 48:9E:BD:A1:17:42
+[11:20:31] [A004-P04] corrigé : A004-P04, C0:18:03:B4:18:7F – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:29:3F; MAC ajoutée(s) : C0:18:03:B4:18:7F
+[11:20:31] [A004-P06] corrigé : A004-P06, 84:69:93:48:7F:3D – MAC retirée(s), inconnue(s) de WAPT pour ce poste : C0:18:03:B4:18:7F; MAC ajoutée(s) : 84:69:93:48:7F:3D
+[11:20:31] [A004-P10] corrigé : A004-P10, 48:9E:BD:A1:14:DE – MAC retirée(s), inconnue(s) de WAPT pour ce poste : 48:9E:BD:A1:31:0F; MAC ajoutée(s) : 48:9E:BD:A1:14:DE
+[11:20:31] [A004-P11] corrigé : A004-P11, 48:9E:BD:A1:49:FE – MAC retirée(s), inconnue(s) de WAPT pour ce poste : 48:9E:BD:A1:1C:18; MAC ajoutée(s) : 48:9E:BD:A1:49:FE
+[11:20:31] [A004-P12] corrigé : A004-P12, 48:9E:BD:A0:F6:5D – MAC retirée(s), inconnue(s) de WAPT pour ce poste : 48:9E:BD:A1:14:DE; MAC ajoutée(s) : 48:9E:BD:A0:F6:5D
+[11:20:31] [A004-P14] corrigé : A004-P14, C0:18:03:B4:28:E7 – MAC retirée(s), inconnue(s) de WAPT pour ce poste : 48:9E:BD:A0:F6:5D; MAC ajoutée(s) : C0:18:03:B4:28:E7
+[11:20:31] ===== Résoudre les problèmes sur 1 PC =====
+[11:20:31] [A004-P08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\A004-P08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe update
+[11:20:41] ===== Installer WAPT sur 1 PC =====
+[11:20:44] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[11:20:44] [A004-P05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -c -f -h -n 20 \\172.22.114.53 -u "TLPU048\remymichel.laine" -p "********" "C:\remy\Programmation\Install à distance 1\donnees\waptagent.exe" /VERYSILENT
+[11:20:52] [A004-P08] Code retour = 1385
+[11:20:52] Connecting to A004-P08...Starting PSEXESVC service on A004-P08...Copying authentication key to A004-P08...Connecting with PsExec service on A004-P08...Starting C:\progra~2\wapt\wapt-get.exe on A004-P08...
+[11:20:52] PsExec could not start C:\progra~2\wapt\wapt-get.exe on A004-P08:
+[11:20:52] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[11:20:52] [A004-P08] ERREUR : Mise à jour des paquets : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[11:20:52] Résoudre les problèmes terminé – ERREUR : 1
+[11:20:53] Synchronisation WAPT : 172 postes, 1 en erreur, 4 à mettre à jour, 0 nouveau(x)
+[11:21:42] [A004-P05] Code retour = 0
+[11:21:42] Connecting to 172.22.114.53...Starting PSEXESVC service on 172.22.114.53...Copying authentication key to 172.22.114.53...Connecting with PsExec service on 172.22.114.53...Copying C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe to 172.22.114.53...Starting C:\remy\Programmation\Install Ó distance 1\donnees\waptagent.exe on 172.22.114.53...
+[11:21:42] waptagent.exe exited on 172.22.114.53 with error code 0.
+[11:21:42] [A004-P05] OK : WAPT installé
+[11:21:42] Installer WAPT terminé – OK : 1
+[11:25:48] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[11:25:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[11:35:48] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[11:35:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[11:41:18] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[11:41:19] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[11:46:18] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[11:46:19] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[11:51:18] Synchronisation WAPT : 172 postes, 1 en erreur, 3 à mettre à jour, 0 nouveau(x)
+[11:51:18] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[11:51:19] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[11:56:48] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[11:56:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:01:48] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:01:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:06:48] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:06:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:11:48] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:11:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:16:48] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:16:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:21:48] Synchronisation WAPT : 172 postes, 1 en erreur, 5 à mettre à jour, 0 nouveau(x)
+[12:21:49] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:21:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:26:49] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:26:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:31:49] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:31:49] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:37:19] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:37:19] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:42:19] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[12:42:19] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[12:52:18] Synchronisation WAPT : 172 postes, 1 en erreur, 6 à mettre à jour, 0 nouveau(x)
+[13:22:48] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[13:53:18] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[14:10:28] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[14:23:48] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[14:54:19] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[15:16:30] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[15:24:49] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[15:55:18] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[16:25:49] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[16:56:18] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[17:25:28] ===== Actualiser l'état sur 8 PC =====
+[17:25:38] Actualiser l'état terminé – ERREUR : 6 | OK : 2
+[17:25:48] ===== Actualiser l'état sur 8 PC =====
+[17:25:48] [CR21-CDI-17.TLPU048.etab.local] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.113.224
+[17:25:48] Actualiser l'état terminé – ERREUR : 8
+[17:26:02] [CR21-CDI-17.TLPU048.etab.local] corrigé : CR21-CDICOL-06, B0:22:7A:E3:61:BF – renommé : CR21-CDI-17.TLPU048.etab.local → CR21-CDICOL-06 (même carte réseau B0:22:7A:E3:61:BF)
+[17:26:10] [CR21-CDI-01.TLPU048.etab.local] corrigé : CR21-CDICOL-02, B0:22:7A:E3:63:21 – renommé : CR21-CDI-01.TLPU048.etab.local → CR21-CDICOL-02 (même carte réseau B0:22:7A:E3:63:21)
+[17:26:10] [CR21-CDI-02.TLPU048.etab.local] corrigé : CR21-CDICOL-07, B0:22:7A:E3:29:85 – renommé : CR21-CDI-02.TLPU048.etab.local → CR21-CDICOL-07 (même carte réseau B0:22:7A:E3:29:85)
+[17:26:10] [CR21-CDI-09.TLPU048.etab.local] corrigé : CR21-CDICOL-04, B0:22:7A:E3:61:BC – renommé : CR21-CDI-09.TLPU048.etab.local → CR21-CDICOL-04 (même carte réseau B0:22:7A:E3:61:BC)
+[17:26:10] [CR21-CDI-11.TLPU048.etab.local] corrigé : CR21-CDICOL-03, B0:22:7A:E3:2C:54 – renommé : CR21-CDI-11.TLPU048.etab.local → CR21-CDICOL-03 (même carte réseau B0:22:7A:E3:2C:54)
+[17:26:10] [CR21-CDI-13.TLPU048.etab.local] corrigé : CR21-CDICOL-05, B0:22:7A:E3:63:02 – renommé : CR21-CDI-13.TLPU048.etab.local → CR21-CDICOL-05 (même carte réseau B0:22:7A:E3:63:02)
+[17:26:10] [CR21-CDI-20tmp.TLPU048.etab.local] corrigé : CR21-CDICOL-01, B0:22:7A:E3:63:18 – renommé : CR21-CDI-20tmp.TLPU048.etab.local → CR21-CDICOL-01 (même carte réseau B0:22:7A:E3:63:18)
+[17:26:10] [CR25_CDI_PROF.TLPU048.etab.local] corrigé : C25-CDICOL-PROF, 48:EA:62:50:66:F9 – renommé : CR25_CDI_PROF.TLPU048.etab.local → C25-CDICOL-PROF (même carte réseau 48:EA:62:50:66:F9)
+[17:26:16] ===== Actualiser l'état sur 8 PC =====
+[17:26:16] Actualiser l'état terminé – OK : 8
+[17:26:38] ===== Configurer WAPT sur 8 PC =====
+[17:26:38] [C25-CDICOL-PROF] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\C25-CDICOL-PROF -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:38] [CR21-CDICOL-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CR21-CDICOL-04 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:38] [CR21-CDICOL-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CR21-CDICOL-01 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:38] [CR21-CDICOL-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CR21-CDICOL-05 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:38] [CR21-CDICOL-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CR21-CDICOL-07 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:38] [CR21-CDICOL-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CR21-CDICOL-02 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:38] [CR21-CDICOL-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CR21-CDICOL-06 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:38] [CR21-CDICOL-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -i -h -n 20 \\CR21-CDICOL-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe reset-config-from-url "https://a003-labo/wapt/conf.d/default_70da88846f9dffe98bb594966cfe52ffd236345b7da4c2d4fd038c2799df5de3.json"
+[17:26:39] [CR21-CDICOL-07] Code retour = 0
+[17:26:39] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:39] Connecting to CR21-CDICOL-07...Starting PSEXESVC service on CR21-CDICOL-07...Copying authentication key to CR21-CDICOL-07...Connecting with PsExec service on CR21-CDICOL-07...Starting C:\progra~2\wapt\wapt-get.exe on CR21-CDICOL-07...
+[17:26:39] C:\progra~2\wapt\wapt-get.exe exited on CR21-CDICOL-07 with error code 0.
+[17:26:39] [CR21-CDICOL-07] OK : WAPT configuré
+[17:26:40] [CR21-CDICOL-06] Code retour = 0
+[17:26:40] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:40] Connecting to CR21-CDICOL-06...Starting PSEXESVC service on CR21-CDICOL-06...Copying authentication key to CR21-CDICOL-06...Connecting with PsExec service on CR21-CDICOL-06...Starting C:\progra~2\wapt\wapt-get.exe on CR21-CDICOL-06...
+[17:26:40] C:\progra~2\wapt\wapt-get.exe exited on CR21-CDICOL-06 with error code 0.
+[17:26:40] [C25-CDICOL-PROF] Code retour = 0
+[17:26:40] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:40] Connecting to C25-CDICOL-PROF...Starting PSEXESVC service on C25-CDICOL-PROF...Copying authentication key to C25-CDICOL-PROF...Connecting with PsExec service on C25-CDICOL-PROF...Starting C:\progra~2\wapt\wapt-get.exe on C25-CDICOL-PROF...
+[17:26:40] C:\progra~2\wapt\wapt-get.exe exited on C25-CDICOL-PROF with error code 0.
+[17:26:40] [CR21-CDICOL-06] OK : WAPT configuré
+[17:26:40] [C25-CDICOL-PROF] OK : WAPT configuré
+[17:26:40] [CR21-CDICOL-05] Code retour = 0
+[17:26:40] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:40] Connecting to CR21-CDICOL-05...Starting PSEXESVC service on CR21-CDICOL-05...Copying authentication key to CR21-CDICOL-05...Connecting with PsExec service on CR21-CDICOL-05...Starting C:\progra~2\wapt\wapt-get.exe on CR21-CDICOL-05...
+[17:26:40] C:\progra~2\wapt\wapt-get.exe exited on CR21-CDICOL-05 with error code 0.
+[17:26:40] [CR21-CDICOL-01] Code retour = 0
+[17:26:40] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:40] Connecting to CR21-CDICOL-01...Starting PSEXESVC service on CR21-CDICOL-01...Copying authentication key to CR21-CDICOL-01...Connecting with PsExec service on CR21-CDICOL-01...Starting C:\progra~2\wapt\wapt-get.exe on CR21-CDICOL-01...
+[17:26:40] C:\progra~2\wapt\wapt-get.exe exited on CR21-CDICOL-01 with error code 0.
+[17:26:40] [CR21-CDICOL-02] Code retour = 0
+[17:26:40] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:40] Connecting to CR21-CDICOL-02...Starting PSEXESVC service on CR21-CDICOL-02...Copying authentication key to CR21-CDICOL-02...Connecting with PsExec service on CR21-CDICOL-02...Starting C:\progra~2\wapt\wapt-get.exe on CR21-CDICOL-02...
+[17:26:40] C:\progra~2\wapt\wapt-get.exe exited on CR21-CDICOL-02 with error code 0.
+[17:26:40] [CR21-CDICOL-05] OK : WAPT configuré
+[17:26:40] [CR21-CDICOL-01] OK : WAPT configuré
+[17:26:40] [CR21-CDICOL-02] OK : WAPT configuré
+[17:26:49] Synchronisation WAPT : 172 postes, 1 en erreur, 11 à mettre à jour, 0 nouveau(x)
+[17:26:49] [CR21-CDICOL-04] Code retour = 0
+[17:26:49] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:49] Connecting to CR21-CDICOL-04...Starting PSEXESVC service on CR21-CDICOL-04...Copying authentication key to CR21-CDICOL-04...Connecting with PsExec service on CR21-CDICOL-04...Starting C:\progra~2\wapt\wapt-get.exe on CR21-CDICOL-04...
+[17:26:49] C:\progra~2\wapt\wapt-get.exe exited on CR21-CDICOL-04 with error code 0.
+[17:26:49] [CR21-CDICOL-04] OK : WAPT configuré
+[17:26:49] [CR21-CDICOL-03] Code retour = 0
+[17:26:49] Initial config installed to C:\progra~2\wapt\wapt-get.ini
+[17:26:49] Connecting to CR21-CDICOL-03...Starting PSEXESVC service on CR21-CDICOL-03...Copying authentication key to CR21-CDICOL-03...Connecting with PsExec service on CR21-CDICOL-03...Starting C:\progra~2\wapt\wapt-get.exe on CR21-CDICOL-03...
+[17:26:49] C:\progra~2\wapt\wapt-get.exe exited on CR21-CDICOL-03 with error code 0.
+[17:26:49] [CR21-CDICOL-03] OK : WAPT configuré
+[17:26:49] Configurer WAPT terminé – OK : 8
+[17:40:18] [B112-VPI] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.112.79
+[17:40:19] Synchronisation WAPT : 172 postes, 1 en erreur, 12 à mettre à jour, 0 nouveau(x)
+[17:42:28] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[17:42:28] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[17:42:28] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[17:45:44] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[17:45:45] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[17:51:14] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[17:51:15] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[17:52:06] ===== Désinstaller WAPT sur 13 PC =====
+[17:52:06] [S002-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-01 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-02 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-05 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-06 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-07 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-09 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-11 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-12 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-PROF1] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-PROF1 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:06] [S002-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-04 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:07] [S002-12] Code retour = 1385
+[17:52:07] Connecting to S002-12...Starting PSEXESVC service on S002-12...Copying authentication key to S002-12...Connecting with PsExec service on S002-12...Starting C:\progra~2\wapt\unins000.exe on S002-12...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-12:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-12] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-PROF1] Code retour = 1385
+[17:52:07] Connecting to S002-PROF1...Starting PSEXESVC service on S002-PROF1...Copying authentication key to S002-PROF1...Connecting with PsExec service on S002-PROF1...Starting C:\progra~2\wapt\unins000.exe on S002-PROF1...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-PROF1:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-PROF1] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-06] Code retour = 1385
+[17:52:07] Connecting to S002-06...Starting PSEXESVC service on S002-06...Copying authentication key to S002-06...Connecting with PsExec service on S002-06...Starting C:\progra~2\wapt\unins000.exe on S002-06...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-06:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-03] Code retour = 1385
+[17:52:07] Connecting to S002-03...Starting PSEXESVC service on S002-03...Copying authentication key to S002-03...Connecting with PsExec service on S002-03...Starting C:\progra~2\wapt\unins000.exe on S002-03...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-03:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-08] Code retour = 1385
+[17:52:07] Connecting to S002-08...Starting PSEXESVC service on S002-08...Copying authentication key to S002-08...Connecting with PsExec service on S002-08...Starting C:\progra~2\wapt\unins000.exe on S002-08...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-08:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-06] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-09] Code retour = 1385
+[17:52:07] Connecting to S002-09...Starting PSEXESVC service on S002-09...Copying authentication key to S002-09...Connecting with PsExec service on S002-09...Starting C:\progra~2\wapt\unins000.exe on S002-09...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-09:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-05] Code retour = 1385
+[17:52:07] Connecting to S002-05...Starting PSEXESVC service on S002-05...Copying authentication key to S002-05...Connecting with PsExec service on S002-05...Starting C:\progra~2\wapt\unins000.exe on S002-05...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-05:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-03] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-08] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-09] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-05] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-10] Code retour = 1385
+[17:52:07] Connecting to S002-10...Starting PSEXESVC service on S002-10...Copying authentication key to S002-10...Connecting with PsExec service on S002-10...Starting C:\progra~2\wapt\unins000.exe on S002-10...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-10:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-10] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-01] Code retour = 1385
+[17:52:07] Connecting to S002-01...Starting PSEXESVC service on S002-01...Copying authentication key to S002-01...Connecting with PsExec service on S002-01...Starting C:\progra~2\wapt\unins000.exe on S002-01...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-01:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-01] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-07] Code retour = 1385
+[17:52:07] Connecting to S002-07...Starting PSEXESVC service on S002-07...Copying authentication key to S002-07...Connecting with PsExec service on S002-07...Starting C:\progra~2\wapt\unins000.exe on S002-07...
+[17:52:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-07:
+[17:52:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:07] [S002-07] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:17] [S002-02] Code retour = 1385
+[17:52:17] Connecting to S002-02...Starting PSEXESVC service on S002-02...Copying authentication key to S002-02...Connecting with PsExec service on S002-02...Starting C:\progra~2\wapt\unins000.exe on S002-02...
+[17:52:17] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-02:
+[17:52:17] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:17] [S002-04] Code retour = 1385
+[17:52:17] Connecting to S002-04...Starting PSEXESVC service on S002-04...Copying authentication key to S002-04...Connecting with PsExec service on S002-04...Starting C:\progra~2\wapt\unins000.exe on S002-04...
+[17:52:17] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-04:
+[17:52:17] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:17] [S002-02] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:17] [S002-04] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:17] [S002-11] Code retour = 1385
+[17:52:17] Connecting to S002-11...Starting PSEXESVC service on S002-11...Copying authentication key to S002-11...Connecting with PsExec service on S002-11...Starting C:\progra~2\wapt\unins000.exe on S002-11...
+[17:52:17] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-11:
+[17:52:17] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:17] [S002-11] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:17] Désinstaller WAPT terminé – ERREUR : 13
+[17:52:28] ===== Désinstaller WAPT sur 13 PC =====
+[17:52:28] [S002-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-04 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-11 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-01 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-PROF1] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-PROF1 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-09 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-02 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-12 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-06 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-05 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-07 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:28] [S002-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:52:29] [S002-09] Code retour = 1385
+[17:52:29] Connecting to S002-09...Starting PSEXESVC service on S002-09...Copying authentication key to S002-09...Connecting with PsExec service on S002-09...Starting C:\progra~2\wapt\unins000.exe on S002-09...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-09:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-03] Code retour = 1385
+[17:52:29] Connecting to S002-03...Starting PSEXESVC service on S002-03...Copying authentication key to S002-03...Connecting with PsExec service on S002-03...Starting C:\progra~2\wapt\unins000.exe on S002-03...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-03:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-02] Code retour = 1385
+[17:52:29] Connecting to S002-02...Starting PSEXESVC service on S002-02...Copying authentication key to S002-02...Connecting with PsExec service on S002-02...Starting C:\progra~2\wapt\unins000.exe on S002-02...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-02:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-09] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-03] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-08] Code retour = 1385
+[17:52:29] Connecting to S002-08...Starting PSEXESVC service on S002-08...Copying authentication key to S002-08...Connecting with PsExec service on S002-08...Starting C:\progra~2\wapt\unins000.exe on S002-08...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-08:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-01] Code retour = 1385
+[17:52:29] Connecting to S002-01...Starting PSEXESVC service on S002-01...Copying authentication key to S002-01...Connecting with PsExec service on S002-01...Starting C:\progra~2\wapt\unins000.exe on S002-01...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-01:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-10] Code retour = 1385
+[17:52:29] Connecting to S002-10...Starting PSEXESVC service on S002-10...Copying authentication key to S002-10...Connecting with PsExec service on S002-10...Starting C:\progra~2\wapt\unins000.exe on S002-10...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-10:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-02] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-11] Code retour = 1385
+[17:52:29] Connecting to S002-11...Starting PSEXESVC service on S002-11...Copying authentication key to S002-11...Connecting with PsExec service on S002-11...Starting C:\progra~2\wapt\unins000.exe on S002-11...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-11:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-12] Code retour = 1385
+[17:52:29] Connecting to S002-12...Starting PSEXESVC service on S002-12...Copying authentication key to S002-12...Connecting with PsExec service on S002-12...Starting C:\progra~2\wapt\unins000.exe on S002-12...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-12:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-08] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-01] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-07] Code retour = 1385
+[17:52:29] Connecting to S002-07...Starting PSEXESVC service on S002-07...Copying authentication key to S002-07...Connecting with PsExec service on S002-07...Starting C:\progra~2\wapt\unins000.exe on S002-07...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-07:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-10] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-11] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-12] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-07] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-04] Code retour = 1385
+[17:52:29] Connecting to S002-04...Starting PSEXESVC service on S002-04...Copying authentication key to S002-04...Connecting with PsExec service on S002-04...Starting C:\progra~2\wapt\unins000.exe on S002-04...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-04:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-04] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-PROF1] Code retour = 1385
+[17:52:29] Connecting to S002-PROF1...Starting PSEXESVC service on S002-PROF1...Copying authentication key to S002-PROF1...Connecting with PsExec service on S002-PROF1...Starting C:\progra~2\wapt\unins000.exe on S002-PROF1...
+[17:52:29] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-PROF1:
+[17:52:29] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:29] [S002-PROF1] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:30] [S002-05] Code retour = 1385
+[17:52:30] Connecting to S002-05...Starting PSEXESVC service on S002-05...Copying authentication key to S002-05...Connecting with PsExec service on S002-05...Starting C:\progra~2\wapt\unins000.exe on S002-05...
+[17:52:30] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-05:
+[17:52:30] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:30] [S002-05] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:39] [S002-06] Code retour = 1385
+[17:52:39] Connecting to S002-06...Starting PSEXESVC service on S002-06...Copying authentication key to S002-06...Connecting with PsExec service on S002-06...Starting C:\progra~2\wapt\unins000.exe on S002-06...
+[17:52:39] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-06:
+[17:52:39] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:39] [S002-06] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:52:39] Désinstaller WAPT terminé – ERREUR : 13
+[17:53:00] Synchronisation WAPT : 172 postes, 1 en erreur, 13 à mettre à jour, 0 nouveau(x)
+[17:53:06] ===== Désinstaller WAPT sur 13 PC =====
+[17:53:06] [S002-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-02 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-07 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-01 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-11 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-PROF1] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-PROF1 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-06 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-09 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-12 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-04 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:06] [S002-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-05 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:07] [S002-08] Code retour = 1385
+[17:53:07] Connecting to S002-08...Starting PSEXESVC service on S002-08...Copying authentication key to S002-08...Connecting with PsExec service on S002-08...Starting C:\progra~2\wapt\unins000.exe on S002-08...
+[17:53:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-08:
+[17:53:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-08] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-01] Code retour = 1385
+[17:53:07] Connecting to S002-01...Starting PSEXESVC service on S002-01...Copying authentication key to S002-01...Connecting with PsExec service on S002-01...Starting C:\progra~2\wapt\unins000.exe on S002-01...
+[17:53:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-01:
+[17:53:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-01] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-03] Code retour = 1385
+[17:53:07] Connecting to S002-03...Starting PSEXESVC service on S002-03...Copying authentication key to S002-03...Connecting with PsExec service on S002-03...Starting C:\progra~2\wapt\unins000.exe on S002-03...
+[17:53:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-03:
+[17:53:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-03] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-02] Code retour = 1385
+[17:53:07] Connecting to S002-02...Starting PSEXESVC service on S002-02...Copying authentication key to S002-02...Connecting with PsExec service on S002-02...Starting C:\progra~2\wapt\unins000.exe on S002-02...
+[17:53:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-02:
+[17:53:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-09] Code retour = 1385
+[17:53:07] Connecting to S002-09...Starting PSEXESVC service on S002-09...Copying authentication key to S002-09...Connecting with PsExec service on S002-09...Starting C:\progra~2\wapt\unins000.exe on S002-09...
+[17:53:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-09:
+[17:53:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-09] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-PROF1] Code retour = 1385
+[17:53:07] Connecting to S002-PROF1...Starting PSEXESVC service on S002-PROF1...Copying authentication key to S002-PROF1...Connecting with PsExec service on S002-PROF1...Starting C:\progra~2\wapt\unins000.exe on S002-PROF1...
+[17:53:07] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-PROF1:
+[17:53:07] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-02] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:07] [S002-PROF1] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:08] [S002-10] Code retour = 1385
+[17:53:08] Connecting to S002-10...Starting PSEXESVC service on S002-10...Copying authentication key to S002-10...Connecting with PsExec service on S002-10...Starting C:\progra~2\wapt\unins000.exe on S002-10...
+[17:53:08] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-10:
+[17:53:08] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:08] [S002-06] Code retour = 1385
+[17:53:08] Connecting to S002-06...Starting PSEXESVC service on S002-06...Copying authentication key to S002-06...Connecting with PsExec service on S002-06...Starting C:\progra~2\wapt\unins000.exe on S002-06...
+[17:53:08] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-06:
+[17:53:08] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:08] [S002-10] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:08] [S002-06] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:09] [S002-04] Code retour = 1385
+[17:53:09] Connecting to S002-04...Starting PSEXESVC service on S002-04...Copying authentication key to S002-04...Connecting with PsExec service on S002-04...Starting C:\progra~2\wapt\unins000.exe on S002-04...
+[17:53:09] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-04:
+[17:53:09] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:09] [S002-04] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:15] Annulation demandée (1 tâche(s)).
+[17:53:15] [S002-07] Code retour = None
+[17:53:15] Connecting to S002-07...Starting PSEXESVC service on S002-07...Copying authentication key to S002-07...Connecting with PsExec service on S002-07...Starting C:\progra~2\wapt\unins000.exe on S002-07...
+[17:53:15] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-07:
+[17:53:15] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:15] [S002-07] ANNULÉ : Interrompu
+[17:53:17] [S002-12] Code retour = None
+[17:53:17] Connecting to S002-12...
+[17:53:17] [S002-12] ANNULÉ : Interrompu
+[17:53:17] [S002-05] Code retour = None
+[17:53:17] Connecting to S002-05...
+[17:53:17] [S002-11] Code retour = None
+[17:53:17] Connecting to S002-11...
+[17:53:17] [S002-05] ANNULÉ : Interrompu
+[17:53:17] [S002-11] ANNULÉ : Interrompu
+[17:53:17] Désinstaller WAPT terminé – ERREUR : 9 | ANNULÉ : 4
+[17:53:29] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[17:53:29] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[17:53:31] [B112-VPI] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.112.79
+[17:53:32] Synchronisation WAPT : 172 postes, 1 en erreur, 13 à mettre à jour, 0 nouveau(x)
+[17:53:54] ===== Désinstaller WAPT sur 13 PC =====
+[17:53:54] [S002-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-07 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:54] [S002-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-05 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:54] [S002-09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-09 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:54] [S002-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-06 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:54] [S002-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-02 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:54] [S002-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-04 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-01 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-12 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-11 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-PROF1] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-PROF1 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:53:55] [S002-05] Code retour = 1385
+[17:53:55] Connecting to S002-05...Starting PSEXESVC service on S002-05...Copying authentication key to S002-05...Connecting with PsExec service on S002-05...Starting C:\progra~2\wapt\unins000.exe on S002-05...
+[17:53:55] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-05:
+[17:53:55] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:55] [S002-05] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:55] [S002-01] Code retour = 1385
+[17:53:55] Connecting to S002-01...Starting PSEXESVC service on S002-01...Copying authentication key to S002-01...Connecting with PsExec service on S002-01...Starting C:\progra~2\wapt\unins000.exe on S002-01...
+[17:53:55] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-01:
+[17:53:55] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:55] [S002-01] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:55] [S002-08] Code retour = 1385
+[17:53:55] Connecting to S002-08...Starting PSEXESVC service on S002-08...Copying authentication key to S002-08...Connecting with PsExec service on S002-08...Starting C:\progra~2\wapt\unins000.exe on S002-08...
+[17:53:55] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-08:
+[17:53:55] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:55] [S002-08] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:55] [S002-11] Code retour = 1385
+[17:53:55] Connecting to S002-11...Starting PSEXESVC service on S002-11...Copying authentication key to S002-11...Connecting with PsExec service on S002-11...Starting C:\progra~2\wapt\unins000.exe on S002-11...
+[17:53:55] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-11:
+[17:53:55] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:55] [S002-11] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-03] Code retour = 1385
+[17:53:56] Connecting to S002-03...Starting PSEXESVC service on S002-03...Copying authentication key to S002-03...Connecting with PsExec service on S002-03...Starting C:\progra~2\wapt\unins000.exe on S002-03...
+[17:53:56] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-03:
+[17:53:56] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-03] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-09] Code retour = 1385
+[17:53:56] Connecting to S002-09...Starting PSEXESVC service on S002-09...Copying authentication key to S002-09...Connecting with PsExec service on S002-09...Starting C:\progra~2\wapt\unins000.exe on S002-09...
+[17:53:56] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-09:
+[17:53:56] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-04] Code retour = 1385
+[17:53:56] Connecting to S002-04...Starting PSEXESVC service on S002-04...Copying authentication key to S002-04...Connecting with PsExec service on S002-04...Starting C:\progra~2\wapt\unins000.exe on S002-04...
+[17:53:56] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-04:
+[17:53:56] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-09] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-10] Code retour = 1385
+[17:53:56] Connecting to S002-10...Starting PSEXESVC service on S002-10...Copying authentication key to S002-10...Connecting with PsExec service on S002-10...Starting C:\progra~2\wapt\unins000.exe on S002-10...
+[17:53:56] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-10:
+[17:53:56] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-PROF1] Code retour = 1385
+[17:53:56] Connecting to S002-PROF1...Starting PSEXESVC service on S002-PROF1...Copying authentication key to S002-PROF1...Connecting with PsExec service on S002-PROF1...Starting C:\progra~2\wapt\unins000.exe on S002-PROF1...
+[17:53:56] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-PROF1:
+[17:53:56] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-04] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-10] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-PROF1] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-07] Code retour = 1385
+[17:53:56] Connecting to S002-07...Starting PSEXESVC service on S002-07...Copying authentication key to S002-07...Connecting with PsExec service on S002-07...Starting C:\progra~2\wapt\unins000.exe on S002-07...
+[17:53:56] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-07:
+[17:53:56] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:56] [S002-07] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:59] [S002-02] Code retour = 1385
+[17:53:59] Connecting to S002-02...Starting PSEXESVC service on S002-02...Copying authentication key to S002-02...Connecting with PsExec service on S002-02...Starting C:\progra~2\wapt\unins000.exe on S002-02...
+[17:53:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-02:
+[17:53:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:53:59] [S002-02] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:54:04] [S002-06] Code retour = 1385
+[17:54:04] Connecting to S002-06...Starting PSEXESVC service on S002-06...Copying authentication key to S002-06...Connecting with PsExec service on S002-06...Starting C:\progra~2\wapt\unins000.exe on S002-06...
+[17:54:04] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-06:
+[17:54:04] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:54:04] [S002-06] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:54:05] [S002-12] Code retour = 1385
+[17:54:05] Connecting to S002-12...Starting PSEXESVC service on S002-12...Copying authentication key to S002-12...Connecting with PsExec service on S002-12...Starting C:\progra~2\wapt\unins000.exe on S002-12...
+[17:54:05] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-12:
+[17:54:05] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:54:05] [S002-12] ERREUR : ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:54:05] Désinstaller WAPT terminé – ERREUR : 13
+[17:55:41] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[17:55:41] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[17:55:41] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[17:58:24] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[17:58:24] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[17:58:26] [B112-VPI] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.112.79
+[17:58:27] Synchronisation WAPT : 172 postes, 1 en erreur, 14 à mettre à jour, 0 nouveau(x)
+[17:58:57] ===== Désinstaller WAPT sur 13 PC =====
+[17:58:58] [S002-PROF1] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-PROF1 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-09 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-01 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-06 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-05 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-04 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-07 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-02 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-11 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:58] [S002-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\S002-12 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-03] Code retour = 1385
+[17:58:59] Connecting to S002-03...Starting PSEXESVC service on S002-03...Copying authentication key to S002-03...Connecting with PsExec service on S002-03...Starting C:\progra~2\wapt\unins000.exe on S002-03...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-03:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-03] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-03] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-03 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-07] Code retour = 1385
+[17:58:59] Connecting to S002-07...Starting PSEXESVC service on S002-07...Copying authentication key to S002-07...Connecting with PsExec service on S002-07...Starting C:\progra~2\wapt\unins000.exe on S002-07...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-07:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-07] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-07] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-07 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-04] Code retour = 1385
+[17:58:59] Connecting to S002-04...Starting PSEXESVC service on S002-04...Copying authentication key to S002-04...Connecting with PsExec service on S002-04...Starting C:\progra~2\wapt\unins000.exe on S002-04...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-04:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-04] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-04] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-04 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-01] Code retour = 1385
+[17:58:59] Connecting to S002-01...Starting PSEXESVC service on S002-01...Copying authentication key to S002-01...Connecting with PsExec service on S002-01...Starting C:\progra~2\wapt\unins000.exe on S002-01...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-01:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-01] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-01] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-01 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-02] Code retour = 1385
+[17:58:59] Connecting to S002-02...Starting PSEXESVC service on S002-02...Copying authentication key to S002-02...Connecting with PsExec service on S002-02...Starting C:\progra~2\wapt\unins000.exe on S002-02...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-02:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-02] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-02] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-02 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-05] Code retour = 1385
+[17:58:59] Connecting to S002-05...Starting PSEXESVC service on S002-05...Copying authentication key to S002-05...Connecting with PsExec service on S002-05...Starting C:\progra~2\wapt\unins000.exe on S002-05...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-05:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-05] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-05] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-05 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-PROF1] Code retour = 1385
+[17:58:59] Connecting to S002-PROF1...Starting PSEXESVC service on S002-PROF1...Copying authentication key to S002-PROF1...Connecting with PsExec service on S002-PROF1...Starting C:\progra~2\wapt\unins000.exe on S002-PROF1...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-PROF1:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-PROF1] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-PROF1] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-PROF1 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-10] Code retour = 1385
+[17:58:59] Connecting to S002-10...Starting PSEXESVC service on S002-10...Copying authentication key to S002-10...Connecting with PsExec service on S002-10...Starting C:\progra~2\wapt\unins000.exe on S002-10...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-10:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-10] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-10] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-10 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-12] Code retour = 1385
+[17:58:59] Connecting to S002-12...Starting PSEXESVC service on S002-12...Copying authentication key to S002-12...Connecting with PsExec service on S002-12...Starting C:\progra~2\wapt\unins000.exe on S002-12...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-12:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-12] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-12] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-12 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:58:59] [S002-11] Code retour = 1385
+[17:58:59] Connecting to S002-11...Starting PSEXESVC service on S002-11...Copying authentication key to S002-11...Connecting with PsExec service on S002-11...Starting C:\progra~2\wapt\unins000.exe on S002-11...
+[17:58:59] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-11:
+[17:58:59] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:58:59] [S002-11] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:58:59] [S002-11] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-11 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:59:00] [S002-08] Code retour = 1385
+[17:59:00] Connecting to S002-08...Starting PSEXESVC service on S002-08...Copying authentication key to S002-08...Connecting with PsExec service on S002-08...Starting C:\progra~2\wapt\unins000.exe on S002-08...
+[17:59:00] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-08:
+[17:59:00] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:59:00] [S002-08] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:59:00] [S002-08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:59:03] [S002-05] Code retour = 0
+[17:59:03] Connecting to S002-05...Starting PSEXESVC service on S002-05...Copying authentication key to S002-05...Connecting with PsExec service on S002-05...Starting C:\progra~2\wapt\unins000.exe on S002-05...
+[17:59:03] C:\progra~2\wapt\unins000.exe exited on S002-05 with error code 0.
+[17:59:03] [S002-05] OK : WAPT désinstallé
+[17:59:03] [S002-11] Code retour = 0
+[17:59:03] Connecting to S002-11...Starting PSEXESVC service on S002-11...Copying authentication key to S002-11...Connecting with PsExec service on S002-11...Starting C:\progra~2\wapt\unins000.exe on S002-11...
+[17:59:03] C:\progra~2\wapt\unins000.exe exited on S002-11 with error code 0.
+[17:59:03] [S002-11] OK : WAPT désinstallé
+[17:59:03] [S002-03] Code retour = 0
+[17:59:03] Connecting to S002-03...Starting PSEXESVC service on S002-03...Copying authentication key to S002-03...Connecting with PsExec service on S002-03...Starting C:\progra~2\wapt\unins000.exe on S002-03...
+[17:59:03] C:\progra~2\wapt\unins000.exe exited on S002-03 with error code 0.
+[17:59:03] [S002-03] OK : WAPT désinstallé
+[17:59:04] [S002-07] Code retour = 0
+[17:59:04] Connecting to S002-07...Starting PSEXESVC service on S002-07...Copying authentication key to S002-07...Connecting with PsExec service on S002-07...Starting C:\progra~2\wapt\unins000.exe on S002-07...
+[17:59:04] C:\progra~2\wapt\unins000.exe exited on S002-07 with error code 0.
+[17:59:04] [S002-08] Code retour = 0
+[17:59:04] Connecting to S002-08...Starting PSEXESVC service on S002-08...Copying authentication key to S002-08...Connecting with PsExec service on S002-08...Starting C:\progra~2\wapt\unins000.exe on S002-08...
+[17:59:04] C:\progra~2\wapt\unins000.exe exited on S002-08 with error code 0.
+[17:59:04] [S002-07] OK : WAPT désinstallé
+[17:59:04] [S002-08] OK : WAPT désinstallé
+[17:59:04] [S002-04] Code retour = 0
+[17:59:04] Connecting to S002-04...Starting PSEXESVC service on S002-04...Copying authentication key to S002-04...Connecting with PsExec service on S002-04...Starting C:\progra~2\wapt\unins000.exe on S002-04...
+[17:59:04] C:\progra~2\wapt\unins000.exe exited on S002-04 with error code 0.
+[17:59:04] [S002-04] OK : WAPT désinstallé
+[17:59:04] [S002-02] Code retour = 0
+[17:59:04] Connecting to S002-02...Starting PSEXESVC service on S002-02...Copying authentication key to S002-02...Connecting with PsExec service on S002-02...Starting C:\progra~2\wapt\unins000.exe on S002-02...
+[17:59:04] C:\progra~2\wapt\unins000.exe exited on S002-02 with error code 0.
+[17:59:04] [S002-02] OK : WAPT désinstallé
+[17:59:04] [S002-12] Code retour = 0
+[17:59:04] Connecting to S002-12...Starting PSEXESVC service on S002-12...Copying authentication key to S002-12...Connecting with PsExec service on S002-12...Starting C:\progra~2\wapt\unins000.exe on S002-12...
+[17:59:04] C:\progra~2\wapt\unins000.exe exited on S002-12 with error code 0.
+[17:59:04] [S002-12] OK : WAPT désinstallé
+[17:59:05] [S002-PROF1] Code retour = 0
+[17:59:05] Connecting to S002-PROF1...Starting PSEXESVC service on S002-PROF1...Copying authentication key to S002-PROF1...Connecting with PsExec service on S002-PROF1...Starting C:\progra~2\wapt\unins000.exe on S002-PROF1...
+[17:59:05] C:\progra~2\wapt\unins000.exe exited on S002-PROF1 with error code 0.
+[17:59:05] [S002-PROF1] OK : WAPT désinstallé
+[17:59:08] [S002-06] Code retour = 1385
+[17:59:08] Connecting to S002-06...Starting PSEXESVC service on S002-06...Copying authentication key to S002-06...Connecting with PsExec service on S002-06...Starting C:\progra~2\wapt\unins000.exe on S002-06...
+[17:59:08] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-06:
+[17:59:08] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:59:08] [S002-06] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:59:08] [S002-06] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-06 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:59:08] [S002-09] Code retour = 1385
+[17:59:08] Connecting to S002-09...Starting PSEXESVC service on S002-09...Copying authentication key to S002-09...Connecting with PsExec service on S002-09...Starting C:\progra~2\wapt\unins000.exe on S002-09...
+[17:59:08] PsExec could not start C:\progra~2\wapt\unins000.exe on S002-09:
+[17:59:08] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[17:59:08] [S002-09] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[17:59:08] [S002-09] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\S002-09 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\unins000.exe /VERYSILENT /purge_wapt_dir=1
+[17:59:12] [S002-06] Code retour = 0
+[17:59:12] Connecting to S002-06...Starting PSEXESVC service on S002-06...Copying authentication key to S002-06...Connecting with PsExec service on S002-06...Starting C:\progra~2\wapt\unins000.exe on S002-06...
+[17:59:12] C:\progra~2\wapt\unins000.exe exited on S002-06 with error code 0.
+[17:59:12] [S002-06] OK : WAPT désinstallé
+[17:59:13] [S002-10] Code retour = 0
+[17:59:13] Connecting to S002-10...Starting PSEXESVC service on S002-10...Copying authentication key to S002-10...Connecting with PsExec service on S002-10...Starting C:\progra~2\wapt\unins000.exe on S002-10...
+[17:59:13] C:\progra~2\wapt\unins000.exe exited on S002-10 with error code 0.
+[17:59:13] [S002-10] OK : WAPT désinstallé
+[17:59:13] [S002-09] Code retour = 0
+[17:59:13] Connecting to S002-09...Starting PSEXESVC service on S002-09...Copying authentication key to S002-09...Connecting with PsExec service on S002-09...Starting C:\progra~2\wapt\unins000.exe on S002-09...
+[17:59:13] C:\progra~2\wapt\unins000.exe exited on S002-09 with error code 0.
+[17:59:13] [S002-01] Code retour = 0
+[17:59:13] Connecting to S002-01...Starting PSEXESVC service on S002-01...Copying authentication key to S002-01...Connecting with PsExec service on S002-01...Starting C:\progra~2\wapt\unins000.exe on S002-01...
+[17:59:13] C:\progra~2\wapt\unins000.exe exited on S002-01 with error code 0.
+[17:59:13] [S002-09] OK : WAPT désinstallé
+[17:59:13] [S002-01] OK : WAPT désinstallé
+[17:59:13] Désinstaller WAPT terminé – OK : 13
+[17:59:23] ===== Actualiser l'état sur 13 PC =====
+[17:59:23] Actualiser l'état terminé – OK : 13
+[18:00:34] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[18:00:34] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[18:00:34] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[18:28:51] Synchronisation WAPT : 159 postes, 2 en erreur, 17 à mettre à jour, 0 nouveau(x)
+[18:59:21] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[19:29:52] Synchronisation WAPT : 159 postes, 2 en erreur, 19 à mettre à jour, 0 nouveau(x)
+[20:00:22] Synchronisation WAPT : 159 postes, 2 en erreur, 19 à mettre à jour, 0 nouveau(x)
+[20:30:51] Synchronisation WAPT : 159 postes, 2 en erreur, 19 à mettre à jour, 0 nouveau(x)
+[21:01:21] Synchronisation WAPT : 159 postes, 2 en erreur, 19 à mettre à jour, 0 nouveau(x)
+[21:31:51] Synchronisation WAPT : 159 postes, 2 en erreur, 19 à mettre à jour, 0 nouveau(x)
+[22:02:23] Synchronisation WAPT : 159 postes, 2 en erreur, 19 à mettre à jour, 0 nouveau(x)
+[22:32:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[23:03:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[23:33:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)

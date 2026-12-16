@@ -1,0 +1,179 @@
+[00:03:38] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[00:04:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[00:34:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[01:05:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[01:35:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[02:06:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[02:36:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[03:07:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[03:37:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[04:08:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[04:38:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[05:09:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[05:39:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[06:10:23] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[06:40:53] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[07:10:55] Synchronisation WAPT : 159 postes, 2 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[07:41:24] Synchronisation WAPT : 159 postes, 2 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[08:11:55] Synchronisation WAPT : 159 postes, 2 en erreur, 24 à mettre à jour, 0 nouveau(x)
+[08:30:50] ===== Allumer sur 4 PC =====
+[08:30:54] [CR17-SVTA2-02] Magic packet envoyé à 50:7B:9D:E5:88:F7 via 172.22.119.255
+[08:30:54] [CR17-SVTA2-07] Magic packet envoyé à 50:7B:9D:FF:FB:CC via 172.22.119.255
+[08:30:54] [CR17-SVTA2-05] Magic packet envoyé à C8:5B:76:14:89:67 via 172.22.119.255
+[08:30:54] [CR17-SVTA2-03] Magic packet envoyé à C8:5B:76:07:93:42 via 172.22.119.255
+[08:30:56] [CR17-SVTA2-05] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[08:30:56] [CR17-SVTA2-03] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[08:30:56] [CR17-SVTA2-07] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[08:30:56] [CR17-SVTA2-02] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[08:30:56] Allumer terminé – ERREUR : 4
+[08:31:39] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[08:31:39] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[08:31:41] [B112-VPI] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.112.79
+[08:31:42] Synchronisation WAPT : 159 postes, 2 en erreur, 24 à mettre à jour, 0 nouveau(x)
+[08:32:33] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[08:32:33] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[08:33:01] ===== Actualiser l'état sur 1 PC =====
+[08:33:03] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[08:33:03] Actualiser l'état terminé – ERREUR : 1
+[08:33:51] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[08:33:51] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[08:33:51] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[08:38:08] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[08:38:08] [A004-P05] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.53
+[08:48:04] [A004-P13] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.42
+[08:48:07] Synchronisation WAPT : 159 postes, 2 en erreur, 24 à mettre à jour, 0 nouveau(x)
+[08:49:46] ===== Actualiser l'état sur 17 PC =====
+[08:49:50] Actualiser l'état terminé – OK : 17
+[08:50:17] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[08:50:17] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[08:50:17] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[08:50:40] [BRN_80DED2] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.245
+[08:50:45] [TEC2-HL-L8360] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.235
+[08:50:46] [S110-Port-08] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.112.69
+[08:50:59] ===== Allumer sur 1 PC =====
+[08:51:03] [A004-P05] Magic packet envoyé à 48:9E:BD:A1:17:42 via 172.22.119.255
+[08:51:05] [A004-P05] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[08:51:05] Allumer terminé – ERREUR : 1
+[08:51:36] ===== Allumer sur 1 PC =====
+[08:51:40] [A004-P05] Magic packet envoyé à 48:9E:BD:A1:17:42 via 172.22.119.255
+[08:51:42] [A004-P05] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[08:51:42] Allumer terminé – ERREUR : 1
+[08:53:40] ===== Actualiser l'état sur 1 PC =====
+[08:53:43] Actualiser l'état terminé – OK : 1
+[09:16:29] Synchronisation WAPT : 159 postes, 2 en erreur, 27 à mettre à jour, 0 nouveau(x)
+[09:18:37] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[09:18:37] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[09:18:37] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[09:37:34] Synchronisation WAPT : 159 postes, 2 en erreur, 28 à mettre à jour, 0 nouveau(x)
+[09:39:42] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[09:39:42] [A004-P13] PC renommé ? Sa carte réseau 48:9E:BD:A1:49:FE répond maintenant sous le nom A004-P11 (172.22.114.42) – voir le menu « PC renommés détectés… »
+[09:39:42] [A004-P05] PC renommé ? Sa carte réseau 48:9E:BD:A1:17:42 répond maintenant sous le nom A004-P03 (172.22.114.53) – voir le menu « PC renommés détectés… »
+[09:46:43] [A004-P13] supprimé – doublon de A004-P11 : sur le réseau, la carte 48:9E:BD:A1:49:FE répond sous le nom A004-P11 → fiche A004-P13 supprimée
+[09:46:58] [A004-P05] supprimé – doublon de A004-P03 : sur le réseau, la carte 48:9E:BD:A1:17:42 répond sous le nom A004-P03 → fiche A004-P05 supprimée
+[09:47:07] ===== Résoudre les problèmes sur 1 PC =====
+[09:47:07] [A004-P08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\A004-P08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe update
+[09:47:11] [A004-P08] Code retour = 1385
+[09:47:11] Connecting to A004-P08...Starting PSEXESVC service on A004-P08...Copying authentication key to A004-P08...Connecting with PsExec service on A004-P08...Starting C:\progra~2\wapt\wapt-get.exe on A004-P08...
+[09:47:11] PsExec could not start C:\progra~2\wapt\wapt-get.exe on A004-P08:
+[09:47:11] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[09:47:11] [A004-P08] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[09:47:11] [A004-P08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\A004-P08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe update
+[09:47:21] [A004-P08] Code retour = 0
+[09:47:21] Using config file: C:\Program Files (x86)\wapt\wapt-get.ini
+[09:47:21] Update package list...
+[09:47:21] Total packages : 148
+[09:47:21] Added packages : 
+[09:47:21] 
+[09:47:21] Removed packages : 
+[09:47:21] 
+[09:47:21] Discarded packages count : 2
+[09:47:21] Pending operations : 
+[09:47:21]   install: 5A8C2FC8-0F31-4B26-A594-5FA6CD7C835B(=5)
+[09:47:21]   upgrade: 
+[09:47:21]   additional: 
+[09:47:21]   remove: 
+[09:47:21]   skipped: 
+[09:47:21]   immediate_installs: 
+[09:47:21] Repositories URL : 
+[09:47:21]   wapt
+[09:47:21]   wapt-host
+[09:47:21] Connecting to A004-P08...Starting PSEXESVC service on A004-P08...Copying authentication key to A004-P08...Connecting with PsExec service on A004-P08...Starting C:\progra~2\wapt\wapt-get.exe on A004-P08...
+[09:47:21] C:\progra~2\wapt\wapt-get.exe exited on A004-P08 with error code 0.
+[09:47:21] [A004-P08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -h -n 20 \\A004-P08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe upgrade
+[09:47:32] [A004-P08] Code retour = 1385
+[09:47:32] Connecting to A004-P08...Starting PSEXESVC service on A004-P08...Copying authentication key to A004-P08...Connecting with PsExec service on A004-P08...Starting C:\progra~2\wapt\wapt-get.exe on A004-P08...
+[09:47:32] PsExec could not start C:\progra~2\wapt\wapt-get.exe on A004-P08:
+[09:47:32] ╔chec dÆouverture de sessioná: lÆutilisateur ne bÚnÚficie pas du type dÆouverture de session demandÚ sur cet ordinateur.
+[09:47:32] [A004-P08] Ouverture de session refusée par le poste (erreur 1385) : nouvel essai avec le compte système
+[09:47:32] [A004-P08] Commande : "C:\remy\Programmation\Install à distance 1\outils\PsExec64.exe" -accepteula -nobanner -s -n 20 \\A004-P08 -u "TLPU048\remymichel.laine" -p "********" C:\progra~2\wapt\wapt-get.exe upgrade
+[09:47:35] [A004-P08] Code retour = 3
+[09:47:35] Using config file: C:\Program Files (x86)\wapt\wapt-get.ini
+[09:47:35] FATAL ERROR : Install errors: 5A8C2FC8-0F31-4B26-A594-5FA6CD7C835B(=5) [x64_fr_PROD]
+[09:47:35] Connecting to A004-P08...Starting PSEXESVC service on A004-P08...Copying authentication key to A004-P08...Connecting with PsExec service on A004-P08...Starting C:\progra~2\wapt\wapt-get.exe on A004-P08...
+[09:47:35] 2026-12-16 09:47:34,821 CRITICAL Package 5A8C2FC8-0F31-4B26-A594-5FA6CD7C835B(=5) [x64_fr_PROD] not installed due to errors : EWaptUnavailablePackage: Missing dependencies: cv-libreoffice-fresh
+[09:47:35] C:\progra~2\wapt\wapt-get.exe exited on A004-P08 with error code 3.
+[09:47:35] [A004-P08] ERREUR : Mise à jour des paquets : C:\progra~2\wapt\wapt-get.exe exited on A004-P08 with error code 3.
+[09:47:35] Résoudre les problèmes terminé – ERREUR : 1
+[09:47:36] Synchronisation WAPT : 159 postes, 2 en erreur, 27 à mettre à jour, 0 nouveau(x)
+[09:56:11] [CR17-SALLESVT06] PC renommé ? Sa carte réseau 6C:4B:90:10:AF:7E répond maintenant sous le nom A106-LINUX2 (172.22.114.151) – voir le menu « PC renommés détectés… »
+[10:14:08] ===== Actualiser l'état sur 15 PC =====
+[10:14:09] Actualiser l'état terminé – OK : 15
+[10:14:15] Synchronisation WAPT : 159 postes, 1 en erreur, 25 à mettre à jour, 0 nouveau(x)
+[10:14:28] ===== Résoudre les problèmes sur 1 PC =====
+[10:14:44] [B112-P18] ERREUR : PC éteint ou injoignable (ni ping ni port 445 après 3 essais)
+[10:14:44] Résoudre les problèmes terminé – ERREUR : 1
+[10:14:45] Synchronisation WAPT : 159 postes, 1 en erreur, 25 à mettre à jour, 0 nouveau(x)
+[10:14:52] ===== Actualiser l'état sur 1 PC =====
+[10:14:57] Actualiser l'état terminé – OK : 1
+[10:24:26] [CR17-SALLESVT06] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.114.151
+[10:24:57] [BRN_80DED2] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.245
+[10:25:02] [TEC2-HL-L8360] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.235
+[10:44:58] Synchronisation WAPT : 159 postes, 1 en erreur, 25 à mettre à jour, 0 nouveau(x)
+[11:15:28] Synchronisation WAPT : 159 postes, 1 en erreur, 22 à mettre à jour, 0 nouveau(x)
+[11:42:55] Synchronisation WAPT : 159 postes, 1 en erreur, 22 à mettre à jour, 0 nouveau(x)
+[11:45:04] Exploration du réseau : 129 poste(s) équipé(s) de WAPT sans salle rangé(s) dans la salle « Postes WAPT sans salle » – à déplacer dans leur vraie salle
+[11:45:04] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[11:49:26] ===== Allumer sur 22 PC =====
+[11:49:26] [A005-PROF] OK : Déjà allumé
+[11:49:26] [A103-PROF] OK : Déjà allumé
+[11:49:27] [A109-PROF] OK : Déjà allumé
+[11:49:27] [A106-PROF] OK : Déjà allumé
+[11:49:27] [A113-PROF] OK : Déjà allumé
+[11:49:27] [A101-PROF] OK : Déjà allumé
+[11:49:27] [A107-PROF] OK : Déjà allumé
+[11:49:27] [A114-PROF] OK : Déjà allumé
+[11:49:27] [A122-PROF] OK : Déjà allumé
+[11:49:27] [A124-PROF] OK : Déjà allumé
+[11:49:27] [A115-PROF] OK : Déjà allumé
+[11:49:27] [A118-PROF2] OK : Déjà allumé
+[11:49:29] [A006-PROF] Magic packet envoyé à 84:69:93:48:7D:DD via 172.22.119.255
+[11:49:29] [A116-PROF] Magic packet envoyé à 84:69:93:48:7C:B4 via 172.22.119.255
+[11:49:29] [A117-PROF] Magic packet envoyé à 84:69:93:48:7F:F5 via 172.22.119.255
+[11:49:29] [A104-PROF] Magic packet envoyé à 84:69:93:48:79:38 via 172.22.119.255
+[11:49:29] [A108-PROF] Magic packet envoyé à 84:69:93:48:78:12 via 172.22.119.255
+[11:49:29] [A111-PROF] Magic packet envoyé à 84:69:93:48:79:31 via 172.22.119.255
+[11:49:29] [A105-PROF] Magic packet envoyé à A8:B1:3B:91:EC:70 via 172.22.119.255
+[11:49:29] [A112-PROF] Magic packet envoyé à 84:69:93:48:78:08 via 172.22.119.255
+[11:49:29] [A102-PROF] Magic packet envoyé à 84:69:93:48:75:78 via 172.22.119.255
+[11:49:30] [A116-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A104-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A102-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A111-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A105-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A112-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A108-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A006-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:30] [A117-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:31] [A110-PROF] Magic packet envoyé à 84:69:93:48:7E:E2 via 172.22.119.255
+[11:49:34] [A110-PROF] ERREUR : Exception : '>' not supported between instances of 'str' and 'int'
+[11:49:34] Allumer terminé – OK : 12 | ERREUR : 10
+[11:51:25] Synchronisation WAPT : 159 postes, 1 en erreur, 26 à mettre à jour, 0 nouveau(x)
+[11:53:34] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[12:03:10] Synchronisation WAPT : 159 postes, 1 en erreur, 22 à mettre à jour, 0 nouveau(x)
+[12:04:04] Synchronisation WAPT : 159 postes, 1 en erreur, 22 à mettre à jour, 0 nouveau(x)
+[12:05:44] [BRN_80DED2] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.245
+[12:05:50] [TEC2-HL-L8360] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.235
+[12:06:16] Exploration du réseau : appareils non-PC rangés dans la salle « Appareils non-PC » (8 apple tv, 21 imprimante, 10 tablette / téléphone)
+[12:06:16] Exploration du réseau : 1 poste(s) équipé(s) de WAPT sans salle rangé(s) dans la salle « Postes WAPT sans salle » – à déplacer dans leur vraie salle
+[12:06:16] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
+[12:06:34] [TEC2-HL-L8360] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.235
