@@ -13,6 +13,13 @@ from .config import TOOLS_DIR
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
+def espace_libre(hote, lecteur="C"):
+    """Octets libres sur le disque du poste (partage administratif C$), ou None si illisible."""
+    libre = ctypes.c_ulonglong(0)
+    ok = ctypes.windll.kernel32.GetDiskFreeSpaceExW(f"\\\\{hote}\\{lecteur}$\\", ctypes.byref(libre), None, None)
+    return libre.value if ok else None
+
+
 @dataclass
 class Resultat:
     code: object          # int, ou None si la commande a ete interrompue

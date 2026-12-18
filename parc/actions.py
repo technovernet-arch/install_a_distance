@@ -7,6 +7,7 @@ par PC. Ce module ne depend pas de Qt : l'interface fournit des callbacks.
 import os
 import re
 import threading
+import time
 from collections import Counter
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -15,12 +16,13 @@ from typing import Callable, Optional
 
 from . import reseau
 from .config import PSEXEC, PSLOGGEDON, PSSHUTDOWN, WAPT_GET, WAPT_UNINSTALL
-from .db import maintenant
+from .db import SALLE_WAPT, maintenant
 from . import wapt
 from .wapt import NON_INSTALLE
 
 OK, ERREUR, ANNULE, IGNORE, EN_COURS = "OK", "ERREUR", "ANNULÉ", "IGNORÉ", "EN COURS"
 ERREUR_TYPE_SESSION = 1385   # "l'utilisateur ne beneficie pas du type d'ouverture de session demande"
+DISQUE_PLEIN = 200 * 2**20     # moins de 200 Mo libres sur C: : PsExec echoue
 ALLUME, ETEINT = "ALLUMÉ", "ÉTEINT"
 
 
@@ -59,9 +61,9 @@ class Contexte:
         """Affiche l'avancement dans la colonne 'Tache' (non enregistre)."""
         self._on_pc(pc["id"], {"tache": f"{statut} – {detail}" if detail else statut, "statut": statut})
 
-    def maj(self, pc, **champs):
+    def maj(self, pc, origine="Lecture sur le poste", **champs):
         """Met a jour des champs du PC en base et a l'ecran."""
-        self.db.modifier_pc(pc["id"], origine="Lecture sur le poste", **champs)
+        self.db.modifier_pc(pc["id"], origine=origine, **champs)
         self._on_pc(pc["id"], champs)
 
     def creds(self):
@@ -86,6 +88,14 @@ class Contexte:
             options = " ".join("-s" if o == "-h" else o for o in options.split())
             r = self.lancer(pc, f'"{PSEXEC}" -accepteula -nobanner {options} -n 20 \\\\{_adresse(pc)} '
                                 f'{self.creds()} {commande_distante}')
+        if not r.ok and "PSEXESVC" in r.out + r.err and not self.cancel.is_set():
+            # Service PsExec copie vide (0 octet) sur le poste -> "%1 n'est pas une application Win32 valide"
+            libre = reseau.espace_libre(_adresse(pc))
+            if libre is not None and libre < DISQUE_PLEIN:
+                message = (f"Disque C: du poste plein ({libre // 2**20} Mo libres) : PsExec ne peut pas "
+                           "copier son service. Libérer de la place sur le poste.")
+                self.log(pc, message)
+                r.err = (r.err + "\n" + message).strip()
         return r
 
 
@@ -252,6 +262,47 @@ def message(pc, ctx):
     return _resultat(ctx.psexec(pc, f'msg * /TIME:300 "{texte}"'), "Message envoyé")
 
 
+DEMARRAGE_MAX = 300    # s : un PC rallume doit ouvrir le partage de fichiers (port 445) dans ce delai
+MARGE_DEMARRAGE = 45   # s : services Windows (gestionnaire de services, ADMIN$) prets apres le port 445
+
+
+def _attendre_windows(pc, ctx):
+    """Apres un allumage : attend que le poste accepte PsExec (port 445 ouvert, puis une marge)."""
+    ctx.tache(pc, EN_COURS, "Attente du démarrage de Windows")
+    fin = time.monotonic() + DEMARRAGE_MAX
+    while time.monotonic() < fin:
+        if reseau.port_ouvert(_adresse(pc)):
+            return not ctx.cancel.wait(MARGE_DEMARRAGE)
+        if ctx.cancel.wait(5):
+            return False
+    return False
+
+
+def _allumer_le_temps_de(fonction):
+    """Decorateur : PC eteint au lancement -> allume, action, puis eteint (sauf si un utilisateur s'est connecte
+    entre-temps ou si la tache est annulee). PC deja allume -> action, et il reste allume."""
+    def wrapper(pc, ctx):
+        ctx.tache(pc, EN_COURS, "Vérification que le PC est allumé")
+        if _ping_maj(pc, ctx, essais=3):
+            return fonction(pc, ctx)
+        statut, detail = allumer(pc, ctx)
+        if statut != OK:
+            return statut, f"PC éteint, allumage impossible : {detail}"
+        if not _attendre_windows(pc, ctx):
+            statut, detail = (ANNULE, "Interrompu") if ctx.cancel.is_set() else \
+                (ERREUR, f"allumé, mais Windows ne répond pas après {DEMARRAGE_MAX} s")
+        else:
+            statut, detail = fonction(pc, ctx)
+        if ctx.cancel.is_set():
+            return statut, detail + " – PC laissé allumé (tâche annulée)"
+        ctx.log(pc, "PC éteint au lancement de l'action : extinction")
+        s2, d2 = _arreter(pc, ctx, redemarrer=False, forcer=False)
+        return statut, detail + (" – PC rallumé puis éteint" if s2 == OK else f" – PC rallumé, non éteint : {d2}")
+    wrapper.__name__ = fonction.__name__
+    return wrapper
+
+
+@_allumer_le_temps_de
 @_psexec_si_allume
 def wapt_installer(pc, ctx):
     # -c : PsExec copie l'installeur (local ou sur un partage) sur le poste avant de le lancer
@@ -280,9 +331,17 @@ def wapt_installer_paquet(pc, ctx):
     return _resultat(ctx.psexec(pc, f"{WAPT_GET} install {paquet}"), f"Paquet {paquet} installé")
 
 
+@_allumer_le_temps_de
 @_psexec_si_allume
 def wapt_desinstaller(pc, ctx):
-    return _resultat(ctx.psexec(pc, f"{WAPT_UNINSTALL} /VERYSILENT /purge_wapt_dir=1"), "WAPT désinstallé")
+    statut, detail = _resultat(ctx.psexec(pc, f"{WAPT_UNINSTALL} /VERYSILENT /purge_wapt_dir=1"), "WAPT désinstallé")
+    if statut == OK:
+        champs = {"wapt_version": NON_INSTALLE, "wapt_verifie": maintenant()}
+        if pc.get("salle") == SALLE_WAPT:   # plus de WAPT : n'a plus sa place dans cette salle
+            champs["salle_id"] = None
+            detail += " – passé en « Sans salle »"
+        ctx.maj(pc, origine="Désinstallation de WAPT", **champs)
+    return statut, detail
 
 
 @_psexec_si_allume
@@ -411,6 +470,7 @@ SOLUTIONS = {
 REDECLARER = {"absent", "nom_wapt", "renomme"}   # configuration WAPT puis inscription sur le serveur
 
 
+@_allumer_le_temps_de
 @_psexec_si_allume
 def resoudre(pc, ctx):
     """Traite les problemes WAPT du PC (ctx.params['problemes'][id] = types). S'arrete a la premiere erreur."""
@@ -464,7 +524,8 @@ ACTIONS = {a.id: a for a in [
            confirmation="Redémarrer {n} PC ? (les PC avec une session ouverte seront ignorés)"),
     Action("message", "Envoyer un message", message, psexec=True, parametre="Message à afficher :"),
     Action("wapt_installer", "Installer WAPT", wapt_installer, psexec=True,
-           confirmation="Installer WAPT sur {n} PC ?"),
+           confirmation="Installer WAPT sur {n} PC ?\n\nLes PC éteints seront allumés, puis éteints après l'installation ;\n"
+                        "les PC déjà allumés resteront allumés."),
     Action("wapt_configurer", "Configurer WAPT", wapt_configurer, psexec=True,
            confirmation="Reconfigurer WAPT sur {n} PC ?"),
     Action("wapt_verifier", "Vérifier WAPT sur les postes (présence et version)", wapt_verifier, psexec=True),
@@ -473,7 +534,7 @@ ACTIONS = {a.id: a for a in [
     Action("wapt_paquet", "Installer un paquet…", wapt_installer_paquet, psexec=True,
            parametre="Nom du paquet WAPT :"),
     Action("wapt_desinstaller", "Désinstaller WAPT", wapt_desinstaller, psexec=True,
-           confirmation="DÉSINSTALLER WAPT de {n} PC ?"),
+           confirmation="DÉSINSTALLER WAPT de {n} PC ?\n\nLes PC éteints seront allumés, puis éteints après la désinstallation ;\nles PC déjà allumés resteront allumés."),
     Action("gpupdate", "gpupdate /force", gpupdate, psexec=True),
     Action("commande", "Commande personnalisée…", commande, psexec=True,
            parametre="Commande à exécuter sur les PC (via PsExec) :",

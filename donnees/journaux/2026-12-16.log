@@ -177,3 +177,34 @@
 [12:06:16] Exploration du réseau : 1 poste(s) équipé(s) de WAPT sans salle rangé(s) dans la salle « Postes WAPT sans salle » – à déplacer dans leur vraie salle
 [12:06:16] [B112-VPI] PC renommé ? Sa carte réseau 04:0E:3C:A0:7F:A5 répond maintenant sous le nom S112-PROF (172.22.112.79) – voir le menu « PC renommés détectés… »
 [12:06:34] [TEC2-HL-L8360] Le DNS donne une ancienne adresse : le PC est visé par son IP 172.22.119.235
+[12:22:45] Exploration du réseau : appareils non-PC rangés dans la salle « Appareils non-PC » (1 tablette / téléphone)
+[12:34:28] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[12:39:15] Exploration du réseau : appareils non-PC rangés dans la salle « Appareils non-PC » (1 tablette / téléphone)
+[12:55:45] Exploration du réseau : appareils non-PC rangés dans la salle « Appareils non-PC » (1 tablette / téléphone)
+[13:04:58] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[13:12:15] Exploration du réseau : 2 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[13:35:28] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[14:01:44] Exploration du réseau : appareils non-PC rangés dans la salle « Appareils non-PC » (1 tablette / téléphone)
+[14:05:58] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[14:18:14] Exploration du réseau : 1 nouvelle(s) machine(s), 0 supprimée(s) – voir la salle « Exploration du réseau »
+[14:36:30] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[15:06:58] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[15:24:17] Exploration du réseau : appareils non-PC rangés dans la salle « Appareils non-PC » (1 tablette / téléphone)
+[15:37:00] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[16:07:32] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[16:38:03] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[17:08:32] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[17:39:02] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[18:09:32] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[18:40:02] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[19:10:34] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[19:41:02] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[20:11:32] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[20:42:02] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[21:12:32] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[21:27:20] [172.22.114.28] PC renommé ? Sa carte réseau 28:EC:95:8D:B8:F5 répond maintenant sous le nom iPad-3 (172.22.114.28) – voir le menu « PC renommés détectés… »
+[21:43:02] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[22:13:32] Synchronisation WAPT : 159 postes, 1 en erreur, 21 à mettre à jour, 0 nouveau(x)
+[22:44:02] Synchronisation WAPT : 159 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[23:14:32] Synchronisation WAPT : 159 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)
+[23:45:02] Synchronisation WAPT : 159 postes, 1 en erreur, 18 à mettre à jour, 0 nouveau(x)

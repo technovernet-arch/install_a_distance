@@ -1,13 +1,13 @@
 {
   "remote_reboot_allowed": false,
   "remote_shutdown_allowed": false,
-  "main_ip": "172.22.113.76",
-  "uuid": "66c4bee0-a966-41fe-a3b4-3cb6113be85d",
+  "main_ip": "172.22.114.3",
+  "uuid": "b8e063a5-3d4c-4388-98ce-46e1c40be1d9",
   "server_uuid": "d3273eae-62cf-476c-a243-c72ee26b439b",
   "host_status": "OK",
-  "last_seen_on": "2026-12-16T11:01:51.863752+00:00",
+  "last_seen_on": "2026-12-18T15:50:01.370800+00:00",
   "last_update_status": {
-    "date": "2026-12-16T11:01:51.138932",
+    "date": "2026-12-18T15:50:00.374206+00:00",
     "errors": [],
     "pending": {
       "remove": [],
@@ -18,30 +18,30 @@
       "immediate_installs": []
     },
     "upgrades": [],
-    "runstatus": "Renommage du master afin de le décacher\nFichier master déjà décaché ou absent\nRenommage du veyon CLI afin de le décacher\nFichier CLI déjà décaché ou absent\nChemin d'installation de VEYON : C:\\Program Files\\Veyon\nChemin du client : C:\\Program Files\\Veyon\\veyon-cli.exe\nChemin du master : C:\\Program Files\\Veyon\\veyon-master.exe\nListing des adresses MAC terminé\nNettoyage des objets réseau dans le fichier de configuration de Veyon\nAjout de la salle si l'hôte est dans le CSV\nHôte non trouvé dans nextcloud-sync-interval.csv\nHôte non trouvé dans Postes-eleves.csv\nHôte non trouvé dans Salle_A003.csv\nHôte non trouvé dans Salle_A004.csv\nHôte non trouvé dans Salle_B112.csv\nHôte non trouvé dans Salle_B212.csv\nHôte non trouvé dans Salle_CDI_collge.csv\nHôte non trouvé dans Salle_CDI_lycee.csv\nHôte non trouvé dans Salle_S002.csv\nHôte non trouvé dans Salle_S003.csv\nHôte non trouvé dans Salle_S005.csv\nHôte non trouvé dans Salle_S006.csv\nSalles importées : aucune",
-    "updated_on": "2026-12-16T11:01:51.492490",
+    "runstatus": "Terminé: Mise à jour de la liste des paquets disponibles\n146 paquet(s) dans le dépôt\nLe système est à jour",
+    "updated_on": "2026-12-18T15:50:00.952433+00:00",
     "audit_status": "WARNING",
     "running_tasks": []
   },
-  "computer_fqdn": "a113-prof.tlpu048.etab.local",
-  "computer_name": "a113-prof",
+  "computer_fqdn": "a004-prof.tlpu048.etab.local",
+  "computer_name": "a004-prof",
   "description": null,
   "dnsdomain": "TLPU048.etab.local",
   "connected_users": null,
-  "registration_auth_user": "None:172.22.112.201",
+  "registration_auth_user": "None:172.22.113.200",
   "wapt_version": "2.6.1",
   "host_capabilities": {
-    "dn": "CN=a113-prof,OU=PC,OU=Lycee,DC=TLPU048,DC=etab,DC=local",
+    "dn": "CN=a004-prof,OU=PC,OU=Lycee,DC=TLPU048,DC=etab,DC=local",
     "os": "windows",
-    "fqdn": "a113-prof.tlpu048.etab.local",
+    "fqdn": "a004-prof.tlpu048.etab.local",
     "site": "TLPU048",
     "tags": [
       "windows"
     ],
-    "uuid": "66c4bee0-a966-41fe-a3b4-3cb6113be85d",
+    "uuid": "b8e063a5-3d4c-4388-98ce-46e1c40be1d9",
     "on_date": null,
     "language": "fr",
-    "os_version": "10.0.18363",
+    "os_version": "10.0.19044",
     "architecture": "x64",
     "wapt_edition": "discovery",
     "wapt_version": "2.6.1",
@@ -54,7 +54,7 @@
     "packages_blacklist": null,
     "packages_whitelist": null,
     "host_packages_names": [
-      "66c4bee0-a966-41fe-a3b4-3cb6113be85d",
+      "b8e063a5-3d4c-4388-98ce-46e1c40be1d9",
       "OU=PC_OU=Lycee_DC=TLPU048_DC=etab_DC=local",
       "OU=Lycee_DC=TLPU048_DC=etab_DC=local",
       "DC=TLPU048_DC=etab_DC=local"
@@ -62,7 +62,7 @@
     "packages_maturities": [
       "PROD"
     ],
-    "host_certificate_fingerprint": "1539314cfab830004b78c5fec942c8e503cab628c30384b81291b4e347ca3fd9",
+    "host_certificate_fingerprint": "851fafb6090c32f2f427cb721dc96b3eaa73bc46d7e22462c3efc44a8fcf0d08",
     "packages_trusted_ca_fingerprints": [
       "8cf37e22a2611821deb642bb6bc55e5e7e05ff46a1e43327775f48f5b834c4e1"
     ],
@@ -70,11 +70,11 @@
   },
   "host_networking": {
     "mac": [
-      "84:69:93:48:7e:30"
+      "84:69:93:48:7d:01"
     ],
     "main_ip": [
-      "172.22.113.76",
-      "fe80::a9c1:e541:2b3d:f5ec"
+      "172.22.114.3",
+      "fe80::eeb2:2eb:9e86:a46"
     ],
     "gateways": [
       "172.22.119.254"
@@ -82,15 +82,15 @@
     "dnsdomain": "TLPU048.etab.local",
     "interfaces": [
       {
-        "mac": "84:69:93:48:7e:30",
+        "mac": "84:69:93:48:7d:01",
         "addr": [
           {
-            "addr": "172.22.113.76",
+            "addr": "172.22.114.3",
             "netmask": "255.255.248.0",
             "broadcast": "172.22.119.255"
           },
           {
-            "addr": "fe80::a9c1:e541:2b3d:f5ec"
+            "addr": "fe80::eeb2:2eb:9e86:a46"
           }
         ],
         "iface": "Ethernet",
@@ -102,27 +102,27 @@
         "connected": true
       }
     ],
-    "updated_on": "2026-11-05T12:33:13.841460",
+    "updated_on": "2026-09-17T13:20:32.374018",
     "dns_servers": [
       "172.19.37.2"
     ],
     "connected_ips": [
-      "172.22.113.76",
-      "fe80::a9c1:e541:2b3d:f5ec"
+      "172.22.114.3",
+      "fe80::eeb2:2eb:9e86:a46"
     ]
   },
   "mac_addresses": [
-    "84:69:93:48:7e:30"
+    "84:69:93:48:7d:01"
   ],
   "connected_ips": [
-    "172.22.113.76",
-    "fe80::a9c1:e541:2b3d:f5ec"
+    "172.22.114.3",
+    "fe80::eeb2:2eb:9e86:a46"
   ],
   "manufacturer": "HP",
   "productname": "HP ProDesk 400 G6 Desktop Mini PC",
-  "serialnr": "8CC2140BP0",
+  "serialnr": "8CC2140BN7",
   "os_name": "Windows 10 Pro Education",
-  "os_version": "10.0.18363",
+  "os_version": "10.0.19044",
   "host_info": {
     "win64": true,
     "environ": {
@@ -134,22 +134,23 @@
       "WINDIR": "C:\\windows",
       "APPDATA": "C:\\windows\\system32\\config\\systemprofile\\AppData\\Roaming",
       "COMSPEC": "C:\\windows\\system32\\cmd.exe",
-      "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
-      "USERNAME": "A113-PROF$",
+      "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW",
+      "USERNAME": "A004-PROF$",
       "DRIVERDATA": "C:\\Windows\\System32\\Drivers\\DriverData",
       "SYSTEMROOT": "C:\\windows",
       "USERDOMAIN": "TLPU048",
+      "VXIPNPPATH": "C:\\Program Files (x86)\\IVI Foundation\\VISA\\",
       "PROGRAMDATA": "C:\\ProgramData",
       "SYSTEMDRIVE": "C:",
       "USERPROFILE": "C:\\windows\\system32\\config\\systemprofile",
-      "COMPUTERNAME": "A113-PROF",
+      "COMPUTERNAME": "A004-PROF",
       "LOCALAPPDATA": "C:\\windows\\system32\\config\\systemprofile\\AppData\\Local",
       "OPENSSL_CONF": "C:\\Program Files (x86)\\wapt\\openssl.cnf",
       "PROGRAMFILES": "C:\\Program Files (x86)",
       "PROGRAMW6432": "C:\\Program Files",
-      "PSMODULEPATH": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\windows\\system32\\WindowsPowerShell\\v1.0\\Modules",
+      "PSMODULEPATH": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files (x86)\\Microsoft SQL Server\\150\\Tools\\PowerShell\\Modules\\",
       "ALLUSERSPROFILE": "C:\\ProgramData",
-      "EQ_LIBRARY_PATH": "c:\\program files\\scilab-5.5.2\\gcc\\x86_64-w64-mingw32\\lib;",
+      "MOZ_PLUGIN_PATH": "C:\\Program Files (x86)\\Foxit Software\\Foxit PDF Reader\\plugins\\",
       "PROCESSOR_LEVEL": "6",
       "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
       "COMMONPROGRAMFILES": "C:\\Program Files (x86)\\Common Files",
@@ -166,21 +167,30 @@
     "cpu_name": "4 x Intel(R) Pentium(R) Gold G6400T CPU @ 3.40GHz [4MB] (x86)",
     "monitors": [
       {
+        "name": "EPSON PJ",
+        "size": "0 x 0",
+        "b64_edid": "AP///////wBMow2mAQEBAQ4ZAQOAAAB4Ct5Qo1RMmSYPUFQhCACpQJBAgYCBQIHAlQCzAKnAniAAkFEgHzBIgDYAQIRjAAAcAjqAGHE4LUBYLEUAQIRjAAAeAAAA/QAXVQ9cEQAKICAgICAgAAAA/ABFUFNPTiBQSgogICAgAf4=",
+        "serialno": "Unknown",
+        "resolution": "1280 x 800",
+        "manufactured": 2015,
+        "manufacturer": "SEC"
+      },
+      {
         "name": "PHL 221B8L",
-        "size": "48 x 27",
-        "b64_edid": "AP///////wBBDB0JjigAABQgAQOAMBt4KtZBolpTnyYNUFS/7wDRwLMAlQCBgIFAgcABAQEBAjqAGHE4LUBYLEUA3QwRAAAeAAAA/wBaVjAyMjIwMDEwMzgyAAAA/ABQSEwgMjIxQjhMCiAgAAAA/QAwSx5VEgAKICAgICAgAcM=",
-        "serialno": "ZV02220010382",
+        "size": "? x ?",
+        "b64_edid": "AP///////wBBDB0JciMAABQgAQSlMBt4ItZBolpTnyYNUFS/7wDRwLMAlQCBgIFAgcABAQEBAjqAGHE4LUBYLEUA3QwRAAAeAAAA/wBaVjAyMjIwMDA5MDc0AAAA/ABQSEwgMjIxQjhMCiAgAAAA/QAyTB5TEQAKICAgICAgAME=",
+        "serialno": "ZV02220009074",
         "resolution": "1920 x 1080",
         "manufactured": 2022,
         "manufacturer": "PHL"
       }
     ],
     "platform": "Windows",
-    "serial_nr": "8CC2140BP0",
+    "serial_nr": "8CC2140BN7",
     "uac_level": "1",
     "bios_infos": {
-      "uuid": "66c4bee0-a966-41fe-a3b4-3cb6113be85d",
-      "serial": "8CC2140BP0",
+      "uuid": "b8e063a5-3d4c-4388-98ce-46e1c40be1d9",
+      "serial": "8CC2140BN7",
       "bios_date": "11/04/2021",
       "bios_vendor": "HP",
       "productname": "HP ProDesk 400 G6 Desktop Mini PC",
@@ -188,12 +198,12 @@
       "bios_version": "S23 Ver. 02.09.02",
       "manufacturer": "HP",
       "board_assettag": "",
-      "board_serialnr": "PMLLN0B8JGG6UJ",
+      "board_serialnr": "PMLLN0B8JGG6M4",
       "board_productname": "871A",
       "board_manufacturer": "HP"
     },
-    "os_version": "10.0.18363",
-    "updated_on": "2026-12-16T11:01:49.470637",
+    "os_version": "10.0.19044",
+    "updated_on": "2026-12-18T15:50:00.538539+00:00",
     "description": null,
     "domain_name": "TLPU048.etab.local",
     "local_users": [
@@ -205,7 +215,7 @@
     ],
     "local_groups": {
       "Invités": [
-        "A113-PROF\\Invité"
+        "A004-PROF\\Invité"
       ],
       "IIS_IUSRS": [
         "AUTORITE NT\\IUSR"
@@ -215,13 +225,11 @@
         "AUTORITE NT\\INTERACTIF",
         "AUTORITE NT\\Utilisateurs authentifiés",
         "TLPU048\\Utilisateurs du domaine",
-        "A113-PROF\\defaultuser0"
+        "A004-PROF\\defaultuser0"
       ],
       "Administrateurs": [
-        "A113-PROF\\Administrateur",
+        "A004-PROF\\Administrateur",
         "TLPU048\\Admins du domaine",
-        "S-1-5-21-2747187747-1358288187-4042600590-3609",
-        "S-1-5-21-2747187747-1358288187-4042600590-512",
         "TLPU048\\Referents"
       ],
       "Administrateurs Hyper-V": [],
@@ -229,7 +237,7 @@
       "Utilisateurs avec pouvoir": [],
       "Opérateurs de chiffrement": [],
       "System Managed Accounts Group": [
-        "A113-PROF\\DefaultAccount"
+        "A004-PROF\\DefaultAccount"
       ],
       "Utilisateurs du Bureau à distance": [],
       "Utilisateurs de gestion à distance": [],
@@ -237,7 +245,13 @@
       "Lecteurs des journaux d’événements": [],
       "Utilisateurs du modèle COM distribué": [],
       "Utilisateurs du journal de performances": [],
-      "Utilisateurs de l’Analyseur de performances": [],
+      "SQLServer2005SQLBrowserUser$MASTERTECHNO": [
+        "NT SERVICE\\SQLBrowser"
+      ],
+      "Utilisateurs de l’Analyseur de performances": [
+        "NT SERVICE\\MSSQL$TEW_SQLEXPRESS",
+        "NT SERVICE\\SQLAgent$TEW_SQLEXPRESS"
+      ],
       "Opérateurs d'assistance de contrôle d'accès": [],
       "Proposer des applications d’assistance à distance": [
         "TLPU048\\PmadAtos",
@@ -245,9 +259,9 @@
       ]
     },
     "repositories": "https://A003-labo.TLPU048.etab.local/wapt",
-    "computer_fqdn": "a113-prof.tlpu048.etab.local",
-    "computer_name": "a113-prof",
-    "computer_ad_dn": "CN=a113-prof,OU=PC,OU=Lycee,DC=TLPU048,DC=etab,DC=local",
+    "computer_fqdn": "a004-prof.tlpu048.etab.local",
+    "computer_name": "a004-prof",
+    "computer_ad_dn": "CN=a004-prof,OU=PC,OU=Lycee,DC=TLPU048,DC=etab,DC=local",
     "cpu_identifier": "Intel64 Family 6 Model 165 Stepping 3",
     "local_profiles": [
       {
@@ -266,19 +280,24 @@
         "profile_path": "C:\\windows\\ServiceProfiles\\NetworkService"
       },
       {
-        "sid": "S-1-5-21-3207302497-334670309-1841893819-3395",
-        "user": "TLPU048\\remymichel.laine",
-        "profile_path": "C:\\Users\\remymichel.laine"
+        "sid": "S-1-5-21-3207302497-334670309-1841893819-9662",
+        "user": "TLPU048\\kawsar.abouzlam",
+        "profile_path": "C:\\Users\\kawsar.abouzlam"
       },
       {
-        "sid": "S-1-5-21-3234929531-3504535051-2000182086-1008",
-        "user": "A113-PROF\\defaultuser0",
+        "sid": "S-1-5-21-3552096876-3046512854-567994530-1011",
+        "user": "A004-PROF\\defaultuser0",
         "profile_path": "C:\\Users\\defaultuser0"
       },
       {
-        "sid": "S-1-5-21-3234929531-3504535051-2000182086-500",
-        "user": "A113-PROF\\Administrateur",
+        "sid": "S-1-5-21-3552096876-3046512854-567994530-500",
+        "user": "A004-PROF\\Administrateur",
         "profile_path": "C:\\Users\\Administrateur"
+      },
+      {
+        "sid": "S-1-5-80-2079297812-3395903788-2019235919-340588434-3960611093",
+        "user": "NT SERVICE\\SQLTELEMETRY$TEW_SQLEXPRESS",
+        "profile_path": "C:\\windows\\ServiceProfiles\\SQLTELEMETRY$TEW_SQLEXPRESS"
       }
     ],
     "netbios_domain": "TLPU048",
@@ -286,29 +305,30 @@
       "AUTORITE NT\\Système",
       "AUTORITE NT\\SERVICE LOCAL",
       "AUTORITE NT\\SERVICE RÉSEAU",
-      "TLPU048\\remymichel.laine",
-      "A113-PROF\\defaultuser0",
-      "A113-PROF\\Administrateur"
+      "TLPU048\\kawsar.abouzlam",
+      "A004-PROF\\defaultuser0",
+      "A004-PROF\\Administrateur",
+      "NT SERVICE\\SQLTELEMETRY$TEW_SQLEXPRESS"
     ],
     "workgroup_name": "AUTORITE NT",
-    "os_release_name": "1909",
-    "windows_version": "10.0.18363",
+    "os_release_name": "21H2",
+    "windows_version": "10.0.19044",
     "computer_ad_site": "TLPU048",
-    "registered_owner": "Lycee Camille VERNET",
+    "registered_owner": "Utilisateur Windows",
     "domain_controller": "\\\\TLPU048-DC1.TLPU048.etab.local",
-    "installation_date": "2023-02-09T18:20:25",
-    "wua_agent_version": "10.0.18362.1",
+    "installation_date": "2023-02-09T22:13:18",
+    "wua_agent_version": "10.0.19041.2311",
     "domain_info_source": "history",
     "system_productname": "HP ProDesk 400 G6 Desktop Mini PC",
     "system_manufacturer": "HP",
-    "windows_version_ubr": "1556",
+    "windows_version_ubr": "3086",
     "local_administrators": [
       "Administrateur"
     ],
-    "windows_version_full": "10.0.18363.1556",
+    "windows_version_full": "10.0.19044.3086",
     "windows_product_infos": {
       "key_match": true,
-      "product_id": "00378-40000-00001-AA732",
+      "product_id": "00378-40000-00001-AA971",
       "product_key": "V99V2-T7QHX-39TVH-BPKV4-2KDFB",
       "product_partnr": "\u000e[RS1]X21-",
       "product_source": "Installed from Volume media."
@@ -324,18 +344,26 @@
           "command": "\"C:\\windows\\System32\\RtkAudUService64.exe\" -background"
         },
         {
-          "name": "Scilab",
-          "command": "\"C:\\Scilab\\scilab.bat\""
+          "name": "mblock",
+          "command": "\"C:\\mblock\\mblock.bat\""
+        },
+        {
+          "name": "Screenpresso",
+          "command": "\"C:\\Program Files\\Learnpulse\\Screenpresso\\Screenpresso.exe\" --hideworkspace"
         }
       ],
       "common_startup": [
         {
-          "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Easy Interactive Driver Ver.1.10.lnk",
-          "command": "\"C:\\Program Files (x86)\\EPSON Projector\\Easy Interactive Driver\\EIN_DRV.exe\" "
-        },
-        {
           "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\OCS Inventory NG Systray.lnk",
           "command": "\"C:\\Program Files (x86)\\OCS Inventory Agent\\OcsSystray.exe\" "
+        },
+        {
+          "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\SOLIDWORKS 2022 Démarrage rapide.lnk",
+          "command": "\"C:\\windows\\Installer\\{26EA0056-4BAD-4F9E-BDCE-A72E25C7D06D}\\NewShortcut2_87EDF6C81D0A4B7B84F42FE0C6A9D608.exe\" "
+        },
+        {
+          "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Téléchargement en arrière-plan de SOLIDWORKS.lnk",
+          "command": "\"C:\\Program Files (x86)\\Common Files\\Gestionnaire d'installation SOLIDWORKS\\BackgroundDownloading\\sldBgDwld.exe\" /launch_from 0"
         },
         {
           "name": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\WAPT session setup.lnk",
@@ -343,10 +371,10 @@
         }
       ]
     },
-    "registered_organization": "AURA",
+    "registered_organization": "RRA",
     "domain_controller_address": "\\\\172.19.37.2",
-    "windows_version_releaseid": "1909",
-    "windows_version_prettyname": "1909"
+    "windows_version_releaseid": "2009",
+    "windows_version_prettyname": "21H2"
   },
-  "last_logged_on_user": "TLPU048\\olivier.saison"
+  "last_logged_on_user": "TLPU048\\sarah.beolet"
 }

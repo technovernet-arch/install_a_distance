@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
 from . import corrections, exploration, wapt
 from .actions import ACTIONS, ALLUME, ETEINT, NON_INSTALLE, SOLUTIONS, Contexte, executer
 from .config import DATA_DIR
-from .db import EXPLORATION, SALLE_NON_PC
+from .db import EXPLORATION, SALLE_NON_PC, SALLE_OBSOLETE, SALLES_A_PART, est_obsolete
 from .maintenance import OngletMaintenance, libelle_maintenance
 from .ui_dialogues import (
     GroupeDialog, ParametresDialog, PcDialog, SalleDialog, cle_mdp_cle, cle_wapt, enregistrer_mdp,
@@ -89,7 +89,9 @@ def version_windows(os_nom):
 def client_wapt_libelle(pc):
     """(libelle, couleur) de l'etat du client WAPT pour l'onglet Salle."""
     if not pc["wapt_uuid"]:
-        return "Non trouvé", "#808080"
+        if pc["wapt_version"] and pc["wapt_version"] != NON_INSTALLE:
+            return "Agent installé, non déclaré sur le serveur", "#d97706"
+        return "Non trouvé sur le serveur", "#808080"
     statut = pc["wapt_statut"]
     if statut == "OK":
         return "À jour", "#1a7f37"
@@ -112,6 +114,7 @@ FILTRES = {
     "WAPT : agent à mettre à jour": lambda p: "à mettre à jour" in libelle_version(p, VERSION_SERVEUR[0])[0],
     "Nom incohérent (réseau / parc / WAPT)": lambda p: bool(wapt.ecarts_nom(p)),
     "Problème (compteur rouge des salles)": lambda p: bool(wapt.problemes(p, VERSION_SERVEUR[0])),
+    "Obsolète (non vu depuis 4 mois ou jamais vu)": lambda p: est_obsolete(p),
     "WAPT : pas remonté depuis 7 j": lambda p: bool(p["wapt_vu"]) and p["wapt_vu"] < _il_y_a(7),
     "Maintenance : ticket ouvert": lambda p: bool(p.get("maintenance")),
     "Maintenance : hors service": lambda p: bool(p.get("maintenance") and p["maintenance"][1]),
@@ -517,7 +520,7 @@ class FenetrePrincipale(QMainWindow):
         groupes = {g["id"]: g for g in self.db.groupes()}
         salles = self.db.salles()
         for s in salles:   # salle des appareils non-PC : absente de « Tous les PC », comptee a part
-            if s["nom"] == SALLE_NON_PC:
+            if s["nom"] in SALLES_A_PART:
                 par_salle[s["id"]] = s["nb_pc"]
 
         enfants_g, enfants_s = {}, {}
@@ -571,18 +574,26 @@ class FenetrePrincipale(QMainWindow):
             for s in enfants_s.get(gid, []):
                 ajouter(parent_item, f"{s['nom']} ({par_salle[s['id']]})", s["id"], s["notes"])
 
-        ajouter(None, f"Tous les PC ({len(tous)})", TOUS)
-        remplir(None, None)
-        sans = par_salle[None]
-        if sans:
-            ajouter(None, f"Sans salle ({sans})", SANS_SALLE)
+        # Ordre : Exploration du reseau, Tous les PC, Appareils non-PC, puis groupes et salles, Sans salle
         item = ajouter(None, f"Exploration du réseau (non classés) ({len(self.db.pcs(EXPLORATION))})", EXPLORATION,
                        "Machines trouvées sur le réseau et rangées dans aucune salle.\n"
                        "Mise à jour automatique ; utilisez « Déplacer vers une salle » pour les ranger.")
         police = item.font(0)
         police.setItalic(True)
         item.setFont(0, police)
-        self.arbre.setCurrentItem(a_selectionner or self.arbre.topLevelItem(0))
+        item_tous = ajouter(None, f"Tous les PC ({len(tous)})", TOUS)
+        a_part = {s["nom"]: s for liste in enfants_s.values() for s in liste if s["nom"] in SALLES_A_PART}
+        for liste in enfants_s.values():
+            liste[:] = [s for s in liste if s["nom"] not in SALLES_A_PART]
+        for nom in SALLES_A_PART:   # sous « Tous les PC » : Appareils non-PC, puis Obsolete
+            if nom in a_part:
+                s = a_part[nom]
+                ajouter(None, f"{s['nom']} ({par_salle[s['id']]})", s["id"], s["notes"])
+        remplir(None, None)
+        sans = par_salle[None]
+        if sans:
+            ajouter(None, f"Sans salle ({sans})", SANS_SALLE)
+        self.arbre.setCurrentItem(a_selectionner or item_tous)
         self.arbre.blockSignals(False)
         self.maj_alertes_arbre()
         self.salle_changee(actualiser=False)
@@ -820,7 +831,7 @@ class FenetrePrincipale(QMainWindow):
 
     def _remplir_controle(self, i, pc):
         t = self.table
-        self._ligne(t, i, pc, [pc["nom"], "", pc["etat"], wapt.libelle_statut(pc["wapt_statut"]),
+        self._ligne(t, i, pc, [pc["nom"], "", pc["etat"], wapt.libelle_serveur(pc),
                                pc["wapt_version"], pc["dernier_resultat"], pc["ip"], pc["mac"], pc["derniere_vue"]])
         self._colorer(i, C_ETAT, COULEURS_ETAT.get(pc["etat"]), t)
         perimee, date_synchro = self._etat_synchro   # calcule une fois par remplir_table
@@ -865,7 +876,7 @@ class FenetrePrincipale(QMainWindow):
         t = self.table_inventaire
         self._ligne(t, i, pc, [pc["nom"], pc["fabricant"], pc["modele"], pc["numero_serie"], pc["cpu"], pc["ram"],
                                pc["os"], version_windows(pc["os"]), pc["ip"], pc["mac"],
-                               wapt.libelle_statut(pc["wapt_statut"]), pc["wapt_detail"], pc["wapt_vu"]])
+                               wapt.libelle_serveur(pc), pc["wapt_detail"], pc["wapt_vu"]])
         self._colorer(i, I_STATUT, COULEURS_WAPT.get(pc["wapt_statut"]), t)
         t.item(i, I_DETAIL).setToolTip(pc["wapt_detail"])
         t.item(i, I_CPU).setToolTip(pc["cpu"])
@@ -960,7 +971,7 @@ class FenetrePrincipale(QMainWindow):
                 "nom", "etat", "utilisateur", "ip", "mac", "modele", "os", "wapt_detail", "cpu", "ram", "fabricant",
                 "numero_serie", "notes", "annee_dotation", "wapt_version"))
             contenu += " " + " ".join(x.lower() for x in (
-                wapt.libelle_statut(pc["wapt_statut"]), client_wapt_libelle(pc)[0], version_windows(pc["os"]),
+                wapt.libelle_serveur(pc), client_wapt_libelle(pc)[0], version_windows(pc["os"]),
                 self.taches.get(pc_id, ("",))[0], libelle_maintenance(pc.get("maintenance"))[0]))
             if (not texte or texte in contenu) and garder(pc):
                 visibles.add(pc_id)
@@ -1017,6 +1028,8 @@ class FenetrePrincipale(QMainWindow):
         return [t.item(r, 0).data(Qt.UserRole) for r in range(t.rowCount()) if not t.isRowHidden(r)]
 
     def maj_pc(self, pc_id, champs):
+        if "salle_id" in champs:
+            self.salles_a_recharger = True
         if "tache" in champs:
             self.taches[pc_id] = (champs["tache"], champs.get("statut", ""))
             for tache in self.en_cours.values():
@@ -1169,7 +1182,8 @@ class FenetrePrincipale(QMainWindow):
                  + "\n".join(auto[:15])
                  + (f"\n… et {len(auto) - 15} autre(s), voir les détails" if len(auto) > 15 else "")
                  + (f"\n\nÀ traiter à la main : {len(manuel)} problème(s), voir les détails." if manuel else "")
-                 + ("\n\nLes PC éteints seront ignorés : allumez-les avant." if a_traiter else ""))
+                 + ("\n\nLes PC éteints seront allumés, puis éteints une fois leurs problèmes traités ;\n"
+                    "les PC déjà allumés resteront allumés." if a_traiter else ""))
         boite = QMessageBox(QMessageBox.Question, "Résoudre les problèmes", texte,
                             QMessageBox.Yes | QMessageBox.No, self)
         boite.setDetailedText(details)
@@ -1225,7 +1239,8 @@ class FenetrePrincipale(QMainWindow):
     def _texte_redeclarer(propositions):
         n = sum(1 for p in propositions if p.get("renomme"))
         return (f"\n\nPuis, pour les {n} PC renommé(s) : configuration WAPT relancée pour qu'ils se "
-                "redéclarent sur le serveur WAPT sous leur nouveau nom (les PC éteints seront ignorés).") if n else ""
+                "redéclarent sur le serveur WAPT sous leur nouveau nom (les PC éteints seront allumés le temps "
+                "de l'opération, puis éteints).") if n else ""
 
     def _redeclarer(self, propositions):
         """PC renommes : relance la configuration WAPT pour qu'ils se redeclarent sous leur nouveau nom."""
@@ -1445,7 +1460,11 @@ class FenetrePrincipale(QMainWindow):
 
     def tache_finie(self, numero, resume):
         tache = self.en_cours.pop(numero, None)
-        self.maj_alertes_arbre()
+        if getattr(self, "salles_a_recharger", False):
+            self.salles_a_recharger = False
+            self.charger_salles(self.salle_courante())   # PC sortis d'une salle (WAPT desinstalle)
+        else:
+            self.maj_alertes_arbre()
         self._maj_taches(resume)
         if resume:
             self.journaliser(resume)
@@ -1507,11 +1526,18 @@ class FenetrePrincipale(QMainWindow):
         self.lbl_exploration.setToolTip(
             f"Plage : {stats['plages']}\nPC des salles vus : {stats['connus']}\n"
             f"Machines non rangées vues : {stats['decouverts']} (+ {stats['nouveaux']} nouvelles)\n"
-            f"Supprimées (absentes depuis {exploration.JOURS_PURGE} j) : {stats['purges']}\n"
+            f"Rangées dans « {SALLE_OBSOLETE} » (non vues depuis 4 mois ou jamais vues) : {stats['obsoletes']}\n"
+            f"Revues et sorties de « {SALLE_OBSOLETE} » : {stats['revenus']}\n"
             + (f"Prochaine dans {intervalle} min" if intervalle else "Exploration automatique désactivée"))
-        if stats["nouveaux"] or stats["purges"]:
-            self.journaliser(f"Exploration du réseau : {stats['nouveaux']} nouvelle(s) machine(s), "
-                             f"{stats['purges']} supprimée(s) – voir la salle « Exploration du réseau »")
+        if stats["nouveaux"]:
+            self.journaliser(f"Exploration du réseau : {stats['nouveaux']} nouvelle(s) machine(s) – voir "
+                             "« Exploration du réseau (non classés) »")
+        if stats["obsoletes"]:
+            self.journaliser(f"Exploration du réseau : {stats['obsoletes']} PC non vu(s) depuis 4 mois ou jamais vu(s) rangé(s) "
+                             f"dans « {SALLE_OBSOLETE} »")
+        if stats["revenus"]:
+            self.journaliser(f"Exploration du réseau : {stats['revenus']} PC de « {SALLE_OBSOLETE} » revu(s) sur le "
+                             "réseau – remis dans « Sans salle » ou « Exploration du réseau »")
         if stats.get("non_pc"):
             detail = ", ".join(f"{n} {genre.lower()}" for genre, n in sorted(stats["non_pc"].items()))
             self.journaliser(f"Exploration du réseau : appareils non-PC rangés dans la salle « {SALLE_NON_PC} » "

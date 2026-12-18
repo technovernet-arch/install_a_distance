@@ -9,7 +9,8 @@
   a l'utilisateur ("renommes" dans les statistiques), ou applique directement si le PC n'est pas range.
 - Machine inconnue : ajoutee avec decouvert=1 -> visible dans la salle "Exploration du reseau"
   jusqu'a ce qu'elle soit rangee dans une salle.
-- Machines decouvertes non revues depuis JOURS_PURGE jours : supprimees.
+- Machines « Sans salle » ou de l'exploration non vues depuis 4 mois ou jamais vues : rangees dans « Obsolete » ;
+  revues : remises d'ou elles venaient.
 """
 
 import ctypes
@@ -21,15 +22,13 @@ import struct
 import subprocess
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
 
-from .db import SALLE_NON_PC, maintenant
+from .db import SALLE_NON_PC, SALLE_OBSOLETE, SALLE_WAPT, est_obsolete, maintenant
 from .reseau import mac_de, nom_netbios
 
 THREADS_ARP = 128
 THREADS_DNS = 64
 MAX_ADRESSES = 8192          # garde-fou : pas plus d'un /19 au total
-JOURS_PURGE = 30
 
 ALLUME, ETEINT = "ALLUMÉ", "ÉTEINT"
 ORIGINE = "Exploration du réseau"      # dans l'historique des modifications
@@ -174,7 +173,7 @@ def explorer(db, plages, cancel, on_pc=lambda pc_id, champs: None):
     par_mac = {p["mac"]: p for p in connus if p["mac"]}
     par_nom = {_court(p["nom"]): p for p in connus}
     stats = {"trouves": len(machines), "nouveaux": 0, "connus": 0, "decouverts": 0,
-             "purges": 0, "plages": ", ".join(map(str, reseaux))}
+             "plages": ", ".join(map(str, reseaux))}
     vus = set()
     # PC du parc renommes : proposes a l'utilisateur (menu Parc)
     stats["renommes"] = [{"pc": par_mac[mac], "nom": nom, "source": source, "ip": ip, "mac": mac}
@@ -220,13 +219,7 @@ def explorer(db, plages, cancel, on_pc=lambda pc_id, champs: None):
     for p in db.query("SELECT id FROM pcs WHERE decouvert = 1 AND etat != ?", (ETEINT,)):
         if p["id"] not in vus:
             db.modifier_pc(p["id"], etat=ETEINT, utilisateur="")
-    limite = (datetime.now() - timedelta(days=JOURS_PURGE)).strftime("%Y-%m-%d %H:%M:%S")
-    # (une machine encore vue recemment par WAPT est conservee, meme si elle n'a pas ete vue sur le reseau)
-    condition = "decouvert = 1 AND derniere_vue < ? AND wapt_vu < ?"
-    a_purger = db.query(f"SELECT id FROM pcs WHERE {condition}", (limite, limite))
-    for p in a_purger:
-        db.supprimer_pc(p["id"], origine=f"Absent depuis {JOURS_PURGE} jours")
-    stats["purges"] = len(a_purger)
+    stats["obsoletes"], stats["revenus"] = ranger_obsoletes(db)
     stats["non_pc"] = ranger_non_pc(db, ports_par_mac)
     stats["ranges_wapt"] = ranger_postes_wapt(db)
     return stats
@@ -320,13 +313,45 @@ def ranger_non_pc(db, ports_par_mac=None):
     return compte
 
 
-SALLE_WAPT = "Postes WAPT sans salle"
+def ranger_obsoletes(db, origine=ORIGINE):
+    """PC « Sans salle » et machines de l'exploration non vus depuis 4 mois, ou jamais vus -> salle SALLE_OBSOLETE (creee au
+    besoin). A l'inverse, un PC de cette salle revu -> « Sans salle » (ou l'exploration, d'ou il venait).
+    Les PC des autres salles restent dans leur salle (signales comme problemes). Retourne (ranges, revenus)."""
+    pcs = db.query("SELECT p.*, COALESCE(s.nom, '') AS salle FROM pcs p LEFT JOIN salles s ON s.id = p.salle_id "
+                   "WHERE p.salle_id IS NULL OR s.nom = ?", (SALLE_OBSOLETE,))
+    revenus = [p for p in pcs if p["salle"] == SALLE_OBSOLETE and not est_obsolete(p)]
+    for p in revenus:
+        db.modifier_pc(p["id"], salle_id=None, origine=f"{origine} (revu sur le réseau)")
+    a_ranger = [p for p in pcs if not p["salle"] and est_obsolete(p)]
+    if a_ranger:
+        salle = next((s for s in db.salles() if s["nom"].strip().lower() == SALLE_OBSOLETE.lower()), None)
+        salle_id = salle["id"] if salle else db.ajouter_salle(
+            SALLE_OBSOLETE, notes="Créée par l'exploration du réseau : PC sans salle non vus depuis 4 mois ou jamais vus. "
+                                  "Un PC revu sur le réseau retourne automatiquement d'où il venait.",
+            origine=origine)
+        for p in a_ranger:   # decouvert conserve : une machine de l'exploration y retournera si elle est revue
+            db.modifier_pc(p["id"], salle_id=salle_id, decouvert=p["decouvert"], origine=origine)
+    return len(a_ranger), len(revenus)
+
+
+def sortir_sans_wapt(db, origine=ORIGINE):
+    """Postes de la salle SALLE_WAPT qui n'ont pas (ou plus) WAPT : agent non installe, ou ni declare sur le
+    serveur WAPT ni agent lu sur le poste. Passes en « Sans salle ». Retourne leurs noms."""
+    from .wapt import NON_INSTALLE
+    postes = db.query("SELECT p.id, p.nom FROM pcs p JOIN salles s ON s.id = p.salle_id WHERE s.nom = ? "
+                      "AND (p.wapt_version = ? OR (p.wapt_uuid = '' AND p.wapt_version = ''))",
+                      (SALLE_WAPT, NON_INSTALLE))
+    for p in postes:
+        db.modifier_pc(p["id"], salle_id=None, origine=origine)
+    return [p["nom"] for p in postes]
 
 
 def ranger_postes_wapt(db):
     """Postes qui ont WAPT (declares sur le serveur WAPT ou agent lu sur le poste) mais aucune salle :
-    ranges dans la salle SALLE_WAPT, creee au besoin. Retourne le nombre de postes ranges."""
+    ranges dans la salle SALLE_WAPT, creee au besoin. Retourne le nombre de postes ranges.
+    A l'inverse, les postes de cette salle qui n'ont plus WAPT repassent en « Sans salle »."""
     from .wapt import NON_INSTALLE
+    sortir_sans_wapt(db)
     postes = db.query("SELECT id FROM pcs WHERE salle_id IS NULL AND (wapt_uuid != '' OR wapt_version != '') "
                       "AND wapt_version != ?", (NON_INSTALLE,))
     if not postes:

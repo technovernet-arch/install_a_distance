@@ -5,7 +5,7 @@ Toute modification suivie (voir CHAMPS_SUIVIS) est enregistree ici, quelle que s
 import re
 import sqlite3
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from .config import DEFAULTS
@@ -112,13 +112,36 @@ COLONNES_AJOUTEES = {
     "wapt_nom":    "TEXT NOT NULL DEFAULT ''",     # nom du poste dans WAPT
     "wapt_macs":   "TEXT NOT NULL DEFAULT ''",     # cartes physiques du poste selon WAPT (LAN, Wi-Fi)
     "macs_autres": "TEXT NOT NULL DEFAULT ''",     # MAC des autres cartes du PC (Wi-Fi, station d'accueil...)
+    "cree_le":     "TEXT NOT NULL DEFAULT ''",     # date d'ajout de la fiche (PC jamais vu : base de l'obsolescence)
 }
 
 PC_FIELDS = ("nom", "mac", "ip", "salle_id", "modele", "numero_serie", "date_achat",
              "fin_garantie", "notes", "etat", "utilisateur", "derniere_vue", "dernier_resultat",
              *COLONNES_AJOUTEES)
 EXPLORATION = -1   # salle virtuelle : machines decouvertes non rangees
+SALLE_WAPT = "Postes WAPT sans salle"   # remplie par l'exploration ; WAPT desinstalle -> « Sans salle »
 SALLE_NON_PC = "Appareils non-PC"   # imprimantes, Apple TV, tablettes... : hors de « Tous les PC » et des problemes
+SALLE_OBSOLETE = "Obsolète"         # PC non vus depuis JOURS_OBSOLETE jours : hors de « Tous les PC » et des problemes
+SALLES_A_PART = (SALLE_NON_PC, SALLE_OBSOLETE)
+JOURS_OBSOLETE = 122                # 4 mois
+
+
+def dernier_signe(pc):
+    """Derniere fois que le PC a ete vu (reseau ou serveur WAPT) ; jamais vu : date d'ajout de sa fiche."""
+    return max(pc.get("derniere_vue") or "", pc.get("wapt_vu") or "") or pc.get("cree_le") or ""
+
+
+def limite_obsolete():
+    return (datetime.now() - timedelta(days=JOURS_OBSOLETE)).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def jamais_vu(pc):
+    return not (pc.get("derniere_vue") or pc.get("wapt_vu"))
+
+
+def est_obsolete(pc):
+    """Non vu depuis JOURS_OBSOLETE jours (reseau ou serveur WAPT), ou encore jamais vu."""
+    return jamais_vu(pc) or dernier_signe(pc) < limite_obsolete()
 SALLE_FIELDS = ("nom", "broadcast", "notes", "groupe_id")
 TICKET_FIELDS = ("pc_id", "pc_nom", "salle_id", "titre", "categorie", "priorite", "statut", "hors_service",
                  "signale_par", "description", "resolution", "cree_le", "maj_le", "resolu_le")
@@ -188,6 +211,12 @@ class Database:
                 # hierarchie (Lycee / College > batiments > salles) ajoutee apres la premiere version
                 self.conn.execute("ALTER TABLE salles ADD COLUMN groupe_id INTEGER "
                                   "REFERENCES groupes(id) ON DELETE SET NULL")
+            # Date d'ajout des fiches anterieures a cette colonne : leur ajout dans l'historique, sinon le debut
+            # de l'historique (fiches importees avant), sinon maintenant
+            debut = self.conn.execute("SELECT MIN(date) FROM modifications").fetchone()[0] or maintenant()
+            self.conn.execute(
+                "UPDATE pcs SET cree_le = COALESCE((SELECT MIN(m.date) FROM modifications m WHERE m.objet = 'PC' "
+                "AND m.objet_id = pcs.id AND m.champ = 'ajout'), ?) WHERE cree_le = ''", (debut,))
 
     # ------------------------------------------------------------ bas niveau
     def query(self, sql, args=()):
@@ -328,12 +357,12 @@ class Database:
                "FROM pcs p LEFT JOIN salles s ON s.id = p.salle_id")
         args = ()
         if salle_id is None:
-            sql += " WHERE p.decouvert = 0 AND COALESCE(s.nom, '') != ?"
-            args = (SALLE_NON_PC,)
+            sql += " WHERE p.decouvert = 0 AND COALESCE(s.nom, '') NOT IN (?, ?)"
+            args = SALLES_A_PART
         elif salle_id == 0:
             sql += " WHERE p.salle_id IS NULL AND p.decouvert = 0"
         elif salle_id == EXPLORATION:
-            sql += " WHERE p.decouvert = 1"
+            sql += " WHERE p.decouvert = 1 AND p.salle_id IS NULL"
         elif isinstance(salle_id, tuple):
             args = tuple(self.salles_du_groupe(salle_id[1]))
             sql += f" WHERE p.salle_id IN ({','.join('?' * len(args)) or 'NULL'})"
@@ -361,6 +390,7 @@ class Database:
 
     def ajouter_pc(self, origine=MANUEL, **champs):
         champs = {k: v for k, v in champs.items() if k in PC_FIELDS}
+        champs.setdefault("cree_le", maintenant())
         champs["mac"] = normaliser_mac(champs.get("mac", ""))
         if "macs_autres" in champs:
             champs["macs_autres"] = normaliser_macs(champs["macs_autres"])
@@ -377,7 +407,8 @@ class Database:
         if "macs_autres" in champs:
             champs["macs_autres"] = normaliser_macs(champs["macs_autres"])
         if champs.get("salle_id") is not None:
-            champs["decouvert"] = 0      # range dans une salle : sort de l'exploration
+            champs.setdefault("decouvert", 0)   # range dans une salle : sort de l'exploration
+            # (sauf decouvert=1 explicite : machine de l'exploration rangee en « Obsolete », qui y retournera)
         self._update("pcs", PC_FIELDS, pc_id, champs, origine)
 
     def supprimer_pc(self, pc_id, origine=MANUEL):

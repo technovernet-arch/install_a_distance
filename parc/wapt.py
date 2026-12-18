@@ -18,7 +18,7 @@ from pathlib import Path
 import requests
 from requests.adapters import HTTPAdapter
 
-from .db import SALLE_NON_PC, maintenant, normaliser_mac
+from .db import JOURS_OBSOLETE, SALLES_A_PART, dernier_signe, est_obsolete, maintenant, normaliser_mac
 
 COLONNES = ("uuid,computer_name,computer_fqdn,mac_addresses,connected_ips,manufacturer,productname,"
             "serialnr,os_name,os_version,host_status,last_seen_on,last_update_status,host_info,"
@@ -371,7 +371,18 @@ def synchroniser(db, client, exemple=None):
 
 
 def libelle_statut(statut):
-    return STATUTS.get(statut, statut) if statut else "absent"
+    return STATUTS.get(statut, statut) if statut else "absent du serveur"
+
+
+def libelle_serveur(pc):
+    """Etat du poste sur le serveur WAPT. Sans declaration sur le serveur, distingue le poste ou l'agent
+    est pourtant installe (version lue sur le poste) : il faut le redeclarer (register)."""
+    if not pc.get("wapt_uuid"):
+        version = pc.get("wapt_version") or ""
+        if version and version != NON_INSTALLE:
+            return "agent installé, non déclaré sur le serveur"
+        return "absent du serveur"
+    return libelle_statut(pc.get("wapt_statut"))
 
 
 # ============================================================================
@@ -485,11 +496,12 @@ def problemes(pc, version_serveur):
 
 
 def problemes_types(pc, version_serveur):
-    """[(type, texte)] ; type : 'agent', 'paquets', 'absent', 'non_vu', 'hors_service', 'nom' ou 'nom_wapt'."""
+    """[(type, texte)] ; type : 'agent', 'paquets', 'absent', 'non_vu', 'hors_service', 'obsolete', 'nom' ou
+    'nom_wapt'."""
     if pc.get("salle_id") is None:
         return []   # PC sans salle (imprimantes, anciens postes, machines a ranger) : jamais signales
-    if pc.get("salle") == SALLE_NON_PC:
-        return []   # imprimantes, Apple TV... : pas de WAPT, pas de problemes
+    if pc.get("salle") in SALLES_A_PART:
+        return []   # imprimantes, Apple TV... ; PC obsoletes : pas de problemes
     p = []
     version = pc.get("wapt_version", "")
     if version == NON_INSTALLE:
@@ -501,11 +513,18 @@ def problemes_types(pc, version_serveur):
     elif pc.get("wapt_statut") == "TO-UPGRADE":
         p.append(("paquets", "paquets WAPT à mettre à jour"))
     if not pc.get("wapt_uuid") and version != NON_INSTALLE:
-        p.append(("absent", "absent du serveur WAPT"))
+        p.append(("absent", "agent WAPT installé mais poste non déclaré sur le serveur WAPT" if version
+                  else "absent du serveur WAPT"))
     elif pc.get("wapt_vu") and pc["wapt_vu"] < (datetime.now() - timedelta(days=JOURS_NON_VU)).strftime("%Y-%m-%d %H:%M:%S"):
         p.append(("non_vu", f"pas vu par WAPT depuis plus de {JOURS_NON_VU} jours"))
     if pc.get("maintenance") and pc["maintenance"][1]:
         p.append(("hors_service", "hors service (maintenance)"))
+    if est_obsolete(pc):
+        signe = dernier_signe(pc)
+        vu = max(pc.get("derniere_vue") or "", pc.get("wapt_vu") or "")
+        p.append(("obsolete", f"obsolète : pas vu depuis plus de {JOURS_OBSOLETE // 30} mois (dernière fois le "
+                              f"{signe[:10]})" if vu else f"obsolète : jamais vu sur le réseau ni par WAPT "
+                              f"(fiche du {signe[:10]})"))
     p += [("nom", f"nom : {e}") for e in ecarts_nom(pc)]
     if ecart_nom_wapt(pc):
         p.append(("nom_wapt", f"déclaré dans WAPT sous l'ancien nom {pc['wapt_nom']}"))

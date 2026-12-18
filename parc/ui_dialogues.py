@@ -366,7 +366,7 @@ class PcDialog(QDialog):
         form.addRow("Notes :", self.notes)
 
         if pc:
-            from .wapt import libelle_statut
+            from .wapt import libelle_statut, libelle_serveur
             infos = [
                 ("État", f"{pc['etat'] or '?'}  –  IP {pc['ip'] or '?'}  –  vu le {pc['derniere_vue'] or '-'}"),
                 ("Utilisateur", pc["utilisateur"] or "-"),
@@ -374,7 +374,7 @@ class PcDialog(QDialog):
                 ("Système", pc["os"] or "-"),
                 ("Processeur", pc["cpu"] or "-"),
                 ("Mémoire", pc["ram"] or "-"),
-                ("WAPT", f"{libelle_statut(pc['wapt_statut'])}"
+                ("WAPT", libelle_serveur(pc)
                          + (f"  –  dernière remontée {pc['wapt_vu']}" if pc["wapt_vu"] else "")),
             ]
             if pc["wapt_detail"]:
